@@ -1,0 +1,34 @@
+# Kitchen: Turn on counter lights after motion.
+# Stable entity: automation.counter_motion_triggered.
+- id: ha_homelab_kitchen_turn_on_counter_lights_after_motion
+  alias: 'Kitchen: Turn on counter lights after motion'
+  description: Turn on counter lights after motion. Responds to binary_sensor.presence_sensor_1_presence
+    changing to on; or binary_sensor.presence_sensor_1_moving_target changing to on; or binary_sensor.rf_presence_sensor_1_fast_motion_signal
+    changing to on; or binary_sensor.rf_counter_motion changing to on. Runs only when all configured guards
+    pass.
+  triggers:
+  - entity_id: binary_sensor.presence_sensor_1_presence
+    platform: state
+    to: 'on'
+  - platform: state
+    entity_id: binary_sensor.presence_sensor_1_moving_target
+    to: 'on'
+  - platform: state
+    entity_id: binary_sensor.rf_presence_sensor_1_fast_motion_signal
+    to: 'on'
+  - entity_id: binary_sensor.rf_counter_motion
+    platform: state
+    to: 'on'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.kitchen_sticky
+    state: 'off'
+  actions:
+  - service: script.notify_mqtt_log
+    data:
+      message: Counter motion triggered {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+  - service: light.turn_on
+    entity_id: light.led_under_cabinet_l
+  mode: single
+  trace:
+    stored_traces: 5

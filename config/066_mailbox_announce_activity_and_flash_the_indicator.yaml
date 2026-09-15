@@ -1,0 +1,66 @@
+# Mailbox: Announce activity and flash the indicator.
+# Stable entity: automation.mailbox_triggered.
+- id: ha_homelab_mailbox_announce_activity_and_flash_the_indicator
+  alias: 'Mailbox: Announce activity and flash the indicator'
+  description: Announce activity and flash the indicator. Responds to binary_sensor.postbox changing to
+    on.
+  triggers:
+  - entity_id: binary_sensor.postbox
+    platform: state
+    to: 'on'
+  actions:
+  - service: persistent_notification.create
+    data_template:
+      title: Ding-dong. mail arrived!
+      message: Ding-dong. mail arrived! {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+  - service: notify.alexa_media
+    data:
+      data:
+        type: tts
+      target:
+      - media_player.mishka_bedroom_echo_dot
+      - media_player.vitaly_s_echo_show
+      - media_player.bathroom_echo_dot
+      - media_player.living_room_echo
+      message: Ding-dong. mail arrived!
+  - service: light.toggle
+    entity_id: light.purple_lamp
+  - delay:
+      milliseconds: 500
+  - service: light.toggle
+    entity_id: light.purple_lamp
+  - delay:
+      milliseconds: 500
+  - service: light.toggle
+    entity_id: light.purple_lamp
+  - delay:
+      milliseconds: 500
+  - service: light.toggle
+    entity_id: light.purple_lamp
+  - delay:
+      milliseconds: 500
+  - service: light.toggle
+    entity_id: light.purple_lamp
+  - delay:
+      milliseconds: 500
+  - service: light.toggle
+    entity_id: light.purple_lamp
+  - delay:
+      milliseconds: 500
+  - service: light.toggle
+    entity_id: light.purple_lamp
+  - delay:
+      milliseconds: 500
+  - service: light.toggle
+    entity_id: light.purple_lamp
+  - delay:
+      milliseconds: 500
+  - service: light.toggle
+    entity_id: light.purple_lamp
+  - delay:
+      milliseconds: 1500
+  - service: light.turn_off
+    entity_id: light.purple_lamp
+  mode: single
+  trace:
+    stored_traces: 5

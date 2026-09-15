@@ -1,0 +1,14 @@
+# Guests: Turn off the status indicator at night.
+# Stable entity: automation.angelbnb_off_at_night.
+- id: ha_homelab_guests_turn_off_the_status_indicator_at_night
+  alias: 'Guests: Turn off the status indicator at night'
+  description: Turn off the status indicator at night. Responds to the daily schedule at 21:31:00.
+  triggers:
+    platform: time
+    at: '21:31:00'
+  actions:
+  - service: switch.turn_off
+    entity_id: switch.012002096001945368f0
+  mode: single
+  trace:
+    stored_traces: 5

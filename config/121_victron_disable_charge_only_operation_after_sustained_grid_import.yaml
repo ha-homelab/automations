@@ -1,0 +1,33 @@
+# Victron: Disable charge-only operation after sustained grid import.
+# Stable entity: automation.using_from_grid_more_than_300w_for_15_minutes_in_charge_only_mode.
+- id: ha_homelab_victron_disable_charge_only_operation_after_sustained_grid_import
+  alias: 'Victron: Disable charge-only operation after sustained grid import'
+  description: Disable charge-only operation after sustained grid import. Responds to sensor.home_123_1s
+    above 300 for 15 minutes. Runs only when all configured guards pass.
+  triggers:
+  - platform: numeric_state
+    entity_id: sensor.home_123_1s
+    above: 300
+    for:
+      minutes: 15
+  conditions:
+  - condition: state
+    entity_id: switch.inverter_only_charging
+    state: 'on'
+  - condition: state
+    entity_id: switch.victron_quattro
+    state: 'on'
+    for:
+      minutes: 5
+  - condition: numeric_state
+    entity_id: sensor.current_solar_production
+    below: 10
+  actions:
+  - service: switch.turn_off
+    entity_id: switch.victron_quattro
+  - service: script.notify
+    data:
+      message: Using from grid more than 300W for two minutes in charge-only mode
+  mode: single
+  trace:
+    stored_traces: 5

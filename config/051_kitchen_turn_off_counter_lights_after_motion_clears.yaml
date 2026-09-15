@@ -1,0 +1,25 @@
+# Kitchen: Turn off counter lights after motion clears.
+# Stable entity: automation.counter_motion_off.
+- id: ha_homelab_kitchen_turn_off_counter_lights_after_motion_clears
+  alias: 'Kitchen: Turn off counter lights after motion clears'
+  description: Turn off counter lights after motion clears. Responds to binary_sensor.presence_sensor_1_presence
+    changing to off; or binary_sensor.rf_counter_motion changing to off for 7 minutes.
+  triggers:
+  - entity_id: binary_sensor.presence_sensor_1_presence
+    platform: state
+    to: 'off'
+  - entity_id: binary_sensor.rf_counter_motion
+    platform: state
+    to: 'off'
+    for:
+      minutes: 7
+  conditions: null
+  actions:
+  - service: script.notify_mqtt_log
+    data:
+      message: Counter motion off {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+  - service: light.turn_off
+    entity_id: light.led_under_cabinet_l
+  mode: single
+  trace:
+    stored_traces: 5

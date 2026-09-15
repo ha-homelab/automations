@@ -1,0 +1,16 @@
+# Porch: Turn on the light from a notification.
+# Stable entity: automation.notify_html5notificationclicked.
+- id: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  alias: 'Porch: Turn on the light from a notification'
+  description: Turn on the light from a notification. Responds to the html5_notification.clicked event.
+  triggers:
+  - event_data:
+      action: porch_light_on
+    event_type: html5_notification.clicked
+    platform: event
+  actions:
+  - entity_id: light.porch_one
+    service: light.turn_on
+  mode: single
+  trace:
+    stored_traces: 5

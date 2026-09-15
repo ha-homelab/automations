@@ -1,0 +1,53 @@
+# Self-consumption: Stop solar battery charging on grid import.
+# Stable entity: automation.power_above_three_hundreds.
+- id: ha_homelab_self_consumption_stop_solar_battery_charging_on_grid_import
+  alias: 'Self-consumption: Stop solar battery charging on grid import'
+  description: Stop solar battery charging on grid import. Responds to sensor.home_123_1s above 300 for
+    15 seconds. Runs only when all configured guards pass.
+  triggers:
+  - platform: numeric_state
+    entity_id: sensor.home_123_1s
+    above: 300
+    for:
+      seconds: 15
+  conditions:
+  - condition: state
+    entity_id: input_boolean.self_consuming
+    state: 'on'
+  - condition: state
+    entity_id: switch.solar_s2000_switch
+    state: 'on'
+    for:
+      seconds: 10
+  - condition: state
+    entity_id: input_boolean.man_at_work
+    state: 'on'
+  - condition: state
+    entity_id: switch.bath_fan_1st_floor
+    state: 'off'
+    for:
+      seconds: 10
+  - condition: state
+    entity_id: switch.playpen
+    state: 'off'
+    for:
+      seconds: 10
+  - condition: state
+    entity_id: switch.workdesk
+    state: 'off'
+    for:
+      seconds: 10
+  - condition: state
+    entity_id: switch.solar_s2000_switch
+    state: 'on'
+    for:
+      seconds: 10
+  actions:
+  - service: switch.turn_off
+    entity_id: switch.solar_s2000_switch
+  - service: script.notify
+    data:
+      message: Power above three hundred
+  mode: single
+  trace:
+    stored_traces: 5

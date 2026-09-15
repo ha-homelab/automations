@@ -1,0 +1,25 @@
+# Living room: Observe motion for the legacy loud-device rule.
+# Stable entity: automation.living_motion_triggered_devices_loud.
+# The original rule has no active actions; adding any would change household behavior.
+- id: ha_homelab_living_room_observe_motion_for_the_legacy_loud_device_rule
+  alias: 'Living room: Observe motion for the legacy loud-device rule'
+  description: Retains the original motion listener and its guards with an empty action sequence. No device
+    operation is enabled by this rule.
+  triggers:
+  - entity_id: binary_sensor.rf_living_one_motion
+    platform: state
+    to: 'on'
+  conditions:
+  - condition: state
+    entity_id: switch.7636703898f4abd20462
+    state: 'off'
+  - condition: state
+    entity_id: input_boolean.living_room_sticky
+    state: 'off'
+  - condition: state
+    entity_id: input_boolean.silent_mode
+    state: 'off'
+  actions: null
+  mode: single
+  trace:
+    stored_traces: 5

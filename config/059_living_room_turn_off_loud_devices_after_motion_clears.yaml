@@ -1,0 +1,35 @@
+# Living room: Turn off loud devices after motion clears.
+# Stable entity: automation.living_motion_off_devices_loud.
+- id: ha_homelab_living_room_turn_off_loud_devices_after_motion_clears
+  alias: 'Living room: Turn off loud devices after motion clears'
+  description: Turn off loud devices after motion clears. Responds to binary_sensor.rf_living_one_motion
+    changing to off for 5 minutes. Runs only when all configured guards pass.
+  triggers:
+  - entity_id: binary_sensor.rf_living_one_motion
+    platform: state
+    to: 'off'
+    for:
+      minutes: 5
+  conditions:
+  - condition: state
+    entity_id: switch.7636703898f4abd205af
+    state: 'off'
+  - condition: state
+    entity_id: switch.7636703898f4abd20462
+    state: 'off'
+  - condition: state
+    entity_id: input_boolean.living_room_sticky
+    state: 'off'
+  - condition: state
+    entity_id: input_boolean.silent_mode
+    state: 'off'
+  actions:
+  - service: switch.turn_off
+    entity_id: switch.02200496ecfabc911bc1_2
+  - service: switch.turn_off
+    entity_id: switch.0220049668c63aa69c01_1
+  - service: switch.turn_off
+    entity_id: switch.06200903b4e62d29879e_1
+  mode: single
+  trace:
+    stored_traces: 5

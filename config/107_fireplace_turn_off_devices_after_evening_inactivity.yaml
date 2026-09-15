@@ -1,0 +1,33 @@
+# Fireplace: Turn off devices after evening inactivity.
+# Stable entity: automation.turn_off_fireplace_when_arc_lamp_is_off_and_sun_is_below_horizon.
+- id: ha_homelab_fireplace_turn_off_devices_after_evening_inactivity
+  alias: 'Fireplace: Turn off devices after evening inactivity'
+  description: Turn off devices after evening inactivity. Responds to light.arc_lamp changing to off for
+    00:15:00. Runs only when all configured guards pass.
+  triggers:
+  - platform: state
+    entity_id: light.arc_lamp
+    to: 'off'
+    for: 00:15:00
+  conditions:
+  - condition: template
+    value_template: '{{ state_attr("sun.sun", "elevation") < -2 }}'
+  - condition: state
+    entity_id: light.arc_lamp
+    state: 'off'
+  - condition: state
+    entity_id: switch.fireplace_switch
+    state: 'on'
+  - condition: state
+    entity_id: input_boolean.living_room_sticky
+    state: 'off'
+  actions:
+  - service: switch.turn_off
+    entity_id: switch.fireplace_switch
+  - service: switch.turn_off
+    entity_id: switch.living_guard2
+  - service: switch.turn_off
+    entity_id: switch.dining_guard_2_dining_guard_2
+  mode: single
+  trace:
+    stored_traces: 5

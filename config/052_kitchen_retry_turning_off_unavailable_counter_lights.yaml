@@ -1,0 +1,27 @@
+# Kitchen: Retry turning off unavailable counter lights.
+# Stable entity: automation.counter_motion_off_led_unknown_recovery_check.
+- id: ha_homelab_kitchen_retry_turning_off_unavailable_counter_lights
+  alias: 'Kitchen: Retry turning off unavailable counter lights'
+  description: Retry turning off unavailable counter lights. Responds to light.led_under_cabinet_l changing
+    to on. Runs only when all configured guards pass.
+  triggers:
+  - platform: state
+    entity_id: light.led_under_cabinet_l
+    from: unavailable
+    to: 'on'
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.rf_counter_motion
+    state: 'off'
+    for:
+      minutes: 7
+  actions:
+  - service: light.turn_off
+    entity_id: light.led_under_cabinet_l
+  - service: script.notify_mqtt_log
+    data:
+      message: Counter motion off restored from UNKNOWN state {{ as_timestamp(now()) | timestamp_custom('%H:%M',
+        true) }}
+  mode: single
+  trace:
+    stored_traces: 5

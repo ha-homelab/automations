@@ -1,0 +1,43 @@
+# Ring camera: Send motion notifications and flash the beacon.
+# Stable entity: automation.ring_motion_html5_mobile_and_beacon.
+- id: ha_homelab_ring_camera_send_motion_notifications_and_flash_the_beacon
+  alias: 'Ring camera: Send motion notifications and flash the beacon'
+  description: Send motion notifications and flash the beacon. Responds to MQTT messages on kios/ring.
+    Runs only when all configured guards pass.
+  triggers:
+  - platform: mqtt
+    topic: kios/ring
+  conditions:
+  - after: 09:05:00
+    before: '23:20:00'
+    condition: time
+  - condition: state
+    entity_id: input_boolean.notifications_off
+    state: 'off'
+  - condition: template
+    value_template: '{{ trigger.payload_json[''name''] == ''Ring'' }}'
+  actions:
+  - data:
+      entity_id: camera.ring
+      filename: /config/www/ring_camera_alert.jpg
+    service: camera.snapshot
+  - service: notify.chrome
+    data_template:
+      message: Ring Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+      data:
+        icon: https://h7.2560801.xyz/local/ring_camera_alert.jpg?{{ as_timestamp(now()) }}
+        image: https://h7.2560801.xyz/local/ring_camera_alert.jpg?{{ as_timestamp(now()) }}
+        url: https://h7.2560801.xyz/api/camera_proxy_stream/camera.ring?token={{ state_attr('camera.ring','access_token')
+          }}
+  - service: notify.mobile_app_als_iphone2
+    data:
+      message: Ring Motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+      data:
+        attachment:
+          content-type: jpeg
+        push:
+          category: camera
+        entity_id: camera.ring
+  mode: single
+  trace:
+    stored_traces: 5

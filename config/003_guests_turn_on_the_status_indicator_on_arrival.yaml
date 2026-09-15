@@ -1,0 +1,25 @@
+# Guests: Turn on the status indicator on arrival.
+# Stable entity: automation.angelbnb_on.
+- id: ha_homelab_guests_turn_on_the_status_indicator_on_arrival
+  alias: 'Guests: Turn on the status indicator on arrival'
+  description: Turn on the status indicator on arrival. Responds to device_tracker.airbnb changing to
+    home. Runs only when all configured guards pass.
+  initial_state: 'on'
+  triggers:
+  - platform: state
+    to: home
+    entity_id: device_tracker.airbnb
+  conditions:
+  - condition: state
+    entity_id: group.family
+    state: home
+  - condition: time
+    after: '10:00:00'
+    before: '22:30:00'
+  actions:
+  - service: switch.turn_on
+    data:
+      entity_id: switch.012002096001945368f0
+  mode: single
+  trace:
+    stored_traces: 5

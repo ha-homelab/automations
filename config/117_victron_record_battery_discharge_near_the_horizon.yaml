@@ -1,0 +1,25 @@
+# Victron: Record battery discharge near the horizon.
+# Stable entity: automation.capture_battery_out_since_sunset.
+- id: ha_homelab_victron_record_battery_discharge_near_the_horizon
+  alias: 'Victron: Record battery discharge near the horizon'
+  description: Record battery discharge near the horizon. Responds to sensor.ac_in_power below 1 for 20
+    minutes. Runs only when all configured guards pass.
+  triggers:
+  - platform: numeric_state
+    entity_id: sensor.ac_in_power
+    below: 1
+    for:
+      minutes: 20
+  conditions:
+  - condition: template
+    value_template: '{{ state_attr("sun.sun", "elevation") > 0 }}'
+  - condition: template
+    value_template: '{{ state_attr("sun.sun", "elevation") < 1 }}'
+  actions:
+  - service: input_number.set_value
+    data:
+      entity_id: input_number.battery_out_at_17_yesterday
+      value: '{{ states(''sensor.total_battery_out_integral'') }}'
+  mode: single
+  trace:
+    stored_traces: 5
