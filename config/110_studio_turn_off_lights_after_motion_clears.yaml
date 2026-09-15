@@ -1,0 +1,24 @@
+# Studio: Turn off lights after motion clears.
+# Stable entity: automation.studio_motion_off.
+- id: ha_homelab_studio_turn_off_lights_after_motion_clears
+  alias: 'Studio: Turn off lights after motion clears'
+  description: Turn off lights after motion clears. Responds to binary_sensor.rf_studio_motion changing
+    to off for 2 minutes. Runs only when all configured guards pass.
+  triggers:
+  - entity_id: binary_sensor.rf_studio_motion
+    platform: state
+    to: 'off'
+    for:
+      minutes: 2
+  conditions:
+  - condition: template
+    value_template: '{{ state_attr("sun.sun", "elevation") < 0.20 }}'
+  - condition: state
+    entity_id: input_boolean.studio_sticky
+    state: 'off'
+  actions:
+  - service: switch.turn_off
+    entity_id: switch.studio_wall_lamp
+  mode: single
+  trace:
+    stored_traces: 5

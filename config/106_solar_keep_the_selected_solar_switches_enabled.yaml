@@ -1,0 +1,21 @@
+# Solar: Keep the selected solar switches enabled.
+# Stable entity: automation.solar_on.
+- id: ha_homelab_solar_keep_the_selected_solar_switches_enabled
+  alias: 'Solar: Keep the selected solar switches enabled'
+  description: Keep the selected solar switches enabled. Responds to the repeating schedule (minutes=/1).
+    Runs only when all configured guards pass.
+  triggers:
+  - platform: time_pattern
+    minutes: /1
+  conditions:
+  - condition: state
+    entity_id: input_boolean.man_at_work
+    state: 'on'
+  actions:
+  - service: switch.turn_on
+    entity_id: switch.heater_one
+  - service: switch.turn_on
+    entity_id: switch.heater_two
+  mode: single
+  trace:
+    stored_traces: 5

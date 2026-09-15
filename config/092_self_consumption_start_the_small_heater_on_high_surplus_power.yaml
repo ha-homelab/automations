@@ -1,0 +1,28 @@
+# Self-consumption: Start the small heater on high surplus power.
+# Stable entity: automation.power_below_475_heater_hard_start.
+- id: ha_homelab_self_consumption_start_the_small_heater_on_high_surplus_power
+  alias: 'Self-consumption: Start the small heater on high surplus power'
+  description: Start the small heater on high surplus power. Responds to sensor.home_123_1s below -400.
+    Runs only when all configured guards pass.
+  triggers:
+  - platform: numeric_state
+    entity_id: sensor.home_123_1s
+    below: -400
+  conditions:
+  - condition: state
+    entity_id: input_boolean.self_consuming
+    state: 'on'
+  - condition: not
+    conditions:
+    - condition: state
+      entity_id: switch.playpen
+      state: 'on'
+  actions:
+  - service: switch.turn_on
+    entity_id: switch.playpen
+  - service: script.notify
+    data:
+      message: Power below 475 heater hard start
+  mode: single
+  trace:
+    stored_traces: 5

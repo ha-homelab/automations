@@ -1,0 +1,43 @@
+# Porch camera: Show motion on Kodi.
+# Stable entity: automation.porch_motion_display_on_kodi.
+- id: ha_homelab_porch_camera_show_motion_on_kodi
+  alias: 'Porch camera: Show motion on Kodi'
+  description: Show motion on Kodi. Responds to MQTT messages on kios/porch. Runs only when all configured
+    guards pass.
+  triggers:
+  - platform: mqtt
+    topic: kios/porch
+  conditions:
+  - condition: template
+    value_template: '{{ trigger.payload_json[''name''] == ''Porch'' }}'
+  actions:
+  - service: shell_command.porch_camera_alert_copy
+  - service: script.notify_mqtt
+    data:
+      message: Porch camera motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+  - data:
+      entity_id: camera.porch_camera
+      filename: /config/www/porch_camera_alert.jpg
+    service: camera.snapshot
+  - service: notify.roomba
+    data:
+      title: Porch Camera
+      message: Motion detected {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+      data:
+        displaytime: 20000
+        icon: warning
+  - service: notify.imac21
+    data:
+      title: Porch Camera
+      message: Motion detected {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+      data:
+        displaytime: 20000
+        icon: warning
+  - service: persistent_notification.create
+    data_template:
+      title: Ding-dong. Porch camera motion!
+      message: Ding-dong. Porch camera motion! {{ as_timestamp(now()) | timestamp_custom('%H:%M', true)
+        }}
+  mode: single
+  trace:
+    stored_traces: 5

@@ -1,0 +1,27 @@
+# Bedroom: Turn off lights after motion clears.
+# Stable entity: automation.bedroom_motion_off.
+- id: ha_homelab_bedroom_turn_off_lights_after_motion_clears
+  alias: 'Bedroom: Turn off lights after motion clears'
+  description: Turn off lights after motion clears. Responds to binary_sensor.rf_bedroom_motion changing
+    to off for 3 minutes. Runs only when all configured guards pass.
+  triggers:
+  - entity_id: binary_sensor.rf_bedroom_motion
+    platform: state
+    to: 'off'
+    for:
+      minutes: 3
+  conditions:
+  - condition: template
+    value_template: '{{ state_attr("sun.sun", "elevation") < 0.60 }}'
+  - condition: time
+    after: '18:00:00'
+    before: '23:10:00'
+  - condition: state
+    entity_id: input_boolean.bedroom_sticky
+    state: 'off'
+  actions:
+  - service: switch.turn_off
+    entity_id: switch.bedroom_lamp_l
+  mode: single
+  trace:
+    stored_traces: 5

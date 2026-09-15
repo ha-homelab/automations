@@ -1,0 +1,26 @@
+# Water: Stop the pump below the lower level threshold.
+# Stable entity: automation.water_level_less_than_18_centimeters.
+- id: ha_homelab_water_stop_the_pump_below_the_lower_level_threshold
+  alias: 'Water: Stop the pump below the lower level threshold'
+  description: Stop the pump below the lower level threshold. Responds to sensor.water_cm above 1 below
+    18. Runs only when all configured guards pass.
+  triggers:
+  - platform: numeric_state
+    entity_id: sensor.water_cm
+    above: 1
+    below: 18
+  conditions:
+  - condition: state
+    entity_id: switch.pump_switch
+    state: 'on'
+  actions:
+  - service: switch.turn_off
+    entity_id: switch.pump_switch
+  - service: switch.turn_on
+    entity_id: switch.shutoff_valve
+  - service: script.notifymax
+    data:
+      message: Water level less than 18 centimeters
+  mode: single
+  trace:
+    stored_traces: 5

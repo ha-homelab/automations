@@ -1,0 +1,38 @@
+# Dining room: Turn on living-room lights after motion.
+# Stable entity: automation.dinning_motion_triggered_living.
+- id: ha_homelab_dining_room_turn_on_living_room_lights_after_motion
+  alias: 'Dining room: Turn on living-room lights after motion'
+  description: Turn on living-room lights after motion. Responds to binary_sensor.rf_lobby_motion changing
+    to on; or binary_sensor.rf_dinner_motion changing to on; or binary_sensor.rf_dinner_motion_two changing
+    to on. Runs only when all configured guards pass.
+  triggers:
+  - entity_id: binary_sensor.rf_lobby_motion
+    platform: state
+    to: 'on'
+  - entity_id: binary_sensor.rf_dinner_motion
+    platform: state
+    to: 'on'
+  - entity_id: binary_sensor.rf_dinner_motion_two
+    platform: state
+    to: 'on'
+  conditions:
+  - condition: state
+    entity_id: light.arc_lamp
+    state: 'off'
+  - condition: state
+    entity_id: switch.7636703898f4abd20462
+    state: 'off'
+  - condition: template
+    value_template: '{{ state_attr("sun.sun", "elevation") < 0.20 }}'
+  - condition: state
+    entity_id: input_boolean.living_room_sticky
+    state: 'off'
+  actions:
+  - service: light.turn_on
+    entity_id: light.dinning_wall_one
+    data_template:
+      brightness: '{{ 2 if now().strftime("%H")|int < 18 or now().strftime("%H")|int > 22 else 7 }}'
+      transition: '{{ 100 if trigger.to_state.state == "on" else 2 }}'
+  mode: single
+  trace:
+    stored_traces: 5
