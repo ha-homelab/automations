@@ -1,0 +1,48 @@
+# Cameras: Bridge Kerberos recordings to motion topics.
+# Stable entity: automation.kerberos_agent_motion_to_kios_bridge.
+- id: kerberos_to_kios_bridge
+  alias: 'Cameras: Bridge Kerberos recordings to motion topics'
+  description: Bridge Kerberos recordings to motion topics. Responds to MQTT messages on kerberos/agent/+.
+  max: 20
+  triggers:
+  - platform: mqtt
+    topic: kerberos/agent/+
+  actions:
+  - variables:
+      key: '{{ trigger.topic.split(''/'')[-1] }}'
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: '{{ key == ''front_camera'' }}'
+      sequence:
+      - service: mqtt.publish
+        data:
+          topic: kios/front
+          payload: motion
+    - conditions:
+      - condition: template
+        value_template: '{{ key == ''Garage_camera'' }}'
+      sequence:
+      - service: mqtt.publish
+        data:
+          topic: kios/garage
+          payload: motion
+    - conditions:
+      - condition: template
+        value_template: '{{ key == ''Tenants_camera'' }}'
+      sequence:
+      - service: mqtt.publish
+        data:
+          topic: kios/backdoor
+          payload: motion
+    - conditions:
+      - condition: template
+        value_template: '{{ key == ''Porch_camera'' }}'
+      sequence:
+      - service: mqtt.publish
+        data:
+          topic: kios/porch
+          payload: '{"name":"Porch"}'
+  mode: queued
+  trace:
+    stored_traces: 5

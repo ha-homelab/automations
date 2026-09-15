@@ -1,0 +1,66 @@
+# Notifications: Report motion sensor changes.
+# Stable entity: automation.motion_trigger_notifications.
+- id: ha_homelab_notifications_report_motion_sensor_changes
+  alias: 'Notifications: Report motion sensor changes'
+  description: Report motion sensor changes. Responds to binary_sensor.rf_lobby_motion, binary_sensor.rf_bedroom_motion,
+    binary_sensor.rf_hallway_motion, binary_sensor.rf_dinner_motion, binary_sensor.rf_living_one_motion,
+    binary_sensor.rf_counter_motion, binary_sensor.rf_tea_motion, binary_sensor.rf_hallway_two_motion,
+    binary_sensor.rf_dinner_two_motion, binary_sensor.rf_studio_motion, binary_sensor.rf_backporch_motion,
+    binary_sensor.rf_garage_two_motion, binary_sensor.rf_garage_one_motion, binary_sensor.rf_restroom_one_motion,
+    binary_sensor.rf_studio_bathroom_motion, binary_sensor.rf_room_two_motion, binary_sensor.rf_porch_one_motion,
+    binary_sensor.rf_porch_two_motion, binary_sensor.rf_studio_motion, binary_sensor.postbox changing
+    to on. Runs only when all configured guards pass.
+  triggers:
+    platform: state
+    to: 'on'
+    entity_id:
+    - binary_sensor.rf_lobby_motion
+    - binary_sensor.rf_bedroom_motion
+    - binary_sensor.rf_hallway_motion
+    - binary_sensor.rf_dinner_motion
+    - binary_sensor.rf_living_one_motion
+    - binary_sensor.rf_counter_motion
+    - binary_sensor.rf_tea_motion
+    - binary_sensor.rf_hallway_two_motion
+    - binary_sensor.rf_dinner_two_motion
+    - binary_sensor.rf_studio_motion
+    - binary_sensor.rf_backporch_motion
+    - binary_sensor.rf_garage_two_motion
+    - binary_sensor.rf_garage_one_motion
+    - binary_sensor.rf_restroom_one_motion
+    - binary_sensor.rf_studio_bathroom_motion
+    - binary_sensor.rf_room_two_motion
+    - binary_sensor.rf_porch_one_motion
+    - binary_sensor.rf_porch_two_motion
+    - binary_sensor.rf_studio_motion
+    - binary_sensor.postbox
+  conditions:
+  - condition: state
+    entity_id: input_boolean.notifications_off
+    state: 'off'
+  actions:
+  - service: script.notify_mqtt
+    data:
+      message: '{{ trigger.to_state.attributes.friendly_name | replace(''sonoff_rf_bridge'','''') }} turned
+        {{ trigger.to_state.state }}: {{ as_timestamp(now()) | timestamp_custom(''%H:%M'', true) }}'
+  - service: notify.roomba
+    continue_on_error: true
+    data_template:
+      title: Motion {{ trigger.to_state.attributes.friendly_name }} triggered:{{ trigger.to_state.state
+        }}
+      message: '{{ trigger.to_state.attributes.friendly_name }} turned {{ trigger.to_state.state }}'
+  - service: notify.inew
+    continue_on_error: true
+    data_template:
+      title: Motion {{ trigger.to_state.attributes.friendly_name }} triggered:{{ trigger.to_state.state
+        }}
+      message: '{{ trigger.to_state.attributes.friendly_name }} turned {{ trigger.to_state.state }}'
+  - action: notify.send_message
+    continue_on_error: true
+    target:
+      entity_id: media_player.living_room_tv_77
+    data:
+      message: '{{ trigger.to_state.attributes.friendly_name }} turned {{ trigger.to_state.state }}'
+  mode: single
+  trace:
+    stored_traces: 5

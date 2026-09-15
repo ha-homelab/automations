@@ -1,0 +1,22 @@
+# Curtains: Open living-room curtains in the morning.
+# Stable entity: automation.open_living_curtains_in_the_morning.
+- id: ha_homelab_curtains_open_living_room_curtains_in_the_morning
+  alias: 'Curtains: Open living-room curtains in the morning'
+  description: Open living-room curtains in the morning. Responds to the daily schedule at 06:30:00. Runs
+    only when all configured guards pass.
+  triggers:
+    platform: time
+    at: 06:30:00
+  conditions:
+  - condition: state
+    entity_id: input_boolean.curtains_sticky
+    state: 'off'
+  actions:
+  - delay: 00:01:30
+  - service: cover.open_cover
+    entity_id: cover.living_curtains_l
+  - service: cover.open_cover
+    entity_id: cover.living_light_curtains_l
+  mode: single
+  trace:
+    stored_traces: 5

@@ -1,0 +1,4002 @@
+{
+  "schema_version": 1,
+  "source_home_assistant_version": "2026.9.1",
+  "automation_count": 130,
+  "preserved_existing_ids": 4,
+  "automations": [
+    {
+      "order": 1,
+      "file": "config/001_guests_turn_off_the_status_indicator_on_departure_rule_1.yaml",
+      "source_file": "automations/airbnb_angelbnb_off.yaml",
+      "source_index": 0,
+      "previous_alias": "AngelBnB off",
+      "alias": "Guests: Turn off the status indicator on departure (rule 1)",
+      "entity_id": "automation.angelbnb_off",
+      "previous_id": null,
+      "id": "ha_homelab_guests_turn_off_the_status_indicator_on_departure_rule_1",
+      "previous_metadata": {
+        "alias": "AngelBnB off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "initial_state",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "b00425039e207dcb012db050944be17ee66f27aa2e6949cb9b236c08d0bc8869",
+      "references": [
+        "device_tracker.example_phone_2",
+        "switch.012002096001945368f0",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 2,
+      "file": "config/002_guests_turn_off_the_status_indicator_on_departure_rule_2.yaml",
+      "source_file": "automations/airbnb_angelbnb_off_away.yaml",
+      "source_index": 0,
+      "previous_alias": "AngelBnB off away",
+      "alias": "Guests: Turn off the status indicator on departure (rule 2)",
+      "entity_id": "automation.angelbnb_off_away",
+      "previous_id": null,
+      "id": "ha_homelab_guests_turn_off_the_status_indicator_on_departure_rule_2",
+      "previous_metadata": {
+        "alias": "AngelBnB off away"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "initial_state",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "b00425039e207dcb012db050944be17ee66f27aa2e6949cb9b236c08d0bc8869",
+      "references": [
+        "device_tracker.example_phone_2",
+        "switch.012002096001945368f0",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 3,
+      "file": "config/003_guests_turn_on_the_status_indicator_on_arrival.yaml",
+      "source_file": "automations/airbnb_angelbnb_on.yaml",
+      "source_index": 0,
+      "previous_alias": "AngelBnB on",
+      "alias": "Guests: Turn on the status indicator on arrival",
+      "entity_id": "automation.angelbnb_on",
+      "previous_id": null,
+      "id": "ha_homelab_guests_turn_on_the_status_indicator_on_arrival",
+      "previous_metadata": {
+        "alias": "AngelBnB on"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "initial_state",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "0bc3459eb4c17bf9c732470e46d4cc298edc4fd5be02fd33a76182e764db3cc8",
+      "references": [
+        "device_tracker.example_phone_2",
+        "group.family",
+        "switch.012002096001945368f0",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 4,
+      "file": "config/004_guests_enable_dehumidifiers_on_arrival.yaml",
+      "source_file": "automations/airbnb_back_home.yaml",
+      "source_index": 0,
+      "previous_alias": "AirBnB back home",
+      "alias": "Guests: Enable dehumidifiers on arrival",
+      "entity_id": "automation.airbnb_back_home",
+      "previous_id": null,
+      "id": "ha_homelab_guests_enable_dehumidifiers_on_arrival",
+      "previous_metadata": {
+        "alias": "AirBnB back home"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "initial_state",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "84c0ef77fe8925c8c867d4be4f28432d693ad0a41f7a2f743d8a145266e4e918",
+      "references": [
+        "device_tracker.example_phone_2",
+        "group.family",
+        "scene.dehumidifiers_on",
+        "scene.turn_on"
+      ]
+    },
+    {
+      "order": 5,
+      "file": "config/005_guests_show_guest_presence_when_family_arrives.yaml",
+      "source_file": "automations/airbnb_family_back_home_and_need_to_see_angelbnb_status.yaml",
+      "source_index": 0,
+      "previous_alias": "Family back home and need to see AngelBnB status",
+      "alias": "Guests: Show guest presence when family arrives",
+      "entity_id": "automation.family_back_home_and_need_to_see_angelbnb_status",
+      "previous_id": null,
+      "id": "ha_homelab_guests_show_guest_presence_when_family_arrives",
+      "previous_metadata": {
+        "alias": "Family back home and need to see AngelBnB status"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "initial_state",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "102be3b3fd193a8e8c61d45fa6a132741166a2e0c8161fa99dd00102ba2230c3",
+      "references": [
+        "device_tracker.example_phone_2",
+        "group.family",
+        "switch.012002096001945368f0",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 6,
+      "file": "config/006_guests_turn_off_the_status_indicator_at_night.yaml",
+      "source_file": "automations/airbnb_off_at_night.yaml",
+      "source_index": 0,
+      "previous_alias": "AngelBnB off at night",
+      "alias": "Guests: Turn off the status indicator at night",
+      "entity_id": "automation.angelbnb_off_at_night",
+      "previous_id": null,
+      "id": "ha_homelab_guests_turn_off_the_status_indicator_at_night",
+      "previous_metadata": {
+        "alias": "AngelBnB off at night"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "28120290875f262e275c9f2673d5b540ce67dbbffc184002db22c145b8730e4e",
+      "references": [
+        "switch.012002096001945368f0",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 7,
+      "file": "config/007_presence_apply_the_away_scene_when_family_leaves.yaml",
+      "source_file": "automations/away_family_leaving_home.yaml",
+      "source_index": 0,
+      "previous_alias": "Family Leaving Home",
+      "alias": "Presence: Apply the away scene when family leaves",
+      "entity_id": "automation.family_leaving_home",
+      "previous_id": null,
+      "id": "ha_homelab_presence_apply_the_away_scene_when_family_leaves",
+      "previous_metadata": {
+        "alias": "Family Leaving Home"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "initial_state",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "7794daa773ffbe28a2e2d9247a145d9e47a006d596443880a26ac5d2b8189f31",
+      "references": [
+        "group.family",
+        "scene.away_devices_off",
+        "scene.turn_on"
+      ]
+    },
+    {
+      "order": 8,
+      "file": "config/008_backdoor_capture_motion_and_notify_displays.yaml",
+      "source_file": "automations/backdoor_motion.yaml",
+      "source_index": 0,
+      "previous_alias": "Backdoor Motion",
+      "alias": "Backdoor: Capture motion and notify displays",
+      "entity_id": "automation.backdoor_motion",
+      "previous_id": null,
+      "id": "ha_homelab_backdoor_capture_motion_and_notify_displays",
+      "previous_metadata": {
+        "alias": "Backdoor Motion",
+        "description": "Backdoor Motion"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "aebd36d9de14ed715cf98e87407913ec792e06ddaa3b3b6bcd63505f8468505a",
+      "references": [
+        "camera.backdoor_camera",
+        "camera.snapshot",
+        "input_boolean.notifications_off",
+        "notify.imac21",
+        "notify.roomba"
+      ]
+    },
+    {
+      "order": 9,
+      "file": "config/009_backdoor_refresh_the_motion_snapshot_during_daytime.yaml",
+      "source_file": "automations/backdoor_motion.yaml",
+      "source_index": 1,
+      "previous_alias": "Backdoor Motion msg",
+      "alias": "Backdoor: Refresh the motion snapshot during daytime",
+      "entity_id": "automation.backdoor_motion_msg",
+      "previous_id": null,
+      "id": "ha_homelab_backdoor_refresh_the_motion_snapshot_during_daytime",
+      "previous_metadata": {
+        "alias": "Backdoor Motion msg",
+        "description": "Backdoor Motion msg"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "ae48534af794b583297a94ef60b90e6c48736ab2f86c3f28425bcae4b5483c60",
+      "references": [
+        "camera.backdoor_camera",
+        "camera.snapshot"
+      ]
+    },
+    {
+      "order": 10,
+      "file": "config/010_presence_apply_arrival_actions_when_family_returns.yaml",
+      "source_file": "automations/backhome.yaml",
+      "source_index": 0,
+      "previous_alias": "Family Member Arriving Home",
+      "alias": "Presence: Apply arrival actions when family returns",
+      "entity_id": "automation.family_member_arriving_home",
+      "previous_id": null,
+      "id": "ha_homelab_presence_apply_arrival_actions_when_family_returns",
+      "previous_metadata": {
+        "alias": "Family Member Arriving Home"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "initial_state",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "2ea3c103204f1baa6de22fa4e8f0e29932fd5981f5a7d7be6ec8dff7a5b4fc41",
+      "references": [
+        "group.family",
+        "scene.away_devices_on",
+        "scene.turn_on"
+      ]
+    },
+    {
+      "order": 11,
+      "file": "config/011_backyard_capture_motion_and_notify_displays.yaml",
+      "source_file": "automations/backyard_motion.yaml",
+      "source_index": 0,
+      "previous_alias": "Backyard Motion",
+      "alias": "Backyard: Capture motion and notify displays",
+      "entity_id": "automation.backyard_motion",
+      "previous_id": null,
+      "id": "ha_homelab_backyard_capture_motion_and_notify_displays",
+      "previous_metadata": {
+        "alias": "Backyard Motion",
+        "description": "Backyard Motion"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "aa846da42971ca455a987f0959b3b193b92d72456aa2fd05d6067045b08bbedf",
+      "references": [
+        "camera.backyard_camera",
+        "camera.snapshot",
+        "input_boolean.notifications_off",
+        "notify.imac21",
+        "notify.roomba"
+      ]
+    },
+    {
+      "order": 12,
+      "file": "config/012_backyard_refresh_the_motion_snapshot_during_daytime.yaml",
+      "source_file": "automations/backyard_motion.yaml",
+      "source_index": 1,
+      "previous_alias": "Backyard Motion msg",
+      "alias": "Backyard: Refresh the motion snapshot during daytime",
+      "entity_id": "automation.backyard_motion_msg",
+      "previous_id": null,
+      "id": "ha_homelab_backyard_refresh_the_motion_snapshot_during_daytime",
+      "previous_metadata": {
+        "alias": "Backyard Motion msg",
+        "description": "Backyard Motion msg"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "fd3e0a484efc88c8a7b843b984f637cc11d8e6657aedc894274a98e8253e22d9",
+      "references": [
+        "camera.backyard_camera",
+        "camera.snapshot"
+      ]
+    },
+    {
+      "order": 13,
+      "file": "config/013_bathroom_turn_off_lights_after_motion_clears.yaml",
+      "source_file": "automations/bathroom_motion_off.yaml",
+      "source_index": 0,
+      "previous_alias": "Bathroom Motion off",
+      "alias": "Bathroom: Turn off lights after motion clears",
+      "entity_id": "automation.bathroom_motion_off",
+      "previous_id": null,
+      "id": "ha_homelab_bathroom_turn_off_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Bathroom Motion off",
+        "description": "Bathroom Motion off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "d0bc0a82b26747838273680494d031dac3950a65222b1c1cc04fcb8f3e127c58",
+      "references": [
+        "binary_sensor.rf_restroom_one_motion",
+        "binary_sensor.rf_rf_motion_kitchen_zigbee_occupancy",
+        "input_boolean.bathroom_sticky",
+        "light.bathroom_mirror_light",
+        "light.turn_off"
+      ]
+    },
+    {
+      "order": 14,
+      "file": "config/014_bathroom_stop_the_warm_water_pump_after_motion_clears.yaml",
+      "source_file": "automations/bathroom_motion_off.yaml",
+      "source_index": 1,
+      "previous_alias": "Bathroom Motion off warm water pump off",
+      "alias": "Bathroom: Stop the warm-water pump after motion clears",
+      "entity_id": "automation.bathroom_motion_off_warm_water_pump_off",
+      "previous_id": null,
+      "id": "ha_homelab_bathroom_stop_the_warm_water_pump_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Bathroom Motion off warm water pump off",
+        "description": "Bathroom Motion off warm water pump off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "324115df85665eb38181e961f869599d94d26f919b782b857aa0e23cba494d86",
+      "references": [
+        "binary_sensor.rf_restroom_one_motion",
+        "switch.smart_toilet_2",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 15,
+      "file": "config/015_bathroom_turn_on_lights_after_motion.yaml",
+      "source_file": "automations/bathroom_motion_triggered.yaml",
+      "source_index": 0,
+      "previous_alias": "Bathroom Motion triggered",
+      "alias": "Bathroom: Turn on lights after motion",
+      "entity_id": "automation.bathroom_motion_triggered",
+      "previous_id": null,
+      "id": "ha_homelab_bathroom_turn_on_lights_after_motion",
+      "previous_metadata": {
+        "alias": "Bathroom Motion triggered",
+        "description": "Bathroom Motion triggered"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "c679d0a878e736e3b09df14ad459c5a400d2beac7d2215bff74d13836334609a",
+      "references": [
+        "binary_sensor.rf_restroom_one_motion",
+        "binary_sensor.rf_rf_motion_kitchen_zigbee_occupancy",
+        "input_boolean.bathroom_sticky",
+        "light.bathroom_mirror_light",
+        "light.turn_on"
+      ]
+    },
+    {
+      "order": 16,
+      "file": "config/016_bathroom_start_the_warm_water_pump_after_motion.yaml",
+      "source_file": "automations/bathroom_motion_triggered.yaml",
+      "source_index": 1,
+      "previous_alias": "Bathroom Motion triggered warm water pump starting",
+      "alias": "Bathroom: Start the warm-water pump after motion",
+      "entity_id": "automation.bathroom_motion_triggered_warm_water_pump_starting",
+      "previous_id": null,
+      "id": "ha_homelab_bathroom_start_the_warm_water_pump_after_motion",
+      "previous_metadata": {
+        "alias": "Bathroom Motion triggered warm water pump starting",
+        "description": "Bathroom Motion triggered warm water pump starting"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "a5955c71e9ae9b3b680852ad1a044e2e8713256d4126e63e857b7be71bc39972",
+      "references": [
+        "binary_sensor.rf_restroom_one_motion",
+        "switch.smart_toilet_2",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 17,
+      "file": "config/017_bathroom_two_turn_off_lights_after_motion_clears.yaml",
+      "source_file": "automations/bathroom_two_motion_off.yaml",
+      "source_index": 0,
+      "previous_alias": "Bathroom Two Motion off",
+      "alias": "Bathroom two: Turn off lights after motion clears",
+      "entity_id": "automation.bathroom_two_motion_off",
+      "previous_id": null,
+      "id": "ha_homelab_bathroom_two_turn_off_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Bathroom Two Motion off",
+        "description": "Bathroom Two Motion off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "13c56240d6c57e5967201cc42c0a83f0b149446b78d523100c083af40b4ebfcc",
+      "references": [
+        "binary_sensor.rf_studio_motion",
+        "input_boolean.bathroom_sticky",
+        "light.bathroom_two_light_l",
+        "light.turn_off"
+      ]
+    },
+    {
+      "order": 18,
+      "file": "config/018_bathroom_two_turn_on_lights_after_motion.yaml",
+      "source_file": "automations/bathroom_two_motion_triggered.yaml",
+      "source_index": 0,
+      "previous_alias": "Bathroom Two Motion triggered",
+      "alias": "Bathroom two: Turn on lights after motion",
+      "entity_id": "automation.bathroom_two_motion_triggered",
+      "previous_id": null,
+      "id": "ha_homelab_bathroom_two_turn_on_lights_after_motion",
+      "previous_metadata": {
+        "alias": "Bathroom Two Motion triggered",
+        "description": "Bathroom Two Motion triggered"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "29811aab962cfd58bab039e5fa4e43c1ce65de9d157c6b6e942b3774a4072d12",
+      "references": [
+        "binary_sensor.rf_studio_motion",
+        "input_boolean.bathroom_sticky",
+        "light.bathroom_two_light_l",
+        "light.turn_on"
+      ]
+    },
+    {
+      "order": 19,
+      "file": "config/019_bathroom_restore_the_warmer_after_one_minute_off.yaml",
+      "source_file": "automations/bathroom_warmer.yaml",
+      "source_index": 0,
+      "previous_alias": "Bathroom Warmer turn on if it is off for more than a minute",
+      "alias": "Bathroom: Restore the warmer after one minute off",
+      "entity_id": "automation.bathroom_warmer_turn_on_if_it_is_off_for_more_than_a_minute",
+      "previous_id": null,
+      "id": "ha_homelab_bathroom_restore_the_warmer_after_one_minute_off",
+      "previous_metadata": {
+        "alias": "Bathroom Warmer turn on if it is off for more than a minute",
+        "description": "Bathroom Warmer turn on if it is off for more than a minute"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "94c66c5514ad490930e500a105cb9fea3d800dc09a3abdbf1c60fc8309d55162",
+      "references": [
+        "input_boolean.bath_warmer_sticky",
+        "switch.bathroom_warmer_l",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 20,
+      "file": "config/020_bedroom_turn_off_lights_after_motion_clears.yaml",
+      "source_file": "automations/bedroom_motion_off.yaml",
+      "source_index": 0,
+      "previous_alias": "Bedroom Motion off",
+      "alias": "Bedroom: Turn off lights after motion clears",
+      "entity_id": "automation.bedroom_motion_off",
+      "previous_id": null,
+      "id": "ha_homelab_bedroom_turn_off_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Bedroom Motion off",
+        "description": "Bedroom Motion off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "15034acdbc86ce5fb6954a7e3624496cbf7ad7ac7bbff00f57d3c6e0d9adda79",
+      "references": [
+        "binary_sensor.rf_bedroom_motion",
+        "input_boolean.bedroom_sticky",
+        "sun.sun",
+        "switch.bedroom_lamp_l",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 21,
+      "file": "config/021_bedroom_turn_on_lights_after_motion.yaml",
+      "source_file": "automations/bedroom_motion_triggered.yaml",
+      "source_index": 0,
+      "previous_alias": "Bedroom Motion triggered",
+      "alias": "Bedroom: Turn on lights after motion",
+      "entity_id": "automation.bedroom_motion_triggered",
+      "previous_id": null,
+      "id": "ha_homelab_bedroom_turn_on_lights_after_motion",
+      "previous_metadata": {
+        "alias": "Bedroom Motion triggered",
+        "description": "Bedroom Motion triggered"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "b0b300d6bf6271ff623c66f0f2c6062ff83b8cd150f4509f12bc5054961a688a",
+      "references": [
+        "binary_sensor.rf_bedroom_motion",
+        "input_boolean.bedroom_sticky",
+        "sun.sun",
+        "switch.bedroom_lamp_l",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 22,
+      "file": "config/022_garage_toggle_lights_from_the_audio_button.yaml",
+      "source_file": "automations/button.yaml",
+      "source_index": 0,
+      "previous_alias": "audio_button_toggle_audio_switch",
+      "alias": "Garage: Toggle lights from the audio button",
+      "entity_id": "automation.audio_button_toggle_audio_switch",
+      "previous_id": null,
+      "id": "ha_homelab_garage_toggle_lights_from_the_audio_button",
+      "previous_metadata": {
+        "alias": "audio_button_toggle_audio_switch",
+        "description": "Audio button toggle Audio switch",
+        "mode": "single"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action",
+        "mode"
+      ],
+      "behavior_sha256": "fb8afbe13279f229b3bf647c1c2f8162a6e0510499059aff21bc611d748542ef",
+      "references": [
+        "light.garage",
+        "light.toggle"
+      ]
+    },
+    {
+      "order": 23,
+      "file": "config/023_media_start_the_plex_hub_playlist_from_the_sailor_button.yaml",
+      "source_file": "automations/button.yaml",
+      "source_index": 1,
+      "previous_alias": "Sailor switch",
+      "alias": "Media: Start the Plex Hub playlist from the Sailor button",
+      "entity_id": "automation.sailor_switch",
+      "previous_id": null,
+      "id": "ha_homelab_media_start_the_plex_hub_playlist_from_the_sailor_button",
+      "previous_metadata": {
+        "alias": "Sailor switch",
+        "description": "Sailor switch",
+        "mode": "single"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "triggers",
+        "actions",
+        "mode"
+      ],
+      "behavior_sha256": "407694f1daa36969736934254ac4eb4fac8570d9f14f4571058a6a78b294078e",
+      "references": [
+        "script.run_playlist_on_plex_hub"
+      ]
+    },
+    {
+      "order": 24,
+      "file": "config/024_decorative_lights_turn_off_the_laser_at_night.yaml",
+      "source_file": "automations/close_curtains_in_the_evening.yaml",
+      "source_index": 0,
+      "previous_alias": "Laser off at night",
+      "alias": "Decorative lights: Turn off the laser at night",
+      "entity_id": "automation.laser_off_at_night",
+      "previous_id": null,
+      "id": "ha_homelab_decorative_lights_turn_off_the_laser_at_night",
+      "previous_metadata": {
+        "alias": "Laser off at night"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "19d34356f008eed50c52aa02ee867ccea49ff3f5e7bcd98dfc2df8602ed6ccae",
+      "references": [
+        "input_boolean.curtains_sticky",
+        "sun.sun",
+        "switch.laser_l",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 25,
+      "file": "config/025_decorative_lights_turn_on_the_laser_in_the_evening.yaml",
+      "source_file": "automations/close_curtains_in_the_evening.yaml",
+      "source_index": 1,
+      "previous_alias": "Laser on in the evening",
+      "alias": "Decorative lights: Turn on the laser in the evening",
+      "entity_id": "automation.laser_on_in_the_evening",
+      "previous_id": null,
+      "id": "ha_homelab_decorative_lights_turn_on_the_laser_in_the_evening",
+      "previous_metadata": {
+        "alias": "Laser on in the evening"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "ffea72ea539e1f799397ccfe4bbcfb8a9797e72f94da03306441230d3c415149",
+      "references": [
+        "input_boolean.curtains_sticky",
+        "sun.sun",
+        "switch.laser_l",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 26,
+      "file": "config/026_curtains_close_in_the_evening_when_cloudy.yaml",
+      "source_file": "automations/close_curtains_in_the_evening.yaml",
+      "source_index": 2,
+      "previous_alias": "Close curtains in the evening if cloudy",
+      "alias": "Curtains: Close in the evening when cloudy",
+      "entity_id": "automation.close_curtains_in_the_evening_if_cloudy",
+      "previous_id": null,
+      "id": "ha_homelab_curtains_close_in_the_evening_when_cloudy",
+      "previous_metadata": {
+        "alias": "Close curtains in the evening if cloudy"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "e7ad0e43ee30e089e95ca208b23dbf55d923da4bc8daf862d3d55cd92e58105e",
+      "references": [
+        "cover.close_cover",
+        "cover.dining_curtains_l",
+        "cover.kitchen_curtains_l",
+        "cover.living_curtains_l",
+        "input_boolean.curtains_sticky",
+        "sensor.blink_porch_temperature",
+        "sun.sun"
+      ]
+    },
+    {
+      "order": 27,
+      "file": "config/027_curtains_close_in_the_evening.yaml",
+      "source_file": "automations/close_curtains_in_the_evening.yaml",
+      "source_index": 3,
+      "previous_alias": "Close curtains in the evening",
+      "alias": "Curtains: Close in the evening",
+      "entity_id": "automation.close_curtains_in_the_evening",
+      "previous_id": null,
+      "id": "ha_homelab_curtains_close_in_the_evening",
+      "previous_metadata": {
+        "alias": "Close curtains in the evening"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "84d51ba30817ea4d0555c50e97d00983718dd1447298eb41cdf6650c26360357",
+      "references": [
+        "cover.close_cover",
+        "cover.dining_curtains_l",
+        "cover.kitchen_curtains_l",
+        "cover.living_curtains_l",
+        "cover.office_curtains_r",
+        "input_boolean.curtains_sticky",
+        "sun.sun",
+        "switch.dining_guard_3",
+        "switch.kitchen_guard_1",
+        "switch.studio_guard_1",
+        "switch.turn_off",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 28,
+      "file": "config/028_curtains_close_bedroom_curtains_in_the_evening.yaml",
+      "source_file": "automations/close_curtains_in_the_evening.yaml",
+      "source_index": 4,
+      "previous_alias": "Close bedrooms curtains in the evening",
+      "alias": "Curtains: Close bedroom curtains in the evening",
+      "entity_id": "automation.close_bedrooms_curtains_in_the_evening",
+      "previous_id": null,
+      "id": "ha_homelab_curtains_close_bedroom_curtains_in_the_evening",
+      "previous_metadata": {
+        "alias": "Close bedrooms curtains in the evening"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "f2222f72bfd0b570b8ba9437501827e8596c1db5593b6bf498360948aaf9e41e",
+      "references": [
+        "cover.bedroom_curtains_l",
+        "cover.close_cover",
+        "cover.room_two_curtains_one_l",
+        "cover.room_two_curtains_two_l",
+        "input_boolean.curtains_sticky",
+        "sun.sun",
+        "switch.bedroom_guard_3_bedroom_guard_3",
+        "switch.turn_off",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 29,
+      "file": "config/029_curtains_close_sheer_curtains_in_the_evening.yaml",
+      "source_file": "automations/close_curtains_in_the_evening.yaml",
+      "source_index": 5,
+      "previous_alias": "Close light curtains in the evening",
+      "alias": "Curtains: Close sheer curtains in the evening",
+      "entity_id": "automation.close_light_curtains_in_the_evening",
+      "previous_id": null,
+      "id": "ha_homelab_curtains_close_sheer_curtains_in_the_evening",
+      "previous_metadata": {
+        "alias": "Close light curtains in the evening"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "0e5a3fcefa0fc51afff1466207f8120968903e513bb6ca2fb11505a17d5a0c70",
+      "references": [
+        "cover.close_cover",
+        "cover.living_light_curtains_l",
+        "input_boolean.curtains_sticky",
+        "sun.sun"
+      ]
+    },
+    {
+      "order": 30,
+      "file": "config/030_dining_room_dim_living_room_lights_after_motion_clears.yaml",
+      "source_file": "automations/dinning_motion_dim_living.yaml",
+      "source_index": 0,
+      "previous_alias": "Dinning Motion dim living",
+      "alias": "Dining room: Dim living-room lights after motion clears",
+      "entity_id": "automation.dinning_motion_dim_living",
+      "previous_id": null,
+      "id": "ha_homelab_dining_room_dim_living_room_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Dinning Motion dim living",
+        "description": "Dinning Motion dim living"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "dc9f7f0f0af23c1b96fab346ecbeee103a9a8cfb59a8faefa9d7e3fb5658c9d5",
+      "references": [
+        "binary_sensor.rf_dinner_motion",
+        "binary_sensor.rf_dinner_motion_two",
+        "binary_sensor.rf_lobby_motion",
+        "input_boolean.living_room_sticky",
+        "light.arc_lamp",
+        "light.dinning_wall_one",
+        "light.turn_on",
+        "sun.sun"
+      ]
+    },
+    {
+      "order": 31,
+      "file": "config/031_dining_room_turn_off_lights_after_motion_clears.yaml",
+      "source_file": "automations/dinning_motion_off.yaml",
+      "source_index": 0,
+      "previous_alias": "Dinning Motion off",
+      "alias": "Dining room: Turn off lights after motion clears",
+      "entity_id": "automation.dinning_motion_off",
+      "previous_id": null,
+      "id": "ha_homelab_dining_room_turn_off_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Dinning Motion off",
+        "description": "Dinning Motion off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "2e710cffb943aa8c788b0359168df859c4aabf30b7e76d80fc88363928479d32",
+      "references": [
+        "binary_sensor.rf_dinner_motion",
+        "binary_sensor.rf_dinner_motion_two",
+        "input_boolean.dining_room_sticky",
+        "light.dining_lamp_m",
+        "light.dining_lights_dimmer_l",
+        "light.turn_off",
+        "script.notify_mqtt_log",
+        "sun.sun",
+        "switch.dining_wall_light_2",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 32,
+      "file": "config/032_dining_room_turn_off_living_room_lights_after_motion_clears.yaml",
+      "source_file": "automations/dinning_motion_off_living.yaml",
+      "source_index": 0,
+      "previous_alias": "Dinning Motion off living",
+      "alias": "Dining room: Turn off living-room lights after motion clears",
+      "entity_id": "automation.dinning_motion_off_living",
+      "previous_id": null,
+      "id": "ha_homelab_dining_room_turn_off_living_room_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Dinning Motion off living",
+        "description": "Dinning Motion off living"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "6ddc103b91a20751ec88ba6f0d71668f472fc8c082a7f4966dc36ff3d9d892fa",
+      "references": [
+        "binary_sensor.rf_dinner_motion",
+        "binary_sensor.rf_dinner_motion_two",
+        "binary_sensor.rf_lobby_motion",
+        "input_boolean.living_room_sticky",
+        "light.arc_lamp",
+        "light.black_lamp",
+        "light.dinning_wall_one",
+        "light.turn_off",
+        "sun.sun"
+      ]
+    },
+    {
+      "order": 33,
+      "file": "config/033_dining_room_turn_on_lights_after_motion.yaml",
+      "source_file": "automations/dinning_motion_triggered.yaml",
+      "source_index": 0,
+      "previous_alias": "Dinning Motion triggered",
+      "alias": "Dining room: Turn on lights after motion",
+      "entity_id": "automation.dinning_motion_triggered",
+      "previous_id": null,
+      "id": "ha_homelab_dining_room_turn_on_lights_after_motion",
+      "previous_metadata": {
+        "alias": "Dinning Motion triggered",
+        "description": "Dinning Motion triggered"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "614f8816247fd14abce3c770d2bfe5976616f0c654259492d58682a1ee7cbc93",
+      "references": [
+        "binary_sensor.rf_dinner_motion",
+        "binary_sensor.rf_dinner_motion_two",
+        "input_boolean.dining_room_sticky",
+        "light.arc_lamp_m",
+        "light.dining_lamp_m",
+        "light.turn_on",
+        "script.notify_mqtt_log",
+        "sun.sun",
+        "switch.dining_wall_light_2",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 34,
+      "file": "config/034_dining_room_turn_on_living_room_lights_after_motion.yaml",
+      "source_file": "automations/dinning_motion_triggered_living.yaml",
+      "source_index": 0,
+      "previous_alias": "Dinning Motion triggered living",
+      "alias": "Dining room: Turn on living-room lights after motion",
+      "entity_id": "automation.dinning_motion_triggered_living",
+      "previous_id": null,
+      "id": "ha_homelab_dining_room_turn_on_living_room_lights_after_motion",
+      "previous_metadata": {
+        "alias": "Dinning Motion triggered living",
+        "description": "Dinning Motion triggered living"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "abcf6dd191cf93361bb369fe63835123d23db394506f0cbe24673d787508f848",
+      "references": [
+        "binary_sensor.rf_dinner_motion",
+        "binary_sensor.rf_dinner_motion_two",
+        "binary_sensor.rf_lobby_motion",
+        "input_boolean.living_room_sticky",
+        "light.arc_lamp",
+        "light.dinning_wall_one",
+        "light.turn_on",
+        "sun.sun",
+        "switch.7636703898f4abd20462"
+      ]
+    },
+    {
+      "order": 35,
+      "file": "config/035_front_camera_capture_motion_and_notify_displays.yaml",
+      "source_file": "automations/front_motion.yaml",
+      "source_index": 0,
+      "previous_alias": "Front Motion",
+      "alias": "Front camera: Capture motion and notify displays",
+      "entity_id": "automation.front_motion",
+      "previous_id": null,
+      "id": "ha_homelab_front_camera_capture_motion_and_notify_displays",
+      "previous_metadata": {
+        "alias": "Front Motion",
+        "description": "Front Motion"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "c51737927c248cdcc257226e7ea0274772772accbb2c36ee9f3a753e48faed06",
+      "references": [
+        "camera.front_camera",
+        "camera.snapshot",
+        "notify.imac21",
+        "notify.roomba"
+      ]
+    },
+    {
+      "order": 36,
+      "file": "config/036_garage_camera_capture_motion_and_notify_displays.yaml",
+      "source_file": "automations/garage_motion.yaml",
+      "source_index": 0,
+      "previous_alias": "Garage Motion",
+      "alias": "Garage camera: Capture motion and notify displays",
+      "entity_id": "automation.garage_motion",
+      "previous_id": null,
+      "id": "ha_homelab_garage_camera_capture_motion_and_notify_displays",
+      "previous_metadata": {
+        "alias": "Garage Motion",
+        "description": "Garage Motion"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "e03e82919ec35883dbe73c3927297bddc766981f94d3b4ab466a9768db5f6d62",
+      "references": [
+        "camera.garage_camera",
+        "camera.snapshot",
+        "notify.imac21",
+        "notify.roomba",
+        "script.notify_mqtt"
+      ]
+    },
+    {
+      "order": 37,
+      "file": "config/037_hallway_dim_lights_after_motion_clears.yaml",
+      "source_file": "automations/hallway_motion_dim.yaml",
+      "source_index": 0,
+      "previous_alias": "Hallway Motion dim",
+      "alias": "Hallway: Dim lights after motion clears",
+      "entity_id": "automation.hallway_motion_dim",
+      "previous_id": null,
+      "id": "ha_homelab_hallway_dim_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Hallway Motion dim",
+        "description": "Hallway Motion dim"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "451aff703e76c706420579917d8ff3c04c2c6c0c71c21bc923b8edf048687380",
+      "references": [
+        "binary_sensor.rf_hallway_motion",
+        "binary_sensor.rf_hallway_two_motion",
+        "input_boolean.hallway_sticky",
+        "light.hall_1_m",
+        "light.hall_2_m",
+        "light.turn_on",
+        "sun.sun"
+      ]
+    },
+    {
+      "order": 38,
+      "file": "config/038_hallway_turn_off_lights_after_motion_clears.yaml",
+      "source_file": "automations/hallway_motion_off.yaml",
+      "source_index": 0,
+      "previous_alias": "Hallway Motion off",
+      "alias": "Hallway: Turn off lights after motion clears",
+      "entity_id": "automation.hallway_motion_off",
+      "previous_id": null,
+      "id": "ha_homelab_hallway_turn_off_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Hallway Motion off",
+        "description": "Hallway Motion off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "8bb136dc967026ef2c22357cd9c555da84ed42cf50813a4c49751b1cda46c321",
+      "references": [
+        "binary_sensor.rf_hallway_motion",
+        "binary_sensor.rf_hallway_two_motion",
+        "input_boolean.hallway_sticky",
+        "light.hall_1_m",
+        "light.hall_2_m",
+        "light.turn_off",
+        "sun.sun"
+      ]
+    },
+    {
+      "order": 39,
+      "file": "config/039_hallway_turn_off_lights_in_the_morning.yaml",
+      "source_file": "automations/hallway_motion_off.yaml",
+      "source_index": 1,
+      "previous_alias": "Hallway off in the morning",
+      "alias": "Hallway: Turn off lights in the morning",
+      "entity_id": "automation.hallway_off_in_the_morning",
+      "previous_id": null,
+      "id": "ha_homelab_hallway_turn_off_lights_in_the_morning",
+      "previous_metadata": {
+        "alias": "Hallway off in the morning"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "da2515b479162c5aa1e0c2558836fc375b0b7a073bce2c2225ea244f7836f612",
+      "references": [
+        "light.hall_1_m",
+        "light.hall_2_m",
+        "light.turn_off"
+      ]
+    },
+    {
+      "order": 40,
+      "file": "config/040_hallway_turn_on_lights_after_motion.yaml",
+      "source_file": "automations/hallway_motion_triggered.yaml",
+      "source_index": 0,
+      "previous_alias": "Hallway Motion triggered",
+      "alias": "Hallway: Turn on lights after motion",
+      "entity_id": "automation.hallway_motion_triggered",
+      "previous_id": null,
+      "id": "ha_homelab_hallway_turn_on_lights_after_motion",
+      "previous_metadata": {
+        "alias": "Hallway Motion triggered",
+        "description": "Hallway Motion triggered"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "2f3338d15465f0582db5a6d662498932477babdb2bbe25387ffa935395c7b19e",
+      "references": [
+        "binary_sensor.rf_hallway_motion",
+        "binary_sensor.rf_hallway_two_motion",
+        "input_boolean.hallway_sticky",
+        "light.hall_1_m",
+        "light.hall_2_m",
+        "light.turn_on",
+        "script.notify_mqtt_log",
+        "sun.sun"
+      ]
+    },
+    {
+      "order": 41,
+      "file": "config/041_studio_enable_the_manual_lighting_override_from_a_notification.yaml",
+      "source_file": "automations/html5_notification_clicked.yaml",
+      "source_index": 0,
+      "previous_alias": "HTML5 push notification action button clicked studio_sticky",
+      "alias": "Studio: Enable the manual lighting override from a notification",
+      "entity_id": "automation.html5_push_notification_action_button_clicked_studio_sticky",
+      "previous_id": null,
+      "id": "ha_homelab_studio_enable_the_manual_lighting_override_from_a_notification",
+      "previous_metadata": {
+        "alias": "HTML5 push notification action button clicked studio_sticky"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "9b130e365b671ce22f59e4f8bf25c0801354bcd6613449260c2742ea541a699e",
+      "references": [
+        "input_boolean.studio_sticky",
+        "input_boolean.turn_on"
+      ]
+    },
+    {
+      "order": 42,
+      "file": "config/042_studio_clear_the_manual_lighting_override_from_a_notification.yaml",
+      "source_file": "automations/html5_notification_clicked.yaml",
+      "source_index": 1,
+      "previous_alias": "HTML5 push notification action button clicked studio_unsticky",
+      "alias": "Studio: Clear the manual lighting override from a notification",
+      "entity_id": "automation.html5_push_notification_action_button_clicked_studio_unsticky",
+      "previous_id": null,
+      "id": "ha_homelab_studio_clear_the_manual_lighting_override_from_a_notification",
+      "previous_metadata": {
+        "alias": "HTML5 push notification action button clicked studio_unsticky"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "98dbdf2d7aa7fa4f288f62b28e5ef47779f51bfa2156d658c54bf47b4fb420b4",
+      "references": [
+        "input_boolean.studio_sticky",
+        "input_boolean.turn_off"
+      ]
+    },
+    {
+      "order": 43,
+      "file": "config/043_notifications_dispatch_ifttt_webhook_actions.yaml",
+      "source_file": "automations/iftt_trigger.yaml",
+      "source_index": 0,
+      "previous_alias": "IFTTT trigger",
+      "alias": "Notifications: Dispatch IFTTT webhook actions",
+      "entity_id": "automation.ifttt_trigger",
+      "previous_id": null,
+      "id": "ha_homelab_notifications_dispatch_ifttt_webhook_actions",
+      "previous_metadata": {
+        "alias": "IFTTT trigger"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "feb557d0b6f58d2f7f3e01ec1ed052f67f141dd4dfefc81d371df8985fcf0fdc",
+      "references": []
+    },
+    {
+      "order": 44,
+      "file": "config/044_cameras_bridge_kerberos_recordings_to_motion_topics.yaml",
+      "source_file": "automations/kerberos_to_kios_bridge.yaml",
+      "source_index": 0,
+      "previous_alias": "Kerberos agent motion to kios bridge",
+      "alias": "Cameras: Bridge Kerberos recordings to motion topics",
+      "entity_id": "automation.kerberos_agent_motion_to_kios_bridge",
+      "previous_id": "kerberos_to_kios_bridge",
+      "id": "kerberos_to_kios_bridge",
+      "previous_metadata": {
+        "id": "kerberos_to_kios_bridge",
+        "alias": "Kerberos agent motion to kios bridge",
+        "description": "Map finalized Kerberos recordings (kerberos/agent/+) to legacy kios topics for HA notifications",
+        "mode": "queued"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "id",
+        "description",
+        "mode",
+        "max",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "eec02a1f3a17eac725b177065dd9dfda071b4aa0fca712cf3b0b9389012f5f49",
+      "references": []
+    },
+    {
+      "order": 45,
+      "file": "config/045_kitchen_turn_on_the_table_lamp_after_motion.yaml",
+      "source_file": "automations/kitchen.yaml",
+      "source_index": 0,
+      "previous_alias": "Table lamp Motion triggered",
+      "alias": "Kitchen: Turn on the table lamp after motion",
+      "entity_id": "automation.table_lamp_motion_triggered",
+      "previous_id": null,
+      "id": "ha_homelab_kitchen_turn_on_the_table_lamp_after_motion",
+      "previous_metadata": {
+        "alias": "Table lamp Motion triggered",
+        "description": "Table lamp Motion triggered"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "a04868e10a1ee8d069e5d222826b8fb5b505e7189d3612c02122a2e9ad59b2ba",
+      "references": [
+        "binary_sensor.presence_sensor_1_presence",
+        "binary_sensor.rf_counter_motion",
+        "binary_sensor.rf_tea_motion",
+        "input_boolean.kitchen_sticky",
+        "light.kitchen_lamp_m",
+        "light.turn_on",
+        "script.notify_mqtt_log",
+        "sun.sun"
+      ]
+    },
+    {
+      "order": 46,
+      "file": "config/046_kitchen_dim_the_table_lamp_after_motion_clears.yaml",
+      "source_file": "automations/kitchen.yaml",
+      "source_index": 1,
+      "previous_alias": "Table Lamp Motion Dim",
+      "alias": "Kitchen: Dim the table lamp after motion clears",
+      "entity_id": "automation.table_lamp_motion_dim",
+      "previous_id": null,
+      "id": "ha_homelab_kitchen_dim_the_table_lamp_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Table Lamp Motion Dim",
+        "description": "Table Lamp Motion Dim"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "63270a84c9763521a64a2ad0af03f0f827116a1cd206b24a2f17c045f5ee9454",
+      "references": [
+        "group.kitchen_motion",
+        "input_boolean.kitchen_sticky",
+        "light.kitchen_lamp_m",
+        "light.turn_on",
+        "script.notify_mqtt_log",
+        "sun.sun"
+      ]
+    },
+    {
+      "order": 47,
+      "file": "config/047_kitchen_turn_off_the_table_lamp_after_motion_clears.yaml",
+      "source_file": "automations/kitchen.yaml",
+      "source_index": 2,
+      "previous_alias": "Table Lamp Motion off",
+      "alias": "Kitchen: Turn off the table lamp after motion clears",
+      "entity_id": "automation.table_lamp_motion_off",
+      "previous_id": null,
+      "id": "ha_homelab_kitchen_turn_off_the_table_lamp_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Table Lamp Motion off",
+        "description": "Table Lamp Motion off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "ed8f774c2968fbd09f16b3f2aa66427c2ed597e14248dc984cdc87e8ba5109aa",
+      "references": [
+        "binary_sensor.presence_sensor_1_presence",
+        "group.kitchen_motion",
+        "input_boolean.kitchen_sticky",
+        "light.kitchen_lamp_m",
+        "light.turn_off",
+        "script.notify_mqtt_log",
+        "sun.sun"
+      ]
+    },
+    {
+      "order": 48,
+      "file": "config/048_kitchen_turn_off_the_table_lamp_after_prolonged_inactivity.yaml",
+      "source_file": "automations/kitchen.yaml",
+      "source_index": 3,
+      "previous_alias": "Table Lamp Motion off 40",
+      "alias": "Kitchen: Turn off the table lamp after prolonged inactivity",
+      "entity_id": "automation.table_lamp_motion_off_40",
+      "previous_id": null,
+      "id": "ha_homelab_kitchen_turn_off_the_table_lamp_after_prolonged_inactivity",
+      "previous_metadata": {
+        "alias": "Table Lamp Motion off 40",
+        "description": "Table Lamp Motion off 40"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "f1b1853f9effef7b3cc4273c2e0aa586d1ddd3f2e623bf1bdc212bacfc3ec428",
+      "references": [
+        "group.kitchen_motion",
+        "input_boolean.kitchen_sticky",
+        "light.kitchen_lamp_m",
+        "light.turn_off",
+        "script.notify_mqtt_log",
+        "sun.sun"
+      ]
+    },
+    {
+      "order": 49,
+      "file": "config/049_kitchen_turn_off_the_table_lamp_in_the_morning.yaml",
+      "source_file": "automations/kitchen.yaml",
+      "source_index": 4,
+      "previous_alias": "Table Lamp off in the morning",
+      "alias": "Kitchen: Turn off the table lamp in the morning",
+      "entity_id": "automation.table_lamp_off_in_the_morning",
+      "previous_id": null,
+      "id": "ha_homelab_kitchen_turn_off_the_table_lamp_in_the_morning",
+      "previous_metadata": {
+        "alias": "Table Lamp off in the morning"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "e30424116c937f614d7db60f78a390c74969fc949a40cc7357b75a0caa6f79a6",
+      "references": [
+        "light.kitchen_lamp_m",
+        "light.turn_off"
+      ]
+    },
+    {
+      "order": 50,
+      "file": "config/050_kitchen_turn_on_counter_lights_after_motion.yaml",
+      "source_file": "automations/kitchen.yaml",
+      "source_index": 5,
+      "previous_alias": "Counter Motion triggered",
+      "alias": "Kitchen: Turn on counter lights after motion",
+      "entity_id": "automation.counter_motion_triggered",
+      "previous_id": null,
+      "id": "ha_homelab_kitchen_turn_on_counter_lights_after_motion",
+      "previous_metadata": {
+        "alias": "Counter Motion triggered",
+        "description": "Counter Motion triggered"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "862404e8c2400e985c92ba49e33841611d14b3175a9441af6e1b81dbae336f52",
+      "references": [
+        "binary_sensor.presence_sensor_1_moving_target",
+        "binary_sensor.presence_sensor_1_presence",
+        "binary_sensor.rf_counter_motion",
+        "binary_sensor.rf_presence_sensor_1_fast_motion_signal",
+        "input_boolean.kitchen_sticky",
+        "light.led_under_cabinet_l",
+        "light.turn_on",
+        "script.notify_mqtt_log"
+      ]
+    },
+    {
+      "order": 51,
+      "file": "config/051_kitchen_turn_off_counter_lights_after_motion_clears.yaml",
+      "source_file": "automations/kitchen.yaml",
+      "source_index": 6,
+      "previous_alias": "Counter Motion off",
+      "alias": "Kitchen: Turn off counter lights after motion clears",
+      "entity_id": "automation.counter_motion_off",
+      "previous_id": null,
+      "id": "ha_homelab_kitchen_turn_off_counter_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Counter Motion off",
+        "description": "Counter Motion off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "f2ba968120c1a7c336c6c4d821ee51fe433ac06f3e964f26aef85b3cf550a206",
+      "references": [
+        "binary_sensor.presence_sensor_1_presence",
+        "binary_sensor.rf_counter_motion",
+        "light.led_under_cabinet_l",
+        "light.turn_off",
+        "script.notify_mqtt_log"
+      ]
+    },
+    {
+      "order": 52,
+      "file": "config/052_kitchen_retry_turning_off_unavailable_counter_lights.yaml",
+      "source_file": "automations/kitchen.yaml",
+      "source_index": 7,
+      "previous_alias": "Counter Motion off LED Unknown Recovery Check",
+      "alias": "Kitchen: Retry turning off unavailable counter lights",
+      "entity_id": "automation.counter_motion_off_led_unknown_recovery_check",
+      "previous_id": null,
+      "id": "ha_homelab_kitchen_retry_turning_off_unavailable_counter_lights",
+      "previous_metadata": {
+        "alias": "Counter Motion off LED Unknown Recovery Check"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "e1f02dfbce908d81322540fc60401326f187b25f128a189bd35ef408c64c2f73",
+      "references": [
+        "binary_sensor.rf_counter_motion",
+        "light.led_under_cabinet_l",
+        "light.turn_off",
+        "script.notify_mqtt_log"
+      ]
+    },
+    {
+      "order": 53,
+      "file": "config/053_kitchen_turn_on_tea_area_lights_after_motion.yaml",
+      "source_file": "automations/kitchen.yaml",
+      "source_index": 8,
+      "previous_alias": "Tea Motion triggered",
+      "alias": "Kitchen: Turn on tea-area lights after motion",
+      "entity_id": "automation.tea_motion_triggered",
+      "previous_id": null,
+      "id": "ha_homelab_kitchen_turn_on_tea_area_lights_after_motion",
+      "previous_metadata": {
+        "alias": "Tea Motion triggered",
+        "description": "Tea Motion triggered"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "4451c5e928b8690f246d81f6f43aa7541cae8b2034714031dd80e194b46171ec",
+      "references": [
+        "binary_sensor.presence_sensor_1_presence",
+        "binary_sensor.rf_tea_motion",
+        "input_boolean.kitchen_sticky",
+        "light.led_under_cabinet_2_l",
+        "light.turn_on",
+        "sun.sun"
+      ]
+    },
+    {
+      "order": 54,
+      "file": "config/054_kitchen_turn_off_tea_area_lights_after_motion_clears.yaml",
+      "source_file": "automations/kitchen.yaml",
+      "source_index": 9,
+      "previous_alias": "Tea Motion off",
+      "alias": "Kitchen: Turn off tea-area lights after motion clears",
+      "entity_id": "automation.tea_motion_off",
+      "previous_id": null,
+      "id": "ha_homelab_kitchen_turn_off_tea_area_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Tea Motion off",
+        "description": "Tea Motion off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "41b3225829fbe4b2e7b1eeb69ae4fb20d37bc3d78e9af6a2823d5f898e569bc2",
+      "references": [
+        "binary_sensor.presence_sensor_1_presence",
+        "binary_sensor.rf_tea_motion",
+        "input_boolean.kitchen_sticky",
+        "light.led_under_cabinet_2_l",
+        "light.turn_off",
+        "sun.sun"
+      ]
+    },
+    {
+      "order": 55,
+      "file": "config/055_living_room_dim_lights_after_motion_clears.yaml",
+      "source_file": "automations/living_motion_dim.yaml",
+      "source_index": 0,
+      "previous_alias": "Living Motion dim",
+      "alias": "Living room: Dim lights after motion clears",
+      "entity_id": "automation.living_motion_dim",
+      "previous_id": null,
+      "id": "ha_homelab_living_room_dim_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Living Motion dim",
+        "description": "Living Motion dim"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "3ec1142cd6ae7938b4f2febb74dd2feec7a813e16102e0cd6a4e4481d5be7166",
+      "references": [
+        "binary_sensor.rf_living_one_motion",
+        "input_boolean.living_room_sticky",
+        "light.arc_lamp",
+        "light.purple_lamp",
+        "light.turn_on",
+        "sun.sun",
+        "switch.7636703898f4abd20462"
+      ]
+    },
+    {
+      "order": 56,
+      "file": "config/056_living_room_apply_evening_lighting_after_motion.yaml",
+      "source_file": "automations/living_motion_evening.yaml",
+      "source_index": 0,
+      "previous_alias": "Living Motion evening",
+      "alias": "Living room: Apply evening lighting after motion",
+      "entity_id": "automation.living_motion_evening",
+      "previous_id": null,
+      "id": "ha_homelab_living_room_apply_evening_lighting_after_motion",
+      "previous_metadata": {
+        "alias": "Living Motion evening",
+        "description": "Living Motion evening"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "8dfcfc87ef881ecdef2a101121d61c170bf3d0c2c1d382103345133f55801bd6",
+      "references": [
+        "input_boolean.living_room_sticky",
+        "light.arc_lamp",
+        "light.turn_on",
+        "sun.sun",
+        "switch.45142045c82b96c20281",
+        "switch.7636703898f4abd20462",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 57,
+      "file": "config/057_living_room_turn_off_lights_after_motion_clears.yaml",
+      "source_file": "automations/living_motion_off.yaml",
+      "source_index": 0,
+      "previous_alias": "Living Motion off",
+      "alias": "Living room: Turn off lights after motion clears",
+      "entity_id": "automation.living_motion_off",
+      "previous_id": null,
+      "id": "ha_homelab_living_room_turn_off_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Living Motion off",
+        "description": "Living Motion off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "df71bc56e8c2edd48c34d3586182cdb5b8880b13d69c39e0353d25d59a3f5a9d",
+      "references": [
+        "binary_sensor.rf_living_one_motion",
+        "input_boolean.living_room_sticky",
+        "light.arc_lamp",
+        "light.turn_off",
+        "sun.sun",
+        "switch.7636703898f4abd20462"
+      ]
+    },
+    {
+      "order": 58,
+      "file": "config/058_living_room_turn_off_devices_after_motion_clears.yaml",
+      "source_file": "automations/living_motion_off_devices.yaml",
+      "source_index": 0,
+      "previous_alias": "Living Motion off devices",
+      "alias": "Living room: Turn off devices after motion clears",
+      "entity_id": "automation.living_motion_off_devices",
+      "previous_id": null,
+      "id": "ha_homelab_living_room_turn_off_devices_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Living Motion off devices",
+        "description": "Living Motion off devices"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "132bfc45da28aa31efcdaa36d0266d8b395829dc2cccc9db0e019d75383629fb",
+      "references": [
+        "binary_sensor.rf_living_one_motion",
+        "input_boolean.living_room_sticky",
+        "switch.01200209600194536430",
+        "switch.7636703898f4abd20462",
+        "switch.7636703898f4abd205af",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 59,
+      "file": "config/059_living_room_turn_off_loud_devices_after_motion_clears.yaml",
+      "source_file": "automations/living_motion_off_devices_loud.yaml",
+      "source_index": 0,
+      "previous_alias": "Living Motion off devices loud",
+      "alias": "Living room: Turn off loud devices after motion clears",
+      "entity_id": "automation.living_motion_off_devices_loud",
+      "previous_id": null,
+      "id": "ha_homelab_living_room_turn_off_loud_devices_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Living Motion off devices loud",
+        "description": "Living Motion off devices loud"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "f60d6724e219f7d6e49c1fa979d8e0d1af7eba86e3904f41bc7750a9b38020d3",
+      "references": [
+        "binary_sensor.rf_living_one_motion",
+        "input_boolean.living_room_sticky",
+        "input_boolean.silent_mode",
+        "switch.0220049668c63aa69c01_1",
+        "switch.02200496ecfabc911bc1_2",
+        "switch.06200903b4e62d29879e_1",
+        "switch.7636703898f4abd20462",
+        "switch.7636703898f4abd205af",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 60,
+      "file": "config/060_living_room_turn_on_lights_after_motion.yaml",
+      "source_file": "automations/living_motion_triggered.yaml",
+      "source_index": 0,
+      "previous_alias": "Living Motion triggered",
+      "alias": "Living room: Turn on lights after motion",
+      "entity_id": "automation.living_motion_triggered",
+      "previous_id": null,
+      "id": "ha_homelab_living_room_turn_on_lights_after_motion",
+      "previous_metadata": {
+        "alias": "Living Motion triggered",
+        "description": "Living Motion triggered"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "00efd037a20124b2e0ab6a7d2dd961b1665556f846529afb012a41a8d86be97e",
+      "references": [
+        "binary_sensor.rf_living_one_motion",
+        "input_boolean.living_room_sticky",
+        "light.arc_lamp",
+        "light.turn_on",
+        "sun.sun",
+        "switch.7636703898f4abd20462"
+      ]
+    },
+    {
+      "order": 61,
+      "file": "config/061_living_room_turn_on_devices_after_motion.yaml",
+      "source_file": "automations/living_motion_triggered_devices.yaml",
+      "source_index": 0,
+      "previous_alias": "Living Motion triggered devices",
+      "alias": "Living room: Turn on devices after motion",
+      "entity_id": "automation.living_motion_triggered_devices",
+      "previous_id": null,
+      "id": "ha_homelab_living_room_turn_on_devices_after_motion",
+      "previous_metadata": {
+        "alias": "Living Motion triggered devices",
+        "description": "Living Motion triggered devices"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "c1f0ddc7b28fc6419a37a163c2e65d3a289ab2bbc311d9a41fbc53e4b67667c6",
+      "references": [
+        "binary_sensor.rf_living_one_motion",
+        "input_boolean.living_room_sticky",
+        "switch.01200209600194536430",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 62,
+      "file": "config/062_living_room_observe_motion_for_the_legacy_loud_device_rule.yaml",
+      "source_file": "automations/living_motion_triggered_devices_loud.yaml",
+      "source_index": 0,
+      "previous_alias": "Living Motion triggered devices loud",
+      "alias": "Living room: Observe motion for the legacy loud-device rule",
+      "entity_id": "automation.living_motion_triggered_devices_loud",
+      "previous_id": null,
+      "id": "ha_homelab_living_room_observe_motion_for_the_legacy_loud_device_rule",
+      "previous_metadata": {
+        "alias": "Living Motion triggered devices loud",
+        "description": "Living Motion triggered devices loud"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "9b4163e630c4824f5c3c30710afdbb8a9a66a648d770d797295d14d60fbf7f7d",
+      "references": [
+        "binary_sensor.rf_living_one_motion",
+        "input_boolean.living_room_sticky",
+        "input_boolean.silent_mode",
+        "switch.7636703898f4abd20462"
+      ]
+    },
+    {
+      "order": 63,
+      "file": "config/063_lobby_turn_off_lights_after_motion_clears.yaml",
+      "source_file": "automations/lobby_motion_off.yaml",
+      "source_index": 0,
+      "previous_alias": "Lobby Motion off",
+      "alias": "Lobby: Turn off lights after motion clears",
+      "entity_id": "automation.lobby_motion_off",
+      "previous_id": null,
+      "id": "ha_homelab_lobby_turn_off_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Lobby Motion off",
+        "description": "Lobby Motion off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "9e24fef098ba921ed2e0b74252d4dadf50306637be94cdba2eebc8d5da899cfc",
+      "references": [
+        "binary_sensor.rf_lobby_motion",
+        "input_boolean.lobby_sticky",
+        "sun.sun",
+        "switch.dining_wall_light_2",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 64,
+      "file": "config/064_lobby_turn_on_lights_after_motion.yaml",
+      "source_file": "automations/lobby_motion_triggered.yaml",
+      "source_index": 0,
+      "previous_alias": "Lobby Motion triggered",
+      "alias": "Lobby: Turn on lights after motion",
+      "entity_id": "automation.lobby_motion_triggered",
+      "previous_id": null,
+      "id": "ha_homelab_lobby_turn_on_lights_after_motion",
+      "previous_metadata": {
+        "alias": "Lobby Motion triggered",
+        "description": "Lobby Motion triggered"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "60218c54fb9143c0329aa5992ad581e94f941c95db9aad120ed16e5e2bead769",
+      "references": [
+        "binary_sensor.rf_lobby_motion",
+        "input_boolean.lobby_sticky",
+        "sun.sun",
+        "switch.dining_wall_light_2",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 65,
+      "file": "config/065_diagnostics_apply_the_selected_log_level.yaml",
+      "source_file": "automations/log_level.yaml",
+      "source_index": 0,
+      "previous_alias": "Log Level",
+      "alias": "Diagnostics: Apply the selected log level",
+      "entity_id": "automation.log_level",
+      "previous_id": null,
+      "id": "ha_homelab_diagnostics_apply_the_selected_log_level",
+      "previous_metadata": {
+        "alias": "Log Level"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "2afa2bbe8df2042a332ae2665eb84b3101d527ab8f544b78f6d804ff6ee8cc09",
+      "references": [
+        "input_select.log_level"
+      ]
+    },
+    {
+      "order": 66,
+      "file": "config/066_mailbox_announce_activity_and_flash_the_indicator.yaml",
+      "source_file": "automations/mailbox_triggered.yaml",
+      "source_index": 0,
+      "previous_alias": "Mailbox triggered",
+      "alias": "Mailbox: Announce activity and flash the indicator",
+      "entity_id": "automation.mailbox_triggered",
+      "previous_id": null,
+      "id": "ha_homelab_mailbox_announce_activity_and_flash_the_indicator",
+      "previous_metadata": {
+        "alias": "Mailbox triggered",
+        "description": "Mailbox triggered"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "860d89945969db0cae8c5a8ea3a48f5d44a8c0be460b1904e228130b451b3ced",
+      "references": [
+        "binary_sensor.postbox",
+        "light.purple_lamp",
+        "light.toggle",
+        "light.turn_off",
+        "media_player.bathroom_echo_dot",
+        "media_player.living_room_echo",
+        "media_player.room_two_bedroom_echo_dot",
+        "media_player.household_echo_display",
+        "notify.alexa_media"
+      ]
+    },
+    {
+      "order": 67,
+      "file": "config/067_mailbox_send_browser_and_mobile_activity_notifications.yaml",
+      "source_file": "automations/mailbox_triggered.yaml",
+      "source_index": 1,
+      "previous_alias": "Mailbox triggered msg",
+      "alias": "Mailbox: Send browser and mobile activity notifications",
+      "entity_id": "automation.mailbox_triggered_msg",
+      "previous_id": null,
+      "id": "ha_homelab_mailbox_send_browser_and_mobile_activity_notifications",
+      "previous_metadata": {
+        "alias": "Mailbox triggered msg",
+        "description": "Mailbox triggered msg"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "eeef5fab4d15612a000a143ac66c2f8a09bec50688d1ce6813a3f355ead2d67c",
+      "references": [
+        "binary_sensor.postbox",
+        "notify.chrome",
+        "notify.mobile_app_household_phone"
+      ]
+    },
+    {
+      "order": 68,
+      "file": "config/068_room_two_room_turn_on_lights_after_motion.yaml",
+      "source_file": "automations/room_two_room_motion_triggered.yaml",
+      "source_index": 0,
+      "previous_alias": "Room two Room Motion triggered",
+      "alias": "Room two room: Turn on lights after motion",
+      "entity_id": "automation.room_two_room_motion_triggered",
+      "previous_id": null,
+      "id": "ha_homelab_room_two_room_turn_on_lights_after_motion",
+      "previous_metadata": {
+        "alias": "Room two Room Motion triggered",
+        "description": "Room two Room Motion triggered"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "96900fc2831d12116487e1ba8a82f49ef7346367504ac323dc057336720b513c",
+      "references": [
+        "binary_sensor.rf_room_two_motion",
+        "input_boolean.room_two_room_sticky",
+        "light.hall_2_m_l_l",
+        "light.turn_on"
+      ]
+    },
+    {
+      "order": 69,
+      "file": "config/069_lighting_clear_manual_overrides_each_morning.yaml",
+      "source_file": "automations/morning_sticky_reset.yaml",
+      "source_index": 0,
+      "previous_alias": "Morning sticky reset",
+      "alias": "Lighting: Clear manual overrides each morning",
+      "entity_id": "automation.morning_sticky_reset",
+      "previous_id": null,
+      "id": "ha_homelab_lighting_clear_manual_overrides_each_morning",
+      "previous_metadata": {
+        "alias": "Morning sticky reset"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "27338414c6dc134e1a8c4e38637fa1c60efd496162cbbec70c345aa1c7276055",
+      "references": [
+        "input_boolean.bathroom_sticky",
+        "input_boolean.bedroom_sticky",
+        "input_boolean.dining_room_sticky",
+        "input_boolean.hallway_sticky",
+        "input_boolean.kitchen_sticky",
+        "input_boolean.living_room_sticky",
+        "input_boolean.lobby_sticky",
+        "input_boolean.room_two_sticky",
+        "input_boolean.porch_sticky",
+        "input_boolean.turn_off"
+      ]
+    },
+    {
+      "order": 70,
+      "file": "config/070_notifications_report_motion_sensor_changes.yaml",
+      "source_file": "automations/motion_notification.yaml",
+      "source_index": 0,
+      "previous_alias": "Motion trigger notifications",
+      "alias": "Notifications: Report motion sensor changes",
+      "entity_id": "automation.motion_trigger_notifications",
+      "previous_id": null,
+      "id": "ha_homelab_notifications_report_motion_sensor_changes",
+      "previous_metadata": {
+        "alias": "Motion trigger notifications"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "a1efd78e37b2faaa133f97257ae4cdc615be941b5e8f8525ae1a0601d1ea841d",
+      "references": [
+        "binary_sensor.postbox",
+        "binary_sensor.rf_backporch_motion",
+        "binary_sensor.rf_bedroom_motion",
+        "binary_sensor.rf_counter_motion",
+        "binary_sensor.rf_dinner_motion",
+        "binary_sensor.rf_dinner_two_motion",
+        "binary_sensor.rf_garage_one_motion",
+        "binary_sensor.rf_garage_two_motion",
+        "binary_sensor.rf_hallway_motion",
+        "binary_sensor.rf_hallway_two_motion",
+        "binary_sensor.rf_living_one_motion",
+        "binary_sensor.rf_lobby_motion",
+        "binary_sensor.rf_room_two_motion",
+        "binary_sensor.rf_porch_one_motion",
+        "binary_sensor.rf_porch_two_motion",
+        "binary_sensor.rf_restroom_one_motion",
+        "binary_sensor.rf_studio_bathroom_motion",
+        "binary_sensor.rf_studio_motion",
+        "binary_sensor.rf_tea_motion",
+        "input_boolean.notifications_off",
+        "media_player.living_room_tv_77",
+        "notify.inew",
+        "notify.roomba",
+        "notify.send_message",
+        "script.notify_mqtt"
+      ]
+    },
+    {
+      "order": 71,
+      "file": "config/071_energy_telemetry_publish_the_grid_power_reading_to_mqtt.yaml",
+      "source_file": "automations/mqtt_publish.yaml",
+      "source_index": 0,
+      "previous_alias": "mqtt publish sensor value",
+      "alias": "Energy telemetry: Publish the grid power reading to MQTT",
+      "entity_id": "automation.mqtt_publish_sensor_value",
+      "previous_id": null,
+      "id": "ha_homelab_energy_telemetry_publish_the_grid_power_reading_to_mqtt",
+      "previous_metadata": {
+        "alias": "mqtt publish sensor value"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "a5ddb8653fe77e749bd282476adfe629492db8508d1b819c05943f6c29f7ffc1",
+      "references": [
+        "sensor.home_123_1s"
+      ]
+    },
+    {
+      "order": 72,
+      "file": "config/072_energy_telemetry_publish_the_total_usage_reading_to_mqtt.yaml",
+      "source_file": "automations/mqtt_publish.yaml",
+      "source_index": 1,
+      "previous_alias": "mqtt publish sensor value home_totalusage_1s",
+      "alias": "Energy telemetry: Publish the total usage reading to MQTT",
+      "entity_id": "automation.mqtt_publish_sensor_value_home_totalusage_1s",
+      "previous_id": null,
+      "id": "ha_homelab_energy_telemetry_publish_the_total_usage_reading_to_mqtt",
+      "previous_metadata": {
+        "alias": "mqtt publish sensor value home_totalusage_1s"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "bea074a3bd4b835d703603e56a7c63dd1e8cf11b82dabedee75441e781b37642",
+      "references": [
+        "sensor.home_totalusage_1s"
+      ]
+    },
+    {
+      "order": 73,
+      "file": "config/073_energy_telemetry_publish_the_inverter_state_to_mqtt.yaml",
+      "source_file": "automations/mqtt_publish.yaml",
+      "source_index": 2,
+      "previous_alias": "mqtt publish sensor value inverter_state",
+      "alias": "Energy telemetry: Publish the inverter state to MQTT",
+      "entity_id": "automation.mqtt_publish_sensor_value_inverter_state",
+      "previous_id": null,
+      "id": "ha_homelab_energy_telemetry_publish_the_inverter_state_to_mqtt",
+      "previous_metadata": {
+        "alias": "mqtt publish sensor value inverter_state"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "fe40b678f58c5927be4d2427f30b6effb1da9fe0184f02c870e873b9d89f9469",
+      "references": [
+        "sensor.inverter_state"
+      ]
+    },
+    {
+      "order": 74,
+      "file": "config/074_lighting_turn_off_scheduled_lights_in_the_morning.yaml",
+      "source_file": "automations/off_lights.yaml",
+      "source_index": 0,
+      "previous_alias": "Off lights",
+      "alias": "Lighting: Turn off scheduled lights in the morning",
+      "entity_id": "automation.off_lights",
+      "previous_id": null,
+      "id": "ha_homelab_lighting_turn_off_scheduled_lights_in_the_morning",
+      "previous_metadata": {
+        "alias": "Off lights"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "27f40891a35eb2eeb33f2f8dda8ab96031468efae7af5b2d7d104f24b5f0eeb4",
+      "references": [
+        "light.50w_l",
+        "light.arc_lamp",
+        "light.arc_lamp2",
+        "light.backdoor_porch",
+        "light.balcony",
+        "light.bathroom_mirror_light",
+        "light.bathroom_two_light_l",
+        "light.bedroom_five",
+        "light.bedroom_four",
+        "light.bedroom_light_dimmer_l",
+        "light.bedroom_one",
+        "light.bedroom_three",
+        "light.bedroom_two",
+        "light.black_lamp",
+        "light.dining_lights_dimmer_l",
+        "light.fireplace_led_ll",
+        "light.garage_one",
+        "light.garage_three",
+        "light.garage_two",
+        "light.hall_1_m",
+        "light.hall_2_m",
+        "light.kitchen_lamp_m",
+        "light.led_under_cabinet_2_l",
+        "light.led_under_cabinet_l",
+        "light.living_wall_dimmer_l",
+        "light.porch_one",
+        "light.porch_two",
+        "light.tiny_garland_ll",
+        "light.turn_off",
+        "switch.50w_ll",
+        "switch.bedroom_lamp_l",
+        "switch.dining_wall_light_2",
+        "switch.fireplace_l",
+        "switch.fireplace_led_ll",
+        "switch.living_room_light_l",
+        "switch.room_two_bedroom_desk_lamp_l",
+        "switch.stage_led_l",
+        "switch.studio_wall_lamp",
+        "switch.tiny_garland_ll",
+        "switch.turn_off",
+        "switch.tv_backlight_l"
+      ]
+    },
+    {
+      "order": 75,
+      "file": "config/075_lighting_turn_off_scheduled_lights_except_the_living_room.yaml",
+      "source_file": "automations/off_lights_except_living_room.yaml",
+      "source_index": 0,
+      "previous_alias": "Off lights except living room",
+      "alias": "Lighting: Turn off scheduled lights except the living room",
+      "entity_id": "automation.off_lights_except_living_room",
+      "previous_id": null,
+      "id": "ha_homelab_lighting_turn_off_scheduled_lights_except_the_living_room",
+      "previous_metadata": {
+        "alias": "Off lights except living room"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "7fbd1558dcd423d768f0964ebfa72a3e4860bb4863b2d9116726933982601de1",
+      "references": [
+        "light.50w_l",
+        "light.backdoor_porch",
+        "light.balcony",
+        "light.bathroom_mirror_light",
+        "light.bathroom_two_light_l",
+        "light.bedroom_five",
+        "light.bedroom_four",
+        "light.bedroom_one",
+        "light.bedroom_three",
+        "light.bedroom_two",
+        "light.black_lamp",
+        "light.dining_lights_dimmer_l",
+        "light.hall_1_m",
+        "light.hall_2_m",
+        "light.kitchen_lamp_m",
+        "light.led_under_cabinet_2_l",
+        "light.led_under_cabinet_l",
+        "light.porch_one",
+        "light.porch_two",
+        "light.turn_off",
+        "switch.50w_ll",
+        "switch.dining_wall_light_2",
+        "switch.room_two_bedroom_desk_lamp_l",
+        "switch.studio_wall_lamp",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 76,
+      "file": "config/076_decorative_lights_turn_on_the_laser_in_the_morning.yaml",
+      "source_file": "automations/open_curtains_in_the_morning.yaml",
+      "source_index": 0,
+      "previous_alias": "Laser on in the morning",
+      "alias": "Decorative lights: Turn on the laser in the morning",
+      "entity_id": "automation.laser_on_in_the_morning",
+      "previous_id": null,
+      "id": "ha_homelab_decorative_lights_turn_on_the_laser_in_the_morning",
+      "previous_metadata": {
+        "alias": "Laser on in the morning"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "e431dc3994363876c148da1fb03577d070dae660a47beeedfe142cd403f82d4c",
+      "references": [
+        "input_boolean.curtains_sticky",
+        "switch.bedroom_guard_3_bedroom_guard_3",
+        "switch.laser_l",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 77,
+      "file": "config/077_curtains_open_living_room_curtains_in_the_morning.yaml",
+      "source_file": "automations/open_curtains_in_the_morning.yaml",
+      "source_index": 1,
+      "previous_alias": "Open living curtains in the morning",
+      "alias": "Curtains: Open living-room curtains in the morning",
+      "entity_id": "automation.open_living_curtains_in_the_morning",
+      "previous_id": null,
+      "id": "ha_homelab_curtains_open_living_room_curtains_in_the_morning",
+      "previous_metadata": {
+        "alias": "Open living curtains in the morning"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "fd90416b354769bb0e5d19aa76ffafc648e732bcaf30d1e2c0d98632f3e53ce1",
+      "references": [
+        "cover.living_curtains_l",
+        "cover.living_light_curtains_l",
+        "cover.open_cover",
+        "input_boolean.curtains_sticky"
+      ]
+    },
+    {
+      "order": 78,
+      "file": "config/078_curtains_open_curtains_in_the_morning.yaml",
+      "source_file": "automations/open_curtains_in_the_morning.yaml",
+      "source_index": 2,
+      "previous_alias": "Open curtains in the morning",
+      "alias": "Curtains: Open curtains in the morning",
+      "entity_id": "automation.open_curtains_in_the_morning",
+      "previous_id": null,
+      "id": "ha_homelab_curtains_open_curtains_in_the_morning",
+      "previous_metadata": {
+        "alias": "Open curtains in the morning"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "d4eb53793f125d569d4372ec385cdfe41f0ef3856d67434d92f5d60e53ccae16",
+      "references": [
+        "cover.dining_curtains_l",
+        "cover.kitchen_curtains_l",
+        "cover.open_cover",
+        "input_boolean.curtains_sticky",
+        "switch.dining_guard_3",
+        "switch.kitchen_guard_1",
+        "switch.studio_guard_1",
+        "switch.turn_off",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 79,
+      "file": "config/079_network_report_access_point_connectivity_changes.yaml",
+      "source_file": "automations/ping_notifications.yaml",
+      "source_index": 0,
+      "previous_alias": "Ping notifications",
+      "alias": "Network: Report access-point connectivity changes",
+      "entity_id": "automation.ping_notifications",
+      "previous_id": null,
+      "id": "ha_homelab_network_report_access_point_connectivity_changes",
+      "previous_metadata": {
+        "alias": "Ping notifications"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "56621ba7a495ff5d60e65d2140db840a05c1dce33844e2eeb40687a20ceed4e9",
+      "references": [
+        "binary_sensor.eero_attic",
+        "binary_sensor.eero_bedroom",
+        "binary_sensor.eero_garage",
+        "binary_sensor.eero_main",
+        "binary_sensor.eero_shed",
+        "input_boolean.notifications_off",
+        "media_player.living_room_tv_77",
+        "notify.inew",
+        "notify.roomba",
+        "notify.send_message",
+        "script.notify_mqtt"
+      ]
+    },
+    {
+      "order": 80,
+      "file": "config/080_porch_turn_on_the_light_from_a_notification.yaml",
+      "source_file": "automations/porch_light_on.yaml",
+      "source_index": 0,
+      "previous_alias": "NOTIFY_Html5NotificationClicked",
+      "alias": "Porch: Turn on the light from a notification",
+      "entity_id": "automation.notify_html5notificationclicked",
+      "previous_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "previous_metadata": {
+        "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "alias": "NOTIFY_Html5NotificationClicked"
+      },
+      "previous_top_level_keys": [
+        "id",
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "6e754c4ada4807557c15efa50644ca47e00db4a1fb23f4ce1d0e1b9941dc32a3",
+      "references": [
+        "light.porch_one",
+        "light.turn_on"
+      ]
+    },
+    {
+      "order": 81,
+      "file": "config/081_porch_camera_show_motion_on_kodi.yaml",
+      "source_file": "automations/porch_motion.yaml",
+      "source_index": 0,
+      "previous_alias": "Porch Motion display on kodi",
+      "alias": "Porch camera: Show motion on Kodi",
+      "entity_id": "automation.porch_motion_display_on_kodi",
+      "previous_id": null,
+      "id": "ha_homelab_porch_camera_show_motion_on_kodi",
+      "previous_metadata": {
+        "alias": "Porch Motion display on kodi",
+        "description": "Porch Motion display on kodi"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "8feacb9b629fbf96af0e23f7d628af69cf47e02883e9c53e63a37c1888541cf7",
+      "references": [
+        "camera.porch_camera",
+        "camera.snapshot",
+        "notify.imac21",
+        "notify.roomba",
+        "script.notify_mqtt"
+      ]
+    },
+    {
+      "order": 82,
+      "file": "config/082_porch_turn_off_lights_after_motion_clears.yaml",
+      "source_file": "automations/porch_motion_off.yaml",
+      "source_index": 0,
+      "previous_alias": "Porch Motion off",
+      "alias": "Porch: Turn off lights after motion clears",
+      "entity_id": "automation.porch_motion_off",
+      "previous_id": null,
+      "id": "ha_homelab_porch_turn_off_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Porch Motion off",
+        "description": "Porch Motion off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "8dfbc3f5f328010bfd6ca2ec0bb10eb00aa9880e403af1e9a37f1e969c9e176f",
+      "references": [
+        "binary_sensor.rf_porch_one_motion",
+        "binary_sensor.rf_porch_two_motion",
+        "input_boolean.porch_sticky",
+        "light.porch_one",
+        "light.porch_two",
+        "light.turn_off",
+        "sun.sun"
+      ]
+    },
+    {
+      "order": 83,
+      "file": "config/083_porch_turn_on_lights_after_motion.yaml",
+      "source_file": "automations/porch_motion_triggered.yaml",
+      "source_index": 0,
+      "previous_alias": "Porch Motion triggered",
+      "alias": "Porch: Turn on lights after motion",
+      "entity_id": "automation.porch_motion_triggered",
+      "previous_id": null,
+      "id": "ha_homelab_porch_turn_on_lights_after_motion",
+      "previous_metadata": {
+        "alias": "Porch Motion triggered",
+        "description": "Porch Motion triggered"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "59f7186bec14517502968fa1cd72a87acc2485dbf716cf192424ecd5a3c8e147",
+      "references": [
+        "binary_sensor.rf_porch_one_motion",
+        "binary_sensor.rf_porch_two_motion",
+        "input_boolean.porch_sticky",
+        "light.porch_one",
+        "light.porch_two",
+        "light.turn_on",
+        "sun.sun"
+      ]
+    },
+    {
+      "order": 84,
+      "file": "config/084_porch_announce_motion_through_alexa.yaml",
+      "source_file": "automations/porch_motion_triggered.yaml",
+      "source_index": 1,
+      "previous_alias": "Porch Motion Alexa notification",
+      "alias": "Porch: Announce motion through Alexa",
+      "entity_id": "automation.porch_motion_alexa_notification",
+      "previous_id": null,
+      "id": "ha_homelab_porch_announce_motion_through_alexa",
+      "previous_metadata": {
+        "alias": "Porch Motion Alexa notification",
+        "description": "Porch Motion Alexa notification"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "1da4c0fe09d15a371539009abc1ff2b66eec022948ac5cfaf326a24d769353cd",
+      "references": [
+        "binary_sensor.rf_porch_one_motion",
+        "binary_sensor.rf_porch_two_motion",
+        "input_boolean.porch_sticky",
+        "media_player.bathroom_echo_dot_2",
+        "media_player.living_room_echo_2",
+        "media_player.room_two_bedroom_echo_dot",
+        "media_player.household_echo_display",
+        "media_player.household_portal",
+        "notify.alexa_media"
+      ]
+    },
+    {
+      "order": 85,
+      "file": "config/085_self_consumption_select_controllable_loads_from_grid_power.yaml",
+      "source_file": "automations/power2.yaml",
+      "source_index": 0,
+      "previous_alias": "power",
+      "alias": "Self-consumption: Select controllable loads from grid power",
+      "entity_id": "automation.power",
+      "previous_id": "1234567890123",
+      "id": "1234567890123",
+      "previous_metadata": {
+        "id": "1234567890123",
+        "alias": "power",
+        "description": "power",
+        "mode": "single"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "id",
+        "description",
+        "trigger",
+        "condition",
+        "action",
+        "mode"
+      ],
+      "behavior_sha256": "6b299089446f3d173d6b76eb3ad5ca9be4119f3983c69f9af5ea3e8ee93010e2",
+      "references": [
+        "input_boolean.modern_self_consuming",
+        "light.dining_lights_dimmer_l",
+        "light.garage",
+        "light.garage_beam_light",
+        "light.led_under_cabinet_2_l",
+        "script.notify_mqtt",
+        "sensor.battery_w",
+        "sensor.home_123_1s",
+        "switch.bath_fan_1st_floor",
+        "switch.dining_wall_light_2",
+        "switch.inewswitch",
+        "switch.living_room_light_l",
+        "switch.playpen",
+        "switch.studio_wall_lamp",
+        "switch.workdesk"
+      ]
+    },
+    {
+      "order": 86,
+      "file": "config/086_self_consumption_start_the_bathroom_fan_on_surplus_power.yaml",
+      "source_file": "automations/power_less_than.yaml",
+      "source_index": 0,
+      "previous_alias": "Power below 80 Bath 1st floor",
+      "alias": "Self-consumption: Start the bathroom fan on surplus power",
+      "entity_id": "automation.power_below_80_bath_1st_floor",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_start_the_bathroom_fan_on_surplus_power",
+      "previous_metadata": {
+        "alias": "Power below 80 Bath 1st floor",
+        "description": "Power below 80 Bath 1st floor"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "d8d787aa2f274a8c35016302f1151e97d210fd9186f09b3aa986accb75730473",
+      "references": [
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.bath_fan_1st_floor",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 87,
+      "file": "config/087_self_consumption_start_the_large_heater_after_priority_loads.yaml",
+      "source_file": "automations/power_less_than.yaml",
+      "source_index": 1,
+      "previous_alias": "Power below 725 heater 725",
+      "alias": "Self-consumption: Start the large heater after priority loads",
+      "entity_id": "automation.power_below_725_heater_725",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_start_the_large_heater_after_priority_loads",
+      "previous_metadata": {
+        "alias": "Power below 725 heater 725",
+        "description": "Power below 725 heater 725"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "11b15733244677d20a42336b3f9cbe16e6fe29e4a894aade09ecdd89a9c5d2b3",
+      "references": [
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.bath_fan_1st_floor",
+        "switch.inewswitch",
+        "switch.turn_on",
+        "switch.workdesk"
+      ]
+    },
+    {
+      "order": 88,
+      "file": "config/088_self_consumption_start_the_dehumidifier_on_surplus_power.yaml",
+      "source_file": "automations/power_less_than.yaml",
+      "source_index": 2,
+      "previous_alias": "Power below 100 Dehumidifier",
+      "alias": "Self-consumption: Start the dehumidifier on surplus power",
+      "entity_id": "automation.power_below_100_dehumidifier",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_start_the_dehumidifier_on_surplus_power",
+      "previous_metadata": {
+        "alias": "Power below 100 Dehumidifier",
+        "description": "Power below 100 Dehumidifier"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "f89a6cfc39408fceb31fc8cbba98fa9f265dca741e7f02497cd47059d97605ac",
+      "references": [
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.solar_s2000_switch",
+        "switch.turn_on",
+        "switch.workdesk"
+      ]
+    },
+    {
+      "order": 89,
+      "file": "config/089_self_consumption_start_solar_battery_charging_on_surplus_power.yaml",
+      "source_file": "automations/power_less_than.yaml",
+      "source_index": 3,
+      "previous_alias": "Power below 100 Solar battery charge",
+      "alias": "Self-consumption: Start solar battery charging on surplus power",
+      "entity_id": "automation.power_below_100_solar_battery_charge",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_start_solar_battery_charging_on_surplus_power",
+      "previous_metadata": {
+        "alias": "Power below 100 Solar battery charge",
+        "description": "Power below 100 Solar battery charge"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "548ccf67ac0bb890e2718e92a06f14f08103e1c67cf13874b400a1b3202b49d5",
+      "references": [
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.bath_fan_1st_floor",
+        "switch.solar_s2000_switch",
+        "switch.turn_off",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 90,
+      "file": "config/090_self_consumption_transfer_surplus_power_to_the_small_heater.yaml",
+      "source_file": "automations/power_less_than.yaml",
+      "source_index": 4,
+      "previous_alias": "Power below 200 Heater",
+      "alias": "Self-consumption: Transfer surplus power to the small heater",
+      "entity_id": "automation.power_below_200_heater",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_transfer_surplus_power_to_the_small_heater",
+      "previous_metadata": {
+        "alias": "Power below 200 Heater",
+        "description": "Power below 200 Heater"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "be5d2f92872b326c100ab96c1f1e9ef4389c98de4c57cad460d1f2d4e058c794",
+      "references": [
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.bath_fan_1st_floor",
+        "switch.playpen",
+        "switch.turn_off",
+        "switch.turn_on",
+        "switch.workdesk"
+      ]
+    },
+    {
+      "order": 91,
+      "file": "config/091_self_consumption_start_decorative_lights_on_low_surplus_power.yaml",
+      "source_file": "automations/power_less_than.yaml",
+      "source_index": 5,
+      "previous_alias": "Power below ten 5",
+      "alias": "Self-consumption: Start decorative lights on low surplus power",
+      "entity_id": "automation.power_below_ten_5",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_start_decorative_lights_on_low_surplus_power",
+      "previous_metadata": {
+        "alias": "Power below ten 5",
+        "description": "Power below ten 5"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "91185ae33c5ef71ba5a606e5fce80558bea4efe5b343e44e1bcfb0751867ee24",
+      "references": [
+        "input_boolean.self_consuming",
+        "light.led_under_cabinet_2_l",
+        "light.turn_on",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.bath_fan_1st_floor",
+        "switch.inewswitch",
+        "switch.stage_led_l",
+        "switch.turn_on",
+        "switch.workdesk"
+      ]
+    },
+    {
+      "order": 92,
+      "file": "config/092_self_consumption_start_the_small_heater_on_high_surplus_power.yaml",
+      "source_file": "automations/power_less_than.yaml",
+      "source_index": 6,
+      "previous_alias": "Power below 475 heater hard start",
+      "alias": "Self-consumption: Start the small heater on high surplus power",
+      "entity_id": "automation.power_below_475_heater_hard_start",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_start_the_small_heater_on_high_surplus_power",
+      "previous_metadata": {
+        "alias": "Power below 475 heater hard start",
+        "description": "Power below 475 heater hard start"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "ac8e203b498a482afbd3c4a478adec77829cab265602b1f1dac1e36c0f2ab8b8",
+      "references": [
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.playpen",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 93,
+      "file": "config/093_self_consumption_start_the_large_heater_on_high_surplus_power.yaml",
+      "source_file": "automations/power_less_than.yaml",
+      "source_index": 7,
+      "previous_alias": "Power below 725 heater hard start",
+      "alias": "Self-consumption: Start the large heater on high surplus power",
+      "entity_id": "automation.power_below_725_heater_hard_start",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_start_the_large_heater_on_high_surplus_power",
+      "previous_metadata": {
+        "alias": "Power below 725 heater hard start",
+        "description": "Power below 725 heater hard start"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "1cae5bd5f846b1722bc8a50d30d0925cb0a8c1ccbdafa3254887917da13e64c4",
+      "references": [
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.inewswitch",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 94,
+      "file": "config/094_self_consumption_stop_the_bathroom_fan_on_grid_import.yaml",
+      "source_file": "automations/power_more_than.yaml",
+      "source_index": 0,
+      "previous_alias": "Power above 30 bath 1st floor",
+      "alias": "Self-consumption: Stop the bathroom fan on grid import",
+      "entity_id": "automation.power_above_30_bath_1st_floor",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_stop_the_bathroom_fan_on_grid_import",
+      "previous_metadata": {
+        "alias": "Power above 30 bath 1st floor",
+        "description": "Power above 30 bath 1st floor"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "94affeb6f53d29ac2d657b4fa1c0f2ed75ec48787d4048c68377946a386bab33",
+      "references": [
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.bath_fan_1st_floor",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 95,
+      "file": "config/095_self_consumption_stop_the_large_heater_on_grid_import.yaml",
+      "source_file": "automations/power_more_than.yaml",
+      "source_index": 1,
+      "previous_alias": "Power above 725 heater off",
+      "alias": "Self-consumption: Stop the large heater on grid import",
+      "entity_id": "automation.power_above_725_heater_off",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_stop_the_large_heater_on_grid_import",
+      "previous_metadata": {
+        "alias": "Power above 725 heater off",
+        "description": "Power above 725 heater off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "2827ae6e7aa0018dae412e97c25f2619e383068cc4e0839a3d3b838069bbe905",
+      "references": [
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.inewswitch",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 96,
+      "file": "config/096_self_consumption_stop_the_dehumidifier_on_grid_import.yaml",
+      "source_file": "automations/power_more_than.yaml",
+      "source_index": 2,
+      "previous_alias": "Power above hundred off dehumidifier",
+      "alias": "Self-consumption: Stop the dehumidifier on grid import",
+      "entity_id": "automation.power_above_hundred_off_dehumidifier",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_stop_the_dehumidifier_on_grid_import",
+      "previous_metadata": {
+        "alias": "Power above hundred off dehumidifier",
+        "description": "Power above hundred off dehumidifier"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "73c53c611c2b1675072df89a1380dc8d480dae1b7ec3bd8af789c1e4dead8277",
+      "references": [
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.bath_fan_1st_floor",
+        "switch.turn_off",
+        "switch.workdesk"
+      ]
+    },
+    {
+      "order": 97,
+      "file": "config/097_self_consumption_stop_the_small_heater_on_grid_import.yaml",
+      "source_file": "automations/power_more_than.yaml",
+      "source_index": 3,
+      "previous_alias": "Power above five hundreds",
+      "alias": "Self-consumption: Stop the small heater on grid import",
+      "entity_id": "automation.power_above_five_hundreds",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_stop_the_small_heater_on_grid_import",
+      "previous_metadata": {
+        "alias": "Power above five hundreds",
+        "description": "Power above five hundreds"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "5b3d006bba07e457c68fbb77156c738b8853262271ce52ba7ef2d34bd6fb3695",
+      "references": [
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.playpen",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 98,
+      "file": "config/098_self_consumption_stop_solar_battery_charging_on_grid_import.yaml",
+      "source_file": "automations/power_more_than.yaml",
+      "source_index": 4,
+      "previous_alias": "Power above three hundreds",
+      "alias": "Self-consumption: Stop solar battery charging on grid import",
+      "entity_id": "automation.power_above_three_hundreds",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_stop_solar_battery_charging_on_grid_import",
+      "previous_metadata": {
+        "alias": "Power above three hundreds",
+        "description": "Power above three hundreds"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "fefefb2dfaa36c03c6bfe9838c46ed02587c86b0027a40225d5d5e56226ea6cd",
+      "references": [
+        "input_boolean.man_at_work",
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.bath_fan_1st_floor",
+        "switch.playpen",
+        "switch.solar_s2000_switch",
+        "switch.turn_off",
+        "switch.workdesk"
+      ]
+    },
+    {
+      "order": 99,
+      "file": "config/099_self_consumption_stop_the_small_heater_at_the_upper_threshold.yaml",
+      "source_file": "automations/power_more_than.yaml",
+      "source_index": 5,
+      "previous_alias": "Power above 475 heater hard stop",
+      "alias": "Self-consumption: Stop the small heater at the upper threshold",
+      "entity_id": "automation.power_above_475_heater_hard_stop",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_stop_the_small_heater_at_the_upper_threshold",
+      "previous_metadata": {
+        "alias": "Power above 475 heater hard stop",
+        "description": "Power above 475 heater hard stop"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "e9f6a703af366d99617427635c5f15cdc009e48feee960cdb639a7240e717a68",
+      "references": [
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.playpen",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 100,
+      "file": "config/100_self_consumption_stop_the_large_heater_at_the_upper_threshold.yaml",
+      "source_file": "automations/power_more_than.yaml",
+      "source_index": 6,
+      "previous_alias": "Power above 735 heater hard stop",
+      "alias": "Self-consumption: Stop the large heater at the upper threshold",
+      "entity_id": "automation.power_above_735_heater_hard_stop",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_stop_the_large_heater_at_the_upper_threshold",
+      "previous_metadata": {
+        "alias": "Power above 735 heater hard stop",
+        "description": "Power above 735 heater hard stop"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "d3f823d3036625d1a7229746435f5d54a05134c7328c05ad554eed0ec54b7c3f",
+      "references": [
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.inewswitch",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 101,
+      "file": "config/101_water_protect_the_pump_after_one_minute_of_high_power.yaml",
+      "source_file": "automations/pump_running_more_than_a_minute.yaml",
+      "source_index": 0,
+      "previous_alias": "Pump running for more than a minute",
+      "alias": "Water: Protect the pump after one minute of high power",
+      "entity_id": "automation.pump_running_for_more_than_a_minute",
+      "previous_id": null,
+      "id": "ha_homelab_water_protect_the_pump_after_one_minute_of_high_power",
+      "previous_metadata": {
+        "alias": "Pump running for more than a minute",
+        "description": "Pump running for more than a minute"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "544d07f4268b5048007c9363e70682ab73cf0fc63c2c428e841d00789d573cae",
+      "references": [
+        "notify.imac21",
+        "notify.roomba",
+        "sensor.pump_power",
+        "sensor.water_cm",
+        "switch.pump_switch",
+        "switch.shutoff_valve",
+        "switch.turn_off",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 102,
+      "file": "config/102_water_protect_the_pump_after_five_minutes_of_high_power.yaml",
+      "source_file": "automations/pump_running_more_than_a_minute.yaml",
+      "source_index": 1,
+      "previous_alias": "Pump running for more than 5 minutes",
+      "alias": "Water: Protect the pump after five minutes of high power",
+      "entity_id": "automation.pump_running_for_more_than_5_minutes",
+      "previous_id": null,
+      "id": "ha_homelab_water_protect_the_pump_after_five_minutes_of_high_power",
+      "previous_metadata": {
+        "alias": "Pump running for more than 5 minutes",
+        "description": "Pump running for more than 5 minutes"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "79e722dcd59581cdf1452115ae79470f24b6abe72bd922d6e211896cd0bb4ebe",
+      "references": [
+        "notify.imac21",
+        "notify.roomba",
+        "sensor.pump_power",
+        "sensor.water_cm",
+        "switch.pump_switch",
+        "switch.shutoff_valve",
+        "switch.turn_off",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 103,
+      "file": "config/103_ring_camera_show_motion_on_kodi.yaml",
+      "source_file": "automations/ring_motion.yaml",
+      "source_index": 0,
+      "previous_alias": "Ring Motion display on kodi",
+      "alias": "Ring camera: Show motion on Kodi",
+      "entity_id": "automation.ring_motion_display_on_kodi",
+      "previous_id": null,
+      "id": "ha_homelab_ring_camera_show_motion_on_kodi",
+      "previous_metadata": {
+        "alias": "Ring Motion display on kodi",
+        "description": "Ring Motion display on kodi"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "2b7cfbd710705a29d809c6f74b96ff8a63799058475e9e47b9938dbadc8e1ea4",
+      "references": [
+        "camera.ring",
+        "camera.snapshot",
+        "notify.imac21",
+        "notify.roomba",
+        "script.notify_mqtt"
+      ]
+    },
+    {
+      "order": 104,
+      "file": "config/104_ring_camera_send_motion_notifications_and_flash_the_beacon.yaml",
+      "source_file": "automations/ring_motion.yaml",
+      "source_index": 1,
+      "previous_alias": "Ring Motion html5 mobile and beacon",
+      "alias": "Ring camera: Send motion notifications and flash the beacon",
+      "entity_id": "automation.ring_motion_html5_mobile_and_beacon",
+      "previous_id": null,
+      "id": "ha_homelab_ring_camera_send_motion_notifications_and_flash_the_beacon",
+      "previous_metadata": {
+        "alias": "Ring Motion html5 mobile and beacon",
+        "description": "Ring Motion html5 mobile and beacon"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "19704314460d4774e8b2efd3eef8b14f69d231b97cb91f359c736e6fa7a0ec21",
+      "references": [
+        "camera.ring",
+        "camera.snapshot",
+        "input_boolean.notifications_off",
+        "notify.chrome",
+        "notify.mobile_app_household_phone"
+      ]
+    },
+    {
+      "order": 105,
+      "file": "config/105_quiet_mode_turn_off_the_configured_device.yaml",
+      "source_file": "automations/silent_mode_on.yaml",
+      "source_index": 0,
+      "previous_alias": "Silent mode on",
+      "alias": "Quiet mode: Turn off the configured device",
+      "entity_id": "automation.silent_mode_on",
+      "previous_id": null,
+      "id": "ha_homelab_quiet_mode_turn_off_the_configured_device",
+      "previous_metadata": {
+        "alias": "Silent mode on",
+        "description": "Silent mode on"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "11ba3b1688daf9506804ae26d0f21dc47ac6940bd409fed63363962cec026964",
+      "references": [
+        "input_boolean.silent_mode",
+        "switch.02200496ecfabc911bc1_1",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 106,
+      "file": "config/106_solar_keep_the_selected_solar_switches_enabled.yaml",
+      "source_file": "automations/solar_on.yaml",
+      "source_index": 0,
+      "previous_alias": "Solar on",
+      "alias": "Solar: Keep the selected solar switches enabled",
+      "entity_id": "automation.solar_on",
+      "previous_id": null,
+      "id": "ha_homelab_solar_keep_the_selected_solar_switches_enabled",
+      "previous_metadata": {
+        "alias": "Solar on",
+        "description": "Solar on"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "22be242c6ad6d4b2beb6126c1c7e62a99282590893c334ca24b4e85aec051c4c",
+      "references": [
+        "input_boolean.man_at_work",
+        "switch.heater_one",
+        "switch.heater_two",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 107,
+      "file": "config/107_fireplace_turn_off_devices_after_evening_inactivity.yaml",
+      "source_file": "automations/sonos_and_ghome_fireplace.yaml",
+      "source_index": 0,
+      "previous_alias": "Turn off fireplace when arc lamp is off and sun is below horizon",
+      "alias": "Fireplace: Turn off devices after evening inactivity",
+      "entity_id": "automation.turn_off_fireplace_when_arc_lamp_is_off_and_sun_is_below_horizon",
+      "previous_id": null,
+      "id": "ha_homelab_fireplace_turn_off_devices_after_evening_inactivity",
+      "previous_metadata": {
+        "alias": "Turn off fireplace when arc lamp is off and sun is below horizon"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "conditions",
+        "action"
+      ],
+      "behavior_sha256": "d31b493cdc372c96de22069471224436d1de347cbe3567403a42ac7dabd9773e",
+      "references": [
+        "input_boolean.living_room_sticky",
+        "light.arc_lamp",
+        "sun.sun",
+        "switch.dining_guard_2_dining_guard_2",
+        "switch.fireplace_switch",
+        "switch.living_guard2",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 108,
+      "file": "config/108_fireplace_turn_on_devices_after_dining_room_motion.yaml",
+      "source_file": "automations/sonos_and_ghome_fireplace.yaml",
+      "source_index": 1,
+      "previous_alias": "Turn on fireplace when motion detected",
+      "alias": "Fireplace: Turn on devices after dining-room motion",
+      "entity_id": "automation.turn_on_fireplace_when_motion_detected",
+      "previous_id": null,
+      "id": "ha_homelab_fireplace_turn_on_devices_after_dining_room_motion",
+      "previous_metadata": {
+        "alias": "Turn on fireplace when motion detected"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "conditions",
+        "action"
+      ],
+      "behavior_sha256": "28b6ba6f4e969ff4cffefa729802298ad40f68d8d8eded1689207a9aa7eeeb64",
+      "references": [
+        "binary_sensor.rf_dinner_motion",
+        "binary_sensor.rf_dinner_two_motion",
+        "input_boolean.living_room_sticky",
+        "switch.dining_guard_2_dining_guard_2",
+        "switch.fireplace_switch",
+        "switch.living_guard2",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 109,
+      "file": "config/109_appearance_apply_the_theme_at_startup.yaml",
+      "source_file": "automations/startup_set_theme.yaml",
+      "source_index": 0,
+      "previous_alias": "Set theme at startup",
+      "alias": "Appearance: Apply the theme at startup",
+      "entity_id": "automation.set_theme_at_startup",
+      "previous_id": null,
+      "id": "ha_homelab_appearance_apply_the_theme_at_startup",
+      "previous_metadata": {
+        "alias": "Set theme at startup"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "7f41a957c464d4d09b2b76229be2343b1bbdf241d1a4b426b2899e9c92153580",
+      "references": []
+    },
+    {
+      "order": 110,
+      "file": "config/110_studio_turn_off_lights_after_motion_clears.yaml",
+      "source_file": "automations/studio_motion_off.yaml",
+      "source_index": 0,
+      "previous_alias": "Studio Motion off",
+      "alias": "Studio: Turn off lights after motion clears",
+      "entity_id": "automation.studio_motion_off",
+      "previous_id": null,
+      "id": "ha_homelab_studio_turn_off_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Studio Motion off",
+        "description": "Studio Motion off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "6cbf827f3a6c0b3669d7341f6403dff591dd689b444d605c5dab2e7e8605c95a",
+      "references": [
+        "binary_sensor.rf_studio_motion",
+        "input_boolean.studio_sticky",
+        "sun.sun",
+        "switch.studio_wall_lamp",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 111,
+      "file": "config/111_studio_turn_on_lights_after_motion.yaml",
+      "source_file": "automations/studio_motion_triggered.yaml",
+      "source_index": 0,
+      "previous_alias": "Studio Motion triggered",
+      "alias": "Studio: Turn on lights after motion",
+      "entity_id": "automation.studio_motion_triggered",
+      "previous_id": null,
+      "id": "ha_homelab_studio_turn_on_lights_after_motion",
+      "previous_metadata": {
+        "alias": "Studio Motion triggered",
+        "description": "Studio Motion triggered"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "cb6bfcb3f6622646359db99a73e9b6a82e383bb1dac8ded4c33f1f9bc3829ba7",
+      "references": [
+        "binary_sensor.rf_studio_motion",
+        "input_boolean.studio_sticky",
+        "sun.sun",
+        "switch.studio_wall_lamp",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 112,
+      "file": "config/112_notifications_report_switch_state_changes.yaml",
+      "source_file": "automations/switches_notification.yaml",
+      "source_index": 0,
+      "previous_alias": "Switch trigger notifications",
+      "alias": "Notifications: Report switch state changes",
+      "entity_id": "automation.switch_trigger_notifications",
+      "previous_id": null,
+      "id": "ha_homelab_notifications_report_switch_state_changes",
+      "previous_metadata": {
+        "alias": "Switch trigger notifications"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "3f605d602119655411ec1c9ab9f03f55a2ab98f1bb022df0113d7311c984a2c8",
+      "references": [
+        "light.50w_l",
+        "light.bathroom_two_light_l",
+        "light.fireplace_led_ll",
+        "light.led_under_cabinet_2_l",
+        "light.led_under_cabinet_l",
+        "light.tiny_garland_ll",
+        "media_player.living_room_tv_77",
+        "notify.household_laptop",
+        "notify.imac21",
+        "notify.roomba",
+        "notify.send_message",
+        "sensor.inewswitch_signal",
+        "switch.50w_ll",
+        "switch.attic_dehumidifier_l",
+        "switch.audio_system_hall",
+        "switch.audiosystem_l",
+        "switch.bathroom_warmer_l",
+        "switch.bedroom_lamp_l",
+        "switch.clock_l",
+        "switch.fireplace_l",
+        "switch.fireplace_led_ll",
+        "switch.garage_opener_l",
+        "switch.hall_sockets_behind_tv_2_l",
+        "switch.hall_sockets_behind_tv_3_l",
+        "switch.heater_l",
+        "switch.ice_maker_l",
+        "switch.laser_l",
+        "switch.room_two_bedroom_desk_lamp_l",
+        "switch.range_hood_l",
+        "switch.sockets_behind_fireplace_3_l",
+        "switch.stage_led_l",
+        "switch.tiny_garland_ll",
+        "switch.tv_backlight_l",
+        "switch.tv_l"
+      ]
+    },
+    {
+      "order": 113,
+      "file": "config/113_notifications_report_covers_opening.yaml",
+      "source_file": "automations/switches_notification.yaml",
+      "source_index": 1,
+      "previous_alias": "Cover trigger notifications opening",
+      "alias": "Notifications: Report covers opening",
+      "entity_id": "automation.cover_trigger_notifications_opening",
+      "previous_id": null,
+      "id": "ha_homelab_notifications_report_covers_opening",
+      "previous_metadata": {
+        "alias": "Cover trigger notifications opening"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "62f9c7fc453c28f72cd0cd248803bb220f80c324e0d829415301e499f462f9c4",
+      "references": [
+        "cover.bedroom_curtains_l",
+        "cover.dining_curtains_l",
+        "cover.kitchen_curtains_l",
+        "cover.living_curtains_l",
+        "cover.living_light_curtains_l",
+        "cover.room_two_curtains_one_l",
+        "cover.room_two_curtains_two_l",
+        "media_player.living_room_tv_77",
+        "notify.household_laptop",
+        "notify.imac21",
+        "notify.roomba",
+        "notify.send_message"
+      ]
+    },
+    {
+      "order": 114,
+      "file": "config/114_notifications_report_covers_closing.yaml",
+      "source_file": "automations/switches_notification.yaml",
+      "source_index": 2,
+      "previous_alias": "Cover trigger notifications closing",
+      "alias": "Notifications: Report covers closing",
+      "entity_id": "automation.cover_trigger_notifications_closing",
+      "previous_id": null,
+      "id": "ha_homelab_notifications_report_covers_closing",
+      "previous_metadata": {
+        "alias": "Cover trigger notifications closing"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "09a17c6a867513b92784a63d28de6765c7c20195b6c5b7b971bb1c814f2c0127",
+      "references": [
+        "cover.bedroom_curtains_l",
+        "cover.dining_curtains_l",
+        "cover.kitchen_curtains_l",
+        "cover.living_curtains_l",
+        "cover.living_light_curtains_l",
+        "cover.room_two_curtains_one_l",
+        "cover.room_two_curtains_two_l",
+        "media_player.living_room_tv_77",
+        "notify.household_laptop",
+        "notify.imac21",
+        "notify.roomba",
+        "notify.send_message"
+      ]
+    },
+    {
+      "order": 115,
+      "file": "config/115_heating_lower_a_sustained_high_thermostat_setpoint.yaml",
+      "source_file": "automations/thermostat_climate_heater.yaml",
+      "source_index": 0,
+      "previous_alias": "Thermostat Temperature Control",
+      "alias": "Heating: Lower a sustained high thermostat setpoint",
+      "entity_id": "automation.thermostat_temperature_control",
+      "previous_id": null,
+      "id": "ha_homelab_heating_lower_a_sustained_high_thermostat_setpoint",
+      "previous_metadata": {
+        "alias": "Thermostat Temperature Control",
+        "description": "Lower thermostat temperature as it stays above 19°C for 6 minutes.",
+        "mode": "single"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "action",
+        "mode"
+      ],
+      "behavior_sha256": "d3e454cfd79c349dd64ea666d6a575c44ee8f55398883ef735ee6dc080d343a4",
+      "references": [
+        "climate.set_temperature",
+        "climate.thermostat_2"
+      ]
+    },
+    {
+      "order": 116,
+      "file": "config/116_heating_reduce_the_setpoint_after_prolonged_heating.yaml",
+      "source_file": "automations/thermostat_climate_heater.yaml",
+      "source_index": 1,
+      "previous_alias": "Decrease Thermostat Temperature Gradually",
+      "alias": "Heating: Reduce the setpoint after prolonged heating",
+      "entity_id": "automation.decrease_thermostat_temperature_gradually",
+      "previous_id": null,
+      "id": "ha_homelab_heating_reduce_the_setpoint_after_prolonged_heating",
+      "previous_metadata": {
+        "alias": "Decrease Thermostat Temperature Gradually",
+        "description": "Furnace is heating for more than 5 minutes, reducing temperature by 1°C with a cooldown period",
+        "mode": "single"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action",
+        "mode"
+      ],
+      "behavior_sha256": "19de5962cc4c4808aa863638a263b7202c3c174d1064f9b62b2680e7cd30cdd8",
+      "references": [
+        "climate.set_temperature",
+        "climate.thermostat_2",
+        "script.notify"
+      ]
+    },
+    {
+      "order": 117,
+      "file": "config/117_victron_record_battery_discharge_near_the_horizon.yaml",
+      "source_file": "automations/victron.yaml",
+      "source_index": 0,
+      "previous_alias": "Capture Battery Out since sunset",
+      "alias": "Victron: Record battery discharge near the horizon",
+      "entity_id": "automation.capture_battery_out_since_sunset",
+      "previous_id": null,
+      "id": "ha_homelab_victron_record_battery_discharge_near_the_horizon",
+      "previous_metadata": {
+        "alias": "Capture Battery Out since sunset"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "0ab7e9f92c7260a3476c74eccf7f658a95469badcde355c0e6a71843f24daebc",
+      "references": [
+        "input_number.battery_out_at_17_yesterday",
+        "input_number.set_value",
+        "sensor.ac_in_power",
+        "sensor.total_battery_out_integral",
+        "sun.sun"
+      ]
+    },
+    {
+      "order": 118,
+      "file": "config/118_victron_keep_mqtt_telemetry_active.yaml",
+      "source_file": "automations/victron.yaml",
+      "source_index": 1,
+      "previous_alias": "Victron MQTT Keep Alive",
+      "alias": "Victron: Keep MQTT telemetry active",
+      "entity_id": "automation.victron_mqtt_keep_alive",
+      "previous_id": "1608310266736",
+      "id": "1608310266736",
+      "previous_metadata": {
+        "id": "1608310266736",
+        "alias": "Victron MQTT Keep Alive",
+        "description": "Victron MQTT Keep Alive"
+      },
+      "previous_top_level_keys": [
+        "id",
+        "alias",
+        "description",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "4b78141fbb0b0866a7fb023e6519a4e6f248c960d87c9d0606a052f67a752fe6",
+      "references": []
+    },
+    {
+      "order": 119,
+      "file": "config/119_victron_enable_the_inverter_after_sustained_grid_export.yaml",
+      "source_file": "automations/victron.yaml",
+      "source_index": 2,
+      "previous_alias": "Producing to grid more than 60W for two minutes with Victron off",
+      "alias": "Victron: Enable the inverter after sustained grid export",
+      "entity_id": "automation.producing_to_grid_more_than_60w_for_two_minutes_with_victron_off",
+      "previous_id": null,
+      "id": "ha_homelab_victron_enable_the_inverter_after_sustained_grid_export",
+      "previous_metadata": {
+        "alias": "Producing to grid more than 60W for two minutes with Victron off",
+        "description": "Producing to grid more than 60W for two minutes with Victron off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "925601a0f45ff2cfd124c93e2dd30702640cb74c09ec9572d55c662ad4950b81",
+      "references": [
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.turn_on",
+        "switch.victron_quattro"
+      ]
+    },
+    {
+      "order": 120,
+      "file": "config/120_victron_enable_the_inverter_after_sustained_solar_production.yaml",
+      "source_file": "automations/victron.yaml",
+      "source_index": 3,
+      "previous_alias": "Producing on pv more than 800W for two minutes with Victron off",
+      "alias": "Victron: Enable the inverter after sustained solar production",
+      "entity_id": "automation.producing_on_pv_more_than_800w_for_two_minutes_with_victron_off",
+      "previous_id": null,
+      "id": "ha_homelab_victron_enable_the_inverter_after_sustained_solar_production",
+      "previous_metadata": {
+        "alias": "Producing on pv more than 800W for two minutes with Victron off",
+        "description": "Producing on pv more than 800W for two minutes with Victron off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "94b554760f5e2c9dee95e72f52902eb49b230c71cc922cce0113db6b9b384516",
+      "references": [
+        "script.notify",
+        "sensor.current_solar_production",
+        "sensor.ppv1_w",
+        "sensor.ppv2_w",
+        "sensor.ppv3_w",
+        "switch.turn_on",
+        "switch.victron_quattro"
+      ]
+    },
+    {
+      "order": 121,
+      "file": "config/121_victron_disable_charge_only_operation_after_sustained_grid_import.yaml",
+      "source_file": "automations/victron.yaml",
+      "source_index": 4,
+      "previous_alias": "Using from grid more than 300W for 15 minutes in charge-only mode",
+      "alias": "Victron: Disable charge-only operation after sustained grid import",
+      "entity_id": "automation.using_from_grid_more_than_300w_for_15_minutes_in_charge_only_mode",
+      "previous_id": null,
+      "id": "ha_homelab_victron_disable_charge_only_operation_after_sustained_grid_import",
+      "previous_metadata": {
+        "alias": "Using from grid more than 300W for 15 minutes in charge-only mode",
+        "description": "Using from grid more than 300W for 15 minutes in charge-only mode"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "e1edc7f1e94094bcd2f4c001215da15b93c4f0e1c18e7902f457607e42ff6d9a",
+      "references": [
+        "script.notify",
+        "sensor.current_solar_production",
+        "sensor.home_123_1s",
+        "switch.inverter_only_charging",
+        "switch.turn_off",
+        "switch.victron_quattro"
+      ]
+    },
+    {
+      "order": 122,
+      "file": "config/122_victron_disable_the_inverter_after_sustained_low_battery_voltage.yaml",
+      "source_file": "automations/victron.yaml",
+      "source_index": 5,
+      "previous_alias": "Battery voltage below 50V for five minutes",
+      "alias": "Victron: Disable the inverter after sustained low battery voltage",
+      "entity_id": "automation.battery_voltage_below_50v_for_five_minutes",
+      "previous_id": null,
+      "id": "ha_homelab_victron_disable_the_inverter_after_sustained_low_battery_voltage",
+      "previous_metadata": {
+        "alias": "Battery voltage below 50V for five minutes",
+        "description": "Battery voltage below 50V for five minutes"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "e6bf5c75691a35297b3a7186f7bcdd66c2f6acfa721ea17284c7717b52bb8653",
+      "references": [
+        "script.notify",
+        "sensor.battery_voltage",
+        "switch.inverter_only_charging",
+        "switch.turn_off",
+        "switch.victron_quattro"
+      ]
+    },
+    {
+      "order": 123,
+      "file": "config/123_solar_enable_auxiliary_devices_after_sustained_production.yaml",
+      "source_file": "automations/victron.yaml",
+      "source_index": 6,
+      "previous_alias": "Solar 3 or 4 producing over 200 for five minutes",
+      "alias": "Solar: Enable auxiliary devices after sustained production",
+      "entity_id": "automation.solar_3_or_4_producing_over_200_for_five_minutes",
+      "previous_id": null,
+      "id": "ha_homelab_solar_enable_auxiliary_devices_after_sustained_production",
+      "previous_metadata": {
+        "alias": "Solar 3 or 4 producing over 200 for five minutes",
+        "description": "Solar 3 or 4 producing over 200 for five minutes"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "dda42502a66bbbd329cec944566d5e8ecf4c324d247beaafa459325710448707",
+      "references": [
+        "script.notify",
+        "sensor.heater_one_energy_power",
+        "sensor.heater_two_energy_power",
+        "sensor.ppv1_w",
+        "sensor.ppv2_w",
+        "sensor.ppv3_w",
+        "switch.heater_three",
+        "switch.old_lamp",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 124,
+      "file": "config/124_solar_disable_auxiliary_devices_after_sustained_low_production.yaml",
+      "source_file": "automations/victron.yaml",
+      "source_index": 7,
+      "previous_alias": "Solar 3 or 4 producing below 150W for five minutes",
+      "alias": "Solar: Disable auxiliary devices after sustained low production",
+      "entity_id": "automation.solar_3_or_4_producing_below_150w_for_five_minutes",
+      "previous_id": null,
+      "id": "ha_homelab_solar_disable_auxiliary_devices_after_sustained_low_production",
+      "previous_metadata": {
+        "alias": "Solar 3 or 4 producing below 150W for five minutes",
+        "description": "Solar 3 or 4 producing below 150W for five minutes"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "1e35e1fc16ec4cbbf23ed404f365e371c69ec96f5464d62241e13f973ed5f51e",
+      "references": [
+        "script.notify",
+        "sensor.heater_one_energy_power",
+        "sensor.heater_two_energy_power",
+        "sensor.ppv1_w",
+        "sensor.ppv2_w",
+        "sensor.ppv3_w",
+        "switch.heater_three",
+        "switch.old_lamp",
+        "switch.turn_off"
+      ]
+    },
+    {
+      "order": 125,
+      "file": "config/125_victron_apply_overnight_charging_rules_at_00_01.yaml",
+      "source_file": "automations/victron_12am.yaml",
+      "source_index": 0,
+      "previous_alias": "Daily at 0:01 AM - Set Charging States and Ensure Victron Off",
+      "alias": "Victron: Apply overnight charging rules at 00:01",
+      "entity_id": "automation.daily_at_0_01_am_set_charging_states_and_ensure_victron_off",
+      "previous_id": null,
+      "id": "ha_homelab_victron_apply_overnight_charging_rules_at_00_01",
+      "previous_metadata": {
+        "alias": "Daily at 0:01 AM - Set Charging States and Ensure Victron Off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "1f9e21462ce972cf185e9c6c5f66df68a19d4cd4b48d28797444596e915ed639",
+      "references": [
+        "input_boolean.summer",
+        "input_boolean.winter",
+        "sensor.battery_voltage",
+        "switch.inverter_do_not_supply_ev",
+        "switch.inverter_only_charging",
+        "switch.turn_off",
+        "switch.turn_on",
+        "switch.victron_quattro"
+      ]
+    },
+    {
+      "order": 126,
+      "file": "config/126_victron_restore_daytime_inverter_settings_at_14_59.yaml",
+      "source_file": "automations/victron_3pm.yaml",
+      "source_index": 0,
+      "previous_alias": "Daily at 2:59 PM - Reset Charging States and Ensure Victron On",
+      "alias": "Victron: Restore daytime inverter settings at 14:59",
+      "entity_id": "automation.daily_at_2_59_pm_reset_charging_states_and_ensure_victron_on",
+      "previous_id": null,
+      "id": "ha_homelab_victron_restore_daytime_inverter_settings_at_14_59",
+      "previous_metadata": {
+        "alias": "Daily at 2:59 PM - Reset Charging States and Ensure Victron On"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "5d784366cea90f1b3174a15e5dc499b32901d1e4dd703bd5e5e3761bb1e44c4a",
+      "references": [
+        "switch.inverter_charge_battery",
+        "switch.inverter_do_not_supply_ev",
+        "switch.inverter_no_feed",
+        "switch.inverter_only_charging",
+        "switch.turn_off",
+        "switch.turn_on",
+        "switch.victron_quattro"
+      ]
+    },
+    {
+      "order": 127,
+      "file": "config/127_victron_restore_daytime_inverter_settings_at_15_00.yaml",
+      "source_file": "automations/victron_3pm.yaml",
+      "source_index": 1,
+      "previous_alias": "Daily at 3:00 PM - Reset Charging States and Ensure Victron On",
+      "alias": "Victron: Restore daytime inverter settings at 15:00",
+      "entity_id": "automation.daily_at_3_00_pm_reset_charging_states_and_ensure_victron_on",
+      "previous_id": null,
+      "id": "ha_homelab_victron_restore_daytime_inverter_settings_at_15_00",
+      "previous_metadata": {
+        "alias": "Daily at 3:00 PM - Reset Charging States and Ensure Victron On"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "832581218a6fc7c131f03a6c65324999cbe91f43af50b41e1ec5e9c88e3797bc",
+      "references": [
+        "switch.inverter_charge_battery",
+        "switch.inverter_do_not_supply_ev",
+        "switch.inverter_no_feed",
+        "switch.inverter_only_charging",
+        "switch.turn_off",
+        "switch.turn_on",
+        "switch.victron_quattro"
+      ]
+    },
+    {
+      "order": 128,
+      "file": "config/128_water_stop_the_pump_below_the_lower_level_threshold.yaml",
+      "source_file": "automations/water_level.yaml",
+      "source_index": 0,
+      "previous_alias": "Water level less than 18 centimeters",
+      "alias": "Water: Stop the pump below the lower level threshold",
+      "entity_id": "automation.water_level_less_than_18_centimeters",
+      "previous_id": null,
+      "id": "ha_homelab_water_stop_the_pump_below_the_lower_level_threshold",
+      "previous_metadata": {
+        "alias": "Water level less than 18 centimeters",
+        "description": "Water level less than 18 centimeters"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "f7cfad516299bf4ad2cdc6ef6cf7873e443df875938043988728be9f873aa025",
+      "references": [
+        "script.notifymax",
+        "sensor.water_cm",
+        "switch.pump_switch",
+        "switch.shutoff_valve",
+        "switch.turn_off",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 129,
+      "file": "config/129_water_start_the_pump_above_the_upper_level_threshold.yaml",
+      "source_file": "automations/water_level.yaml",
+      "source_index": 1,
+      "previous_alias": "Water level more than 19 centimeters",
+      "alias": "Water: Start the pump above the upper level threshold",
+      "entity_id": "automation.water_level_more_than_19_centimeters",
+      "previous_id": null,
+      "id": "ha_homelab_water_start_the_pump_above_the_upper_level_threshold",
+      "previous_metadata": {
+        "alias": "Water level more than 19 centimeters",
+        "description": "Water level more than 19 centimeters"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "6591813646302a95ff021952d14e4d3288fefae1108dbe4421291201f6f89587",
+      "references": [
+        "script.notifymax",
+        "sensor.water_cm",
+        "switch.pump_switch",
+        "switch.shutoff_valve",
+        "switch.turn_off",
+        "switch.turn_on"
+      ]
+    },
+    {
+      "order": 130,
+      "file": "config/130_water_stop_irrigation_after_five_minutes.yaml",
+      "source_file": "automations/water_timer.yaml",
+      "source_index": 0,
+      "previous_alias": "Water timer running for more than five minutes",
+      "alias": "Water: Stop irrigation after five minutes",
+      "entity_id": "automation.water_timer_running_for_more_than_five_minutes",
+      "previous_id": null,
+      "id": "ha_homelab_water_stop_irrigation_after_five_minutes",
+      "previous_metadata": {
+        "alias": "Water timer running for more than five minutes",
+        "description": "Water timer running for more than five minutes"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "d5ef13217723a555e0e07a77a05c2be2772bbb2f3ef6bfa6d3f527b78b8b3c51",
+      "references": [
+        "notify.imac21",
+        "notify.roomba",
+        "sensor.smart_water_timer_smart_water_timer",
+        "switch.smart_water_timer_smart_water_timer",
+        "switch.turn_off"
+      ]
+    }
+  ],
+  "inactive_sources": [
+    {
+      "file": "archive/heater.yaml.disabled",
+      "source_file": "automations/heater.yaml",
+      "reason": "empty/comment-only"
+    },
+    {
+      "file": "archive/heater_off.yaml.disabled",
+      "source_file": "automations/heater_off.yaml",
+      "reason": "empty/comment-only"
+    },
+    {
+      "file": "archive/input_trigger_day.yaml.disabled",
+      "source_file": "automations/input_trigger_day.yaml",
+      "reason": "mapping ignored by merge-list include"
+    },
+    {
+      "file": "archive/input_trigger_night.yaml.disabled",
+      "source_file": "automations/input_trigger_night.yaml",
+      "reason": "mapping ignored by merge-list include"
+    },
+    {
+      "file": "archive/knob.yaml.disabled",
+      "source_file": "automations/knob.yaml",
+      "reason": "mapping ignored by merge-list include"
+    }
+  ]
+}

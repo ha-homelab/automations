@@ -1,0 +1,21 @@
+# Backyard: Refresh the motion snapshot during daytime.
+# Stable entity: automation.backyard_motion_msg.
+- id: ha_homelab_backyard_refresh_the_motion_snapshot_during_daytime
+  alias: 'Backyard: Refresh the motion snapshot during daytime'
+  description: Refresh the motion snapshot during daytime. Responds to MQTT messages on kios/backyard.
+    Runs only when all configured guards pass.
+  triggers:
+  - platform: mqtt
+    topic: kios/backyard
+  conditions:
+  - after: 09:00:00
+    before: '23:20:00'
+    condition: time
+  actions:
+  - data:
+      entity_id: camera.backyard_camera
+      filename: /config/www/backyard_camera_alert.jpg
+    service: camera.snapshot
+  mode: single
+  trace:
+    stored_traces: 5

@@ -1,0 +1,16 @@
+# Victron: Keep MQTT telemetry active.
+# Stable entity: automation.victron_mqtt_keep_alive.
+- id: '1608310266736'
+  alias: 'Victron: Keep MQTT telemetry active'
+  description: Keep MQTT telemetry active. Responds to the repeating schedule (seconds=/5).
+  triggers:
+  - platform: time_pattern
+    seconds: /5
+  actions:
+  - service: mqtt.publish
+    data:
+      topic: victron/R/e00000000001/system/0/Serial
+      payload: '{}'
+  mode: single
+  trace:
+    stored_traces: 5

@@ -1,0 +1,18 @@
+# Guests: Turn off the status indicator on departure (rule 1).
+# Stable entity: automation.angelbnb_off.
+- id: ha_homelab_guests_turn_off_the_status_indicator_on_departure_rule_1
+  alias: 'Guests: Turn off the status indicator on departure (rule 1)'
+  description: Turn off the status indicator on departure (rule 1). Responds to device_tracker.example_phone_2
+    changing to away.
+  initial_state: 'on'
+  triggers:
+  - platform: state
+    to: away
+    entity_id: device_tracker.example_phone_2
+  actions:
+  - service: switch.turn_off
+    data:
+      entity_id: switch.012002096001945368f0
+  mode: single
+  trace:
+    stored_traces: 5

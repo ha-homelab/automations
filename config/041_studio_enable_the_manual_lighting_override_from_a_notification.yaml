@@ -1,0 +1,17 @@
+# Studio: Enable the manual lighting override from a notification.
+# Stable entity: automation.html5_push_notification_action_button_clicked_studio_sticky.
+- id: ha_homelab_studio_enable_the_manual_lighting_override_from_a_notification
+  alias: 'Studio: Enable the manual lighting override from a notification'
+  description: Enable the manual lighting override from a notification. Responds to the html5_notification.clicked
+    event.
+  triggers:
+    platform: event
+    event_type: html5_notification.clicked
+    event_data:
+      action: studio_sticky
+  actions:
+  - service: input_boolean.turn_on
+    entity_id: input_boolean.studio_sticky
+  mode: single
+  trace:
+    stored_traces: 5

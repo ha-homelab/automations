@@ -1,0 +1,38 @@
+# Living room: Dim lights after motion clears.
+# Stable entity: automation.living_motion_dim.
+- id: ha_homelab_living_room_dim_lights_after_motion_clears
+  alias: 'Living room: Dim lights after motion clears'
+  description: Dim lights after motion clears. Responds to binary_sensor.rf_living_one_motion changing
+    to off for 4 minutes. Runs only when all configured guards pass.
+  triggers:
+  - entity_id: binary_sensor.rf_living_one_motion
+    platform: state
+    to: 'off'
+    for:
+      minutes: 4
+  conditions:
+  - condition: state
+    entity_id: switch.7636703898f4abd20462
+    state: 'off'
+  - condition: template
+    value_template: '{{ state_attr("sun.sun", "elevation") < 0.20 }}'
+  - condition: state
+    entity_id: input_boolean.living_room_sticky
+    state: 'off'
+  - condition: state
+    entity_id: light.arc_lamp
+    state: 'on'
+  actions:
+  - service: light.turn_on
+    entity_id: light.purple_lamp
+    data_template:
+      brightness: '{{ 10 if now().strftime("%H")|int < 18 or now().strftime("%H")|int > 22 else 5 }}'
+      transition: '{{ 5 if trigger.to_state.state == "on" else 2 }}'
+  - service: light.turn_on
+    entity_id: light.arc_lamp
+    data_template:
+      brightness: '{{ 1 if now().strftime("%H")|int < 18 or now().strftime("%H")|int > 22 else 10 }}'
+      transition: '{{ 5 if trigger.to_state.state == "on" else 2 }}'
+  mode: single
+  trace:
+    stored_traces: 5

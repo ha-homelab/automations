@@ -1,0 +1,28 @@
+# Kitchen: Turn off the table lamp after prolonged inactivity.
+# Stable entity: automation.table_lamp_motion_off_40.
+- id: ha_homelab_kitchen_turn_off_the_table_lamp_after_prolonged_inactivity
+  alias: 'Kitchen: Turn off the table lamp after prolonged inactivity'
+  description: Turn off the table lamp after prolonged inactivity. Responds to group.kitchen_motion changing
+    to off for 40 minutes. Runs only when all configured guards pass.
+  triggers:
+  - entity_id: group.kitchen_motion
+    platform: state
+    to: 'off'
+    for:
+      minutes: 40
+  conditions:
+  - condition: template
+    value_template: '{{ state_attr("sun.sun", "elevation") < 0.10 }}'
+  - condition: state
+    entity_id: input_boolean.kitchen_sticky
+    state: 'off'
+  actions:
+  - service: script.notify_mqtt_log
+    data:
+      message: Kitchen table lamp off after 40 minutes {{ as_timestamp(now()) | timestamp_custom('%H:%M',
+        true) }}
+  - service: light.turn_off
+    entity_id: light.kitchen_lamp_m
+  mode: single
+  trace:
+    stored_traces: 5

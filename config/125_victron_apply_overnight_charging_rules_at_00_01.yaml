@@ -1,0 +1,40 @@
+# Victron: Apply overnight charging rules at 00:01.
+# Stable entity: automation.daily_at_0_01_am_set_charging_states_and_ensure_victron_off.
+- id: ha_homelab_victron_apply_overnight_charging_rules_at_00_01
+  alias: 'Victron: Apply overnight charging rules at 00:01'
+  description: Apply overnight charging rules at 00:01. Responds to the daily schedule at 0:01:00.
+  triggers:
+  - platform: time
+    at: 0:01:00
+  conditions: []
+  actions:
+  - condition: and
+    conditions:
+    - condition: state
+      entity_id: switch.victron_quattro
+      state: 'on'
+    - condition: state
+      entity_id: input_boolean.summer
+      state: 'off'
+    - condition: or
+      conditions:
+      - condition: numeric_state
+        entity_id: sensor.battery_voltage
+        below: 52
+      - condition: state
+        entity_id: input_boolean.winter
+        state: 'on'
+  - service: switch.turn_off
+    target:
+      entity_id: switch.victron_quattro
+  - service: switch.turn_on
+    data:
+      entity_id:
+      - switch.inverter_do_not_supply_ev
+  - service: switch.turn_on
+    data:
+      entity_id:
+      - switch.inverter_only_charging
+  mode: single
+  trace:
+    stored_traces: 5

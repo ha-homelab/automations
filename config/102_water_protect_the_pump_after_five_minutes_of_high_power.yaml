@@ -1,0 +1,47 @@
+# Water: Protect the pump after five minutes of high power.
+# Stable entity: automation.pump_running_for_more_than_5_minutes.
+- id: ha_homelab_water_protect_the_pump_after_five_minutes_of_high_power
+  alias: 'Water: Protect the pump after five minutes of high power'
+  description: Protect the pump after five minutes of high power. Responds to sensor.pump_power above
+    700 for 5 minutes. Runs only when all configured guards pass.
+  triggers:
+  - platform: numeric_state
+    entity_id: sensor.pump_power
+    above: 700
+    for:
+      minutes: 5
+  conditions:
+  - condition: numeric_state
+    entity_id: sensor.water_cm
+    below: 23
+  actions:
+  - service: switch.turn_off
+    entity_id: switch.pump_switch
+  - service: notify.roomba
+    data:
+      title: Pump running for more than 5 minutes
+      message: Pump running for more than 5 minutes {{ as_timestamp(now()) | timestamp_custom('%H:%M',
+        true) }}
+      data:
+        displaytime: 20000
+        icon: warning
+  - service: notify.imac21
+    data:
+      title: Pump running for more than 5 minutes
+      message: Pump running for more than 5 minutes {{ as_timestamp(now()) | timestamp_custom('%H:%M',
+        true) }}
+      data:
+        displaytime: 20000
+        icon: warning
+  - service: persistent_notification.create
+    data_template:
+      title: Pump running for more than 5 minutes
+      message: Pump running for more than 5 minutes {{ as_timestamp(now()) | timestamp_custom('%H:%M',
+        true) }}
+  - delay:
+      milliseconds: 10000
+  - service: switch.turn_on
+    entity_id: switch.shutoff_valve
+  mode: single
+  trace:
+    stored_traces: 5

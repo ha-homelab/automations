@@ -1,0 +1,16 @@
+# Quiet mode: Turn off the configured device.
+# Stable entity: automation.silent_mode_on.
+- id: ha_homelab_quiet_mode_turn_off_the_configured_device
+  alias: 'Quiet mode: Turn off the configured device'
+  description: Turn off the configured device. Responds to input_boolean.silent_mode changing to on.
+  triggers:
+  - entity_id: input_boolean.silent_mode
+    platform: state
+    from: 'off'
+    to: 'on'
+  actions:
+  - service: switch.turn_off
+    entity_id: switch.02200496ecfabc911bc1_1
+  mode: single
+  trace:
+    stored_traces: 5

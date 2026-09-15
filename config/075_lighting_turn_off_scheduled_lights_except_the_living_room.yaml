@@ -1,0 +1,59 @@
+# Lighting: Turn off scheduled lights except the living room.
+# Stable entity: automation.off_lights_except_living_room.
+- id: ha_homelab_lighting_turn_off_scheduled_lights_except_the_living_room
+  alias: 'Lighting: Turn off scheduled lights except the living room'
+  description: Turn off scheduled lights except the living room. Responds to the daily schedule at 05:45:00.
+  triggers:
+    platform: time
+    at: 05:45:00
+  actions:
+  - parallel:
+    - service: light.turn_off
+      entity_id: light.hall_1_m
+    - service: light.turn_off
+      entity_id: light.hall_2_m
+    - service: light.turn_off
+      entity_id: light.led_under_cabinet_2_l
+    - service: light.turn_off
+      entity_id: light.led_under_cabinet_l
+    - service: light.turn_off
+      entity_id: light.kitchen_lamp_m
+    - service: light.turn_off
+      entity_id: light.bathroom_two_light_l
+    - service: light.turn_off
+      entity_id: light.50w_l
+    - service: light.turn_off
+      entity_id: light.black_lamp
+    - service: light.turn_off
+      entity_id: light.bathroom_mirror_light
+    - service: light.turn_off
+      entity_id: light.dining_lights_dimmer_l
+    - service: light.turn_off
+      entity_id: light.balcony
+    - service: light.turn_off
+      entity_id: light.porch_one
+    - service: light.turn_off
+      entity_id: light.porch_two
+    - service: light.turn_off
+      entity_id: light.backdoor_porch
+    - service: light.turn_off
+      entity_id: light.bedroom_one
+    - service: light.turn_off
+      entity_id: light.bedroom_two
+    - service: light.turn_off
+      entity_id: light.bedroom_three
+    - service: light.turn_off
+      entity_id: light.bedroom_four
+    - service: light.turn_off
+      entity_id: light.bedroom_five
+    - service: switch.turn_off
+      entity_id: switch.studio_wall_lamp
+    - service: switch.turn_off
+      entity_id: switch.50w_ll
+    - service: switch.turn_off
+      entity_id: switch.room_two_bedroom_desk_lamp_l
+    - service: switch.turn_off
+      entity_id: switch.dining_wall_light_2
+  mode: single
+  trace:
+    stored_traces: 5

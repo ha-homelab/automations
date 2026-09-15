@@ -1,0 +1,26 @@
+# Room two room: Turn on lights after motion.
+# Stable entity: automation.room_two_room_motion_triggered.
+- id: ha_homelab_room_two_room_turn_on_lights_after_motion
+  alias: 'Room two room: Turn on lights after motion'
+  description: Turn on lights after motion. Responds to binary_sensor.rf_room_two_motion changing to on.
+    Runs only when all configured guards pass.
+  triggers:
+  - entity_id: binary_sensor.rf_room_two_motion
+    platform: state
+    to: 'on'
+  conditions:
+  - after: '20:45:00'
+    before: 07:00:00
+    condition: time
+  - condition: state
+    entity_id: input_boolean.room_two_room_sticky
+    state: 'off'
+  actions:
+  - service: light.turn_on
+    entity_id: light.hall_2_m_l_l
+    data_template:
+      brightness: '{{ 15 if now().strftime("%H")|int < 16 or now().strftime("%H")|int > 22 else 255 }}'
+      transition: '{{ 100 if trigger.to_state.state == "on" else 2 }}'
+  mode: single
+  trace:
+    stored_traces: 5
