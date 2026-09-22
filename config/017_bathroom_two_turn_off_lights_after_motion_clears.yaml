@@ -2,21 +2,23 @@
 # Stable entity: automation.bathroom_two_motion_off.
 - id: ha_homelab_bathroom_two_turn_off_lights_after_motion_clears
   alias: 'Bathroom two: Turn off lights after motion clears'
-  description: Turn off lights after motion clears. Responds to binary_sensor.rf_studio_motion changing
-    to off for 20 minutes. Runs only when all configured guards pass.
-  triggers:
-  - entity_id: binary_sensor.rf_studio_motion
-    platform: state
-    to: 'off'
-    for:
-      minutes: 20
-  conditions:
-  - condition: state
-    entity_id: input_boolean.bathroom_sticky
-    state: 'off'
-  actions:
-  - service: light.turn_off
-    entity_id: light.bathroom_two_light_l
+  description: Turn off lights after the configured inactivity timeout; retry after availability recovery and every
+    minute. Recheck current motion, manual overrides and all existing guards before each device.
   mode: single
   trace:
     stored_traces: 5
+  use_blueprint:
+    path: ha_homelab/motion_light_off.yaml
+    input:
+      motion_triggers:
+      - entity_id: binary_sensor.rf_studio_motion
+        platform: state
+        to: 'off'
+        for:
+          minutes: 20
+      target_entities:
+      - light.bathroom_two_light_l
+      guards:
+      - condition: state
+        entity_id: input_boolean.bathroom_sticky
+        state: 'off'

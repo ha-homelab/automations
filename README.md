@@ -31,7 +31,22 @@ For independent comparison with the original private snapshot:
 .venv/bin/python tools/validate.py --baseline /path/to/original/config
 ```
 
-Validation rejects duplicate YAML keys, duplicate identities, missing files, changed registration order, and any change to the imported runtime behavior. CI runs these checks and a Gitleaks scan. Changing runtime behavior later requires deliberately reviewing and updating its fingerprint in the migration record.
+Validation rejects duplicate YAML keys, duplicate identities, missing files, changed registration order, and unrecorded runtime behavior changes. CI runs these checks and a Gitleaks scan. Deliberate behavior changes update the fingerprint while retaining the imported fingerprint for independent baseline comparison.
+
+## Motion-light recovery
+
+Fourteen lighting shutdown rules use the shared `ha_homelab/motion_light_off.yaml`
+blueprint supplied by the root configuration repository. Original motion triggers
+are the single source of sensor IDs and timeouts. The blueprint retries after a
+light returns and once a minute, rechecks current motion and existing guards, and
+isolates failures per lighting target. Newer motion supersedes stale timers.
+The old standalone counter recovery rule remains registered but disabled and
+empty. Deploy these instances together with the root blueprint; see the root
+[runbook](https://github.com/ha-homelab/home-assistant/blob/main/docs/motion-light-recovery.md).
+The migration map records these 15 deliberate changes and the expected disabled
+state of the retired rule. All other identities, enabled states and rules remain
+under the original contract. The identity seed tool retains legacy aliases but
+is not a rollback to historical behavior; use the previous release for rollback.
 
 ## First deployment
 

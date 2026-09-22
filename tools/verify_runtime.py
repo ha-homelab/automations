@@ -38,7 +38,8 @@ def main():
         if args.phase == 'before':
             assert attributes.get('current', 0) == 0, f'{entity_id}: action is running; recheck before reload'
         if previous:
-            assert state['state'] == previous[entity_id]['state'], f'{entity_id}: enabled state changed'
+            expected_state = entry.get('expected_state', previous[entity_id]['state']) if args.phase == 'final' else previous[entity_id]['state']
+            assert state['state'] == expected_state, f'{entity_id}: enabled state changed unexpectedly'
     if args.phase != 'before':
         registered = [state for state in states if state.get('attributes', {}).get('id') in expected_ids]
         assert len(registered) == len(entries), 'Duplicate or missing migrated automation IDs'

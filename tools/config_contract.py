@@ -64,6 +64,6 @@ def seed_value(value, entry):
     seeded.update(entry['previous_metadata'])
     seeded['id'] = entry['id']
     for old, new in TOP_LEVEL_ALIASES.items():
-        if old in entry['previous_top_level_keys']:
+        if old in entry['previous_top_level_keys'] and new in seeded:
             seeded[old] = seeded.pop(new)
     return seeded
