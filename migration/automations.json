@@ -1220,11 +1220,13 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "9b130e365b671ce22f59e4f8bf25c0801354bcd6613449260c2742ea541a699e",
+      "behavior_sha256": "95a4d9723ef378a20aa6c2d16062ccb478a28df5a268cb2e7baf6db51b4b6097",
       "references": [
         "input_boolean.studio_sticky",
         "input_boolean.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "9b130e365b671ce22f59e4f8bf25c0801354bcd6613449260c2742ea541a699e",
+      "behavior_change": "Use HTML5 event entities for clicked notification buttons across all three currently registered browsers; preserve action filtering and device actions without deprecated event-bus listeners."
     },
     {
       "order": 42,
@@ -1244,11 +1246,13 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "98dbdf2d7aa7fa4f288f62b28e5ef47779f51bfa2156d658c54bf47b4fb420b4",
+      "behavior_sha256": "6e38844395cce4e9c6018b8f3715a39d000a99310573b72a1f219bebcb3f4b4d",
       "references": [
         "input_boolean.studio_sticky",
         "input_boolean.turn_off"
-      ]
+      ],
+      "imported_behavior_sha256": "98dbdf2d7aa7fa4f288f62b28e5ef47779f51bfa2156d658c54bf47b4fb420b4",
+      "behavior_change": "Use HTML5 event entities for clicked notification buttons across all three currently registered browsers; preserve action filtering and device actions without deprecated event-bus listeners."
     },
     {
       "order": 43,
@@ -2452,11 +2456,13 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "6e754c4ada4807557c15efa50644ca47e00db4a1fb23f4ce1d0e1b9941dc32a3",
+      "behavior_sha256": "f21c4d713a2f9e9ced465f936f3cb888fdf4a86ce9c5d7976b65e2d9e2a79719",
       "references": [
         "light.porch_one",
         "light.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "6e754c4ada4807557c15efa50644ca47e00db4a1fb23f4ce1d0e1b9941dc32a3",
+      "behavior_change": "Use HTML5 event entities for clicked notification buttons across all three currently registered browsers; preserve action filtering and device actions without deprecated event-bus listeners."
     },
     {
       "order": 81,
