@@ -3,8 +3,8 @@
 - id: ha_homelab_victron_enable_the_inverter_after_sustained_solar_production
   alias: 'Victron: Enable the inverter after sustained solar production'
   description: Enable the inverter after sustained solar production. Responds to sensor.current_solar_production
-    above 800 for 2 minutes; or sensor.ppv1_w above 300 for 2 minutes; or sensor.ppv2_w above 300 for
-    2 minutes; or sensor.ppv3_w above 300 for 2 minutes. Runs only when all configured guards pass.
+    above 800 for 2 minutes; or sensor.ppv1_w above 300 for 2 minutes; or sensor.ppv2_w above 300 for 2 minutes;
+    or sensor.ppv3_w above 300 for 2 minutes. Runs only when all configured guards pass.
   triggers:
   - platform: numeric_state
     entity_id: sensor.current_solar_production
@@ -38,6 +38,7 @@
   - service: script.notify
     data:
       message: Producing to pv more than 800W for two minutes with Victron off
+    continue_on_error: true
   mode: single
   trace:
     stored_traces: 5

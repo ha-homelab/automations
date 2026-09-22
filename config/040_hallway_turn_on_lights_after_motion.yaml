@@ -2,8 +2,8 @@
 # Stable entity: automation.hallway_motion_triggered.
 - id: ha_homelab_hallway_turn_on_lights_after_motion
   alias: 'Hallway: Turn on lights after motion'
-  description: Turn on lights after motion. Responds to binary_sensor.rf_hallway_motion changing to on;
-    or binary_sensor.rf_hallway_two_motion changing to on. Runs only when all configured guards pass.
+  description: Turn on lights after motion. Responds to binary_sensor.rf_hallway_motion changing to on; or binary_sensor.rf_hallway_two_motion
+    changing to on. Runs only when all configured guards pass.
   triggers:
   - entity_id: binary_sensor.rf_hallway_motion
     platform: state
@@ -21,6 +21,7 @@
   - service: script.notify_mqtt_log
     data:
       message: Hallway automation triggered {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+    continue_on_error: true
   - service: light.turn_on
     entity_id: light.hall_1_m
     data_template:

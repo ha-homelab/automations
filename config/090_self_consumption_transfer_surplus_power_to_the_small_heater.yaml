@@ -2,9 +2,9 @@
 # Stable entity: automation.power_below_200_heater.
 - id: ha_homelab_self_consumption_transfer_surplus_power_to_the_small_heater
   alias: 'Self-consumption: Transfer surplus power to the small heater'
-  description: Transfer surplus power to the small heater. Responds to sensor.home_123_1s below -200;
-    or sensor.home_123_1s below -250; or sensor.home_123_1s below -300; or sensor.home_123_1s below -350.
-    Runs only when all configured guards pass.
+  description: Transfer surplus power to the small heater. Responds to sensor.home_123_1s below -200; or sensor.home_123_1s
+    below -250; or sensor.home_123_1s below -300; or sensor.home_123_1s below -350. Runs only when all configured
+    guards pass.
   triggers:
   - platform: numeric_state
     entity_id: sensor.home_123_1s
@@ -42,6 +42,7 @@
   - service: script.notify
     data:
       message: 'Power below 200: Heater'
+    continue_on_error: true
   mode: single
   trace:
     stored_traces: 5

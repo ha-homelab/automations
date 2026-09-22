@@ -2,40 +2,39 @@
 # Stable entity: automation.dinning_motion_off_living.
 - id: ha_homelab_dining_room_turn_off_living_room_lights_after_motion_clears
   alias: 'Dining room: Turn off living-room lights after motion clears'
-  description: Turn off living-room lights after motion clears. Responds to binary_sensor.rf_lobby_motion
-    changing to off for 10 minutes; or binary_sensor.rf_dinner_motion changing to off for 10 minutes;
-    or binary_sensor.rf_dinner_motion_two changing to off for 10 minutes. Runs only when all configured
-    guards pass.
-  triggers:
-  - entity_id: binary_sensor.rf_lobby_motion
-    platform: state
-    to: 'off'
-    for:
-      minutes: 10
-  - entity_id: binary_sensor.rf_dinner_motion
-    platform: state
-    to: 'off'
-    for:
-      minutes: 10
-  - entity_id: binary_sensor.rf_dinner_motion_two
-    platform: state
-    to: 'off'
-    for:
-      minutes: 10
-  conditions:
-  - condition: template
-    value_template: '{{ state_attr("sun.sun", "elevation") < 0.20 }}'
-  - condition: state
-    entity_id: light.arc_lamp
-    state: 'off'
-  - condition: state
-    entity_id: input_boolean.living_room_sticky
-    state: 'off'
-  actions:
-  - service: light.turn_off
-    entity_id: light.dinning_wall_one
-  - service: light.turn_off
-    entity_id: light.black_lamp
+  description: Turn off lights after the configured inactivity timeout; retry after availability recovery and every
+    minute. Recheck current motion, manual overrides and all existing guards before each device.
   mode: single
   trace:
     stored_traces: 5
+  use_blueprint:
+    path: ha_homelab/motion_light_off.yaml
+    input:
+      motion_triggers:
+      - entity_id: binary_sensor.rf_lobby_motion
+        platform: state
+        to: 'off'
+        for:
+          minutes: 10
+      - entity_id: binary_sensor.rf_dinner_motion
+        platform: state
+        to: 'off'
+        for:
+          minutes: 10
+      - entity_id: binary_sensor.rf_dinner_two_motion
+        platform: state
+        to: 'off'
+        for:
+          minutes: 10
+      target_entities:
+      - light.dinning_wall_one
+      - light.black_lamp
+      guards:
+      - condition: template
+        value_template: '{{ state_attr("sun.sun", "elevation") < 0.20 }}'
+      - condition: state
+        entity_id: light.arc_lamp
+        state: 'off'
+      - condition: state
+        entity_id: input_boolean.living_room_sticky
+        state: 'off'

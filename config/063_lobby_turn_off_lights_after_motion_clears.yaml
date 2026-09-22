@@ -2,24 +2,26 @@
 # Stable entity: automation.lobby_motion_off.
 - id: ha_homelab_lobby_turn_off_lights_after_motion_clears
   alias: 'Lobby: Turn off lights after motion clears'
-  description: Turn off lights after motion clears. Responds to binary_sensor.rf_lobby_motion changing
-    to off for 5 minutes. Runs only when all configured guards pass.
-  triggers:
-  - platform: state
-    to: 'off'
-    for:
-      minutes: 5
-    entity_id:
-    - binary_sensor.rf_lobby_motion
-  conditions:
-  - condition: template
-    value_template: '{{ state_attr("sun.sun", "elevation") < 0.20 }}'
-  - condition: state
-    entity_id: input_boolean.lobby_sticky
-    state: 'off'
-  actions:
-  - service: switch.turn_off
-    entity_id: switch.dining_wall_light_2
+  description: Turn off lights after the configured inactivity timeout; retry after availability recovery and every
+    minute. Recheck current motion, manual overrides and all existing guards before each device.
   mode: single
   trace:
     stored_traces: 5
+  use_blueprint:
+    path: ha_homelab/motion_light_off.yaml
+    input:
+      motion_triggers:
+      - platform: state
+        to: 'off'
+        for:
+          minutes: 5
+        entity_id:
+        - binary_sensor.rf_lobby_motion
+      target_entities:
+      - switch.dining_wall_light_2
+      guards:
+      - condition: template
+        value_template: '{{ state_attr("sun.sun", "elevation") < 0.20 }}'
+      - condition: state
+        entity_id: input_boolean.lobby_sticky
+        state: 'off'

@@ -2,13 +2,20 @@
 # Stable entity: automation.html5_push_notification_action_button_clicked_studio_unsticky.
 - id: ha_homelab_studio_clear_the_manual_lighting_override_from_a_notification
   alias: 'Studio: Clear the manual lighting override from a notification'
-  description: Clear the manual lighting override from a notification. Responds to the html5_notification.clicked
-    event.
+  description: Clear the manual lighting override from a notification button. Uses HTML5 browser event entities.
   triggers:
-    platform: event
-    event_type: html5_notification.clicked
-    event_data:
-      action: studio_unsticky
+  - trigger: event.received
+    target:
+      entity_id:
+      - event.chrome
+      - event.retired_browser_one
+      - event.retired_browser_two
+    options:
+      event_type:
+      - clicked
+  conditions:
+  - condition: template
+    value_template: '{{ trigger.to_state.attributes.get(''action'') == ''studio_unsticky'' }}'
   actions:
   - service: input_boolean.turn_off
     entity_id: input_boolean.studio_sticky

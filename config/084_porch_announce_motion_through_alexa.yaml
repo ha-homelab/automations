@@ -2,8 +2,8 @@
 # Stable entity: automation.porch_motion_alexa_notification.
 - id: ha_homelab_porch_announce_motion_through_alexa
   alias: 'Porch: Announce motion through Alexa'
-  description: Announce motion through Alexa. Responds to binary_sensor.rf_porch_one_motion changing to
-    on; or binary_sensor.rf_porch_two_motion changing to on. Runs only when all configured guards pass.
+  description: Announce motion through Alexa. Responds to binary_sensor.rf_porch_one_motion changing to on; or binary_sensor.rf_porch_two_motion
+    changing to on. Runs only when all configured guards pass.
   triggers:
   - entity_id: binary_sensor.rf_porch_one_motion
     platform: state
@@ -19,17 +19,19 @@
     entity_id: input_boolean.porch_sticky
     state: 'off'
   actions:
-  - service: notify.alexa_media
+  - action: script.notify_optional
     data:
-      data:
-        type: tts
-      target:
-      - media_player.room_two_bedroom_echo_dot
-      - media_player.household_echo_display
-      - media_player.bathroom_echo_dot_2
-      - media_player.living_room_echo_2
-      - media_player.household_portal
-      message: Ding-dong. Porch motion!
+      notify_service: notify.alexa_media
+      notify_data:
+        data:
+          type: tts
+        target:
+        - media_player.room_two_bedroom_echo_dot
+        - media_player.household_echo_display
+        - media_player.bathroom_echo_dot_2
+        - media_player.living_room_echo_2
+        - media_player.household_portal
+        message: Ding-dong. Porch motion!
   mode: single
   trace:
     stored_traces: 5

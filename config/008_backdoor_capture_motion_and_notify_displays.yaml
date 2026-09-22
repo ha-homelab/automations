@@ -2,8 +2,8 @@
 # Stable entity: automation.backdoor_motion.
 - id: ha_homelab_backdoor_capture_motion_and_notify_displays
   alias: 'Backdoor: Capture motion and notify displays'
-  description: Capture motion and notify displays. Responds to MQTT messages on kios/backdoor. Runs only
-    when all configured guards pass.
+  description: Capture motion and notify displays. Responds to MQTT messages on kios/backdoor. Runs only when all
+    configured guards pass.
   triggers:
   - platform: mqtt
     topic: kios/backdoor
@@ -17,20 +17,26 @@
       entity_id: camera.backdoor_camera
       filename: /config/www/backdoor_camera_alert.jpg
     service: camera.snapshot
-  - service: notify.roomba
+  - action: script.notify_optional
     data:
-      title: Backdoor Camera
-      message: Motion detected
-      data:
-        displaytime: 20000
-        icon: warning
-  - service: notify.imac21
+      notify_service: notify.roomba
+      also_chrome: true
+      chrome_image: /local/backdoor_camera_alert.jpg?{{ as_timestamp(now()) }}
+      notify_data:
+        title: Backdoor Camera
+        message: Motion detected
+        data:
+          displaytime: 20000
+          icon: warning
+  - action: script.notify_optional
     data:
-      title: Backdoor Camera
-      message: Motion detected
-      data:
-        displaytime: 20000
-        icon: warning
+      notify_service: notify.imac21
+      notify_data:
+        title: Backdoor Camera
+        message: Motion detected
+        data:
+          displaytime: 20000
+          icon: warning
   mode: single
   trace:
     stored_traces: 5

@@ -2,8 +2,8 @@
 # Stable entity: automation.battery_voltage_below_50v_for_five_minutes.
 - id: ha_homelab_victron_disable_the_inverter_after_sustained_low_battery_voltage
   alias: 'Victron: Disable the inverter after sustained low battery voltage'
-  description: Disable the inverter after sustained low battery voltage. Responds to sensor.battery_voltage
-    below 50 for 5 minutes. Runs only when all configured guards pass.
+  description: Disable the inverter after sustained low battery voltage. Responds to sensor.battery_voltage below
+    50 for 5 minutes. Runs only when all configured guards pass.
   triggers:
   - platform: numeric_state
     entity_id: sensor.battery_voltage
@@ -23,6 +23,7 @@
   - service: script.notify
     data:
       message: Battery voltage below 50V for five minutes
+    continue_on_error: true
   mode: single
   trace:
     stored_traces: 5

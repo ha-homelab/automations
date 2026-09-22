@@ -2,8 +2,7 @@
 # Stable entity: automation.mailbox_triggered.
 - id: ha_homelab_mailbox_announce_activity_and_flash_the_indicator
   alias: 'Mailbox: Announce activity and flash the indicator'
-  description: Announce activity and flash the indicator. Responds to binary_sensor.postbox changing to
-    on.
+  description: Announce activity and flash the indicator. Responds to binary_sensor.postbox changing to on.
   triggers:
   - entity_id: binary_sensor.postbox
     platform: state
@@ -13,48 +12,25 @@
     data_template:
       title: Ding-dong. mail arrived!
       message: Ding-dong. mail arrived! {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
-  - service: notify.alexa_media
+  - action: script.notify_optional
     data:
-      data:
-        type: tts
-      target:
-      - media_player.room_two_bedroom_echo_dot
-      - media_player.household_echo_display
-      - media_player.bathroom_echo_dot
-      - media_player.living_room_echo
-      message: Ding-dong. mail arrived!
-  - service: light.toggle
-    entity_id: light.purple_lamp
-  - delay:
-      milliseconds: 500
-  - service: light.toggle
-    entity_id: light.purple_lamp
-  - delay:
-      milliseconds: 500
-  - service: light.toggle
-    entity_id: light.purple_lamp
-  - delay:
-      milliseconds: 500
-  - service: light.toggle
-    entity_id: light.purple_lamp
-  - delay:
-      milliseconds: 500
-  - service: light.toggle
-    entity_id: light.purple_lamp
-  - delay:
-      milliseconds: 500
-  - service: light.toggle
-    entity_id: light.purple_lamp
-  - delay:
-      milliseconds: 500
-  - service: light.toggle
-    entity_id: light.purple_lamp
-  - delay:
-      milliseconds: 500
-  - service: light.toggle
-    entity_id: light.purple_lamp
-  - delay:
-      milliseconds: 500
+      notify_service: notify.alexa_media
+      notify_data:
+        data:
+          type: tts
+        target:
+        - media_player.room_two_bedroom_echo_dot
+        - media_player.household_echo_display
+        - media_player.bathroom_echo_dot
+        - media_player.living_room_echo
+        message: Ding-dong. mail arrived!
+  - repeat:
+      count: 8
+      sequence:
+      - service: light.toggle
+        entity_id: light.purple_lamp
+      - delay:
+          milliseconds: 500
   - service: light.toggle
     entity_id: light.purple_lamp
   - delay:

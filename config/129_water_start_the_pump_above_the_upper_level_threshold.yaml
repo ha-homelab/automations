@@ -2,8 +2,8 @@
 # Stable entity: automation.water_level_more_than_19_centimeters.
 - id: ha_homelab_water_start_the_pump_above_the_upper_level_threshold
   alias: 'Water: Start the pump above the upper level threshold'
-  description: Start the pump above the upper level threshold. Responds to sensor.water_cm above 19. Runs
-    only when all configured guards pass.
+  description: Start the pump above the upper level threshold. Responds to sensor.water_cm above 19. Runs only when
+    all configured guards pass.
   triggers:
   - platform: numeric_state
     entity_id: sensor.water_cm
@@ -20,6 +20,7 @@
   - service: script.notifymax
     data:
       message: Water level more than 19 centimeters
+    continue_on_error: true
   mode: single
   trace:
     stored_traces: 5

@@ -41,7 +41,23 @@ def main():
         assert isinstance(value.get('description'), str) and value['description'].strip(), f'{path}: missing description'
         assert value.get('mode') in {'single', 'restart', 'queued', 'parallel'}, f'{path}: invalid mode'
         assert value.get('trace', {}).get('stored_traces') == 5, f'{path}: unexpected trace retention'
-        assert 'triggers' in value and 'actions' in value, f'{path}: missing trigger/action section'
+        if 'use_blueprint' in value:
+            blueprint = value['use_blueprint']
+            assert blueprint['path'] == 'ha_homelab/motion_light_off.yaml', f'{path}: unexpected blueprint'
+            inputs = blueprint['input']
+            assert inputs['motion_triggers'] and inputs['target_entities'], f'{path}: empty motion/light inputs'
+            for trigger in inputs['motion_triggers']:
+                assert trigger.get('trigger', trigger.get('platform')) == 'state' and trigger['to'] == 'off'
+                assert trigger.get('entity_id'), f'{path}: missing motion entity'
+                duration = trigger.get('for', {})
+                assert isinstance(duration, dict) and all(
+                    key in {'days', 'hours', 'minutes', 'seconds', 'milliseconds'}
+                    and isinstance(number, (int, float)) and number >= 0
+                    for key, number in duration.items()
+                ), f'{path}: inactivity durations must be static nonnegative mappings'
+            assert all(entity.startswith(('light.', 'switch.')) for entity in inputs['target_entities'])
+        else:
+            assert 'triggers' in value and 'actions' in value, f'{path}: missing trigger/action section'
         assert fingerprint(value) == entry['behavior_sha256'], f'{path}: runtime behavior differs from imported baseline'
         seeded = seed_value(value, entry)
         assert seeded['alias'] == entry['previous_alias'], f'{path}: seed changed the original alias'
@@ -51,16 +67,18 @@ def main():
             if source not in baseline_cache:
                 baseline_cache[source] = read_yaml(source)
             original = baseline_cache[source][entry['source_index']]
-            assert fingerprint(original) == fingerprint(value), f'{path}: independent original comparison failed'
-            original_with_id = dict(original, id=entry['id'])
-            assert seeded == original_with_id, f'{path}: seed changes more than the new ID'
+            assert fingerprint(original) == entry.get('imported_behavior_sha256', entry['behavior_sha256']), f'{path}: independent original comparison failed'
+            if not entry.get('behavior_change'):
+                original_with_id = dict(original, id=entry['id'])
+                assert seeded == original_with_id, f'{path}: seed changes more than the new ID'
     for archived in manifest['inactive_sources']:
         path = ROOT / archived['file']
         assert path.is_file() and path.name.endswith('.yaml.disabled'), f'{path}: archive is missing or active'
         assert not path.is_relative_to(ROOT / 'config'), f'{path}: archive is in the active include tree'
     print(json.dumps({'automations': len(entries), 'preserved_existing_ids': manifest['preserved_existing_ids'],
-                      'new_ids': len(entries) - manifest['preserved_existing_ids'], 'behavior': 'unchanged',
-                      'seed': 'only missing IDs added', 'independent_baseline_checked': bool(args.baseline)}))
+                      'new_ids': len(entries) - manifest['preserved_existing_ids'],
+                      'reviewed_behavior_changes': sum(bool(e.get('behavior_change')) for e in entries),
+                      'seed': 'legacy aliases retained', 'independent_baseline_checked': bool(args.baseline)}))
 
 
 if __name__ == '__main__':
