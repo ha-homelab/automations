@@ -2011,14 +2011,14 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "d4aa9b82797b99c1ad41b3dbcd96fe2ed619554fe3f6f0d8878c510cd9e1f13a",
+      "behavior_sha256": "e295bbb5ff5cc06ea0d8b333dcb4cfaf53969588c4a89a64f89acb4e043b6b73",
       "references": [
         "binary_sensor.postbox",
         "notify.chrome",
         "notify.mobile_app_als_iphone2"
       ],
       "imported_behavior_sha256": "eeef5fab4d15612a000a143ac66c2f8a09bec50688d1ce6813a3f355ead2d67c",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit; 2026-09-22: remove owner-retired phone/Pushbullet targets and restore Chrome through current HTML5 notification entity"
     },
     {
       "order": 68,
@@ -3259,7 +3259,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "cf4857a66d8e6e6936af4856bb0d3bc8cedfdfecff5c81738075a017c295112e",
+      "behavior_sha256": "aaa76f81660a8bc3b269bc2f0a1bdf9d635ee3f626a016f49878ce4a8b8cb9c6",
       "references": [
         "camera.ring",
         "camera.snapshot",
@@ -3268,7 +3268,7 @@
         "notify.mobile_app_als_iphone2"
       ],
       "imported_behavior_sha256": "19704314460d4774e8b2efd3eef8b14f69d231b97cb91f359c736e6fa7a0ec21",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit; 2026-09-22: remove owner-retired phone/Pushbullet targets and restore Chrome through current HTML5 notification entity"
     },
     {
       "order": 105,
