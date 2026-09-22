@@ -2,9 +2,9 @@
 # Stable entity: automation.cover_trigger_notifications_opening.
 - id: ha_homelab_notifications_report_covers_opening
   alias: 'Notifications: Report covers opening'
-  description: Report covers opening. Responds to cover.living_light_curtains_l, cover.living_curtains_l,
-    cover.kitchen_curtains_l, cover.dining_curtains_l, cover.mishka_curtains_one_l, cover.mishka_curtains_two_l,
-    cover.bedroom_curtains_l changing to opening.
+  description: Report covers opening. Responds to cover.living_light_curtains_l, cover.living_curtains_l, cover.kitchen_curtains_l,
+    cover.dining_curtains_l, cover.mishka_curtains_one_l, cover.mishka_curtains_two_l, cover.bedroom_curtains_l
+    changing to opening.
   triggers:
     platform: state
     from: closing
@@ -18,25 +18,28 @@
     - cover.mishka_curtains_two_l
     - cover.bedroom_curtains_l
   actions:
-  - action: notify.send_message
-    continue_on_error: true
-    target:
-      entity_id: media_player.living_room_tv_77
+  - action: script.notify_optional
     data:
-      message: '{{ trigger.to_state.attributes.friendly_name }} turned {{ trigger.to_state.state }}'
-  - service: notify.roomba
-    data_template:
-      title: Switch {{ trigger.to_state.attributes.friendly_name }} triggered:{{ trigger.to_state.state
-        }}
-      message: '{{ trigger.to_state.attributes.friendly_name }} turned {{ trigger.to_state.state }}'
-  - service: notify.imac21
-    data_template:
-      title: Switch {{ trigger.to_state.attributes.friendly_name }} triggered:{{ trigger.to_state.state
-        }}
-      message: '{{ trigger.to_state.attributes.friendly_name }} {{ trigger.to_state.state }}'
-  - service: notify.almbpo
-    data_template:
-      message: '{{ trigger.to_state.attributes.friendly_name }} {{ trigger.to_state.state }}'
+      notify_service: notify.lg_webos_tv_oled77c5pua_dusqljr
+      notify_data:
+        message: '{{ trigger.to_state.attributes.friendly_name }} turned {{ trigger.to_state.state }}'
+  - action: script.notify_optional
+    data:
+      notify_service: notify.roomba
+      notify_data:
+        title: Switch {{ trigger.to_state.attributes.friendly_name }} triggered:{{ trigger.to_state.state }}
+        message: '{{ trigger.to_state.attributes.friendly_name }} turned {{ trigger.to_state.state }}'
+  - action: script.notify_optional
+    data:
+      notify_service: notify.imac21
+      notify_data:
+        title: Switch {{ trigger.to_state.attributes.friendly_name }} triggered:{{ trigger.to_state.state }}
+        message: '{{ trigger.to_state.attributes.friendly_name }} {{ trigger.to_state.state }}'
+  - action: script.notify_optional
+    data:
+      notify_service: notify.almbpo
+      notify_data:
+        message: '{{ trigger.to_state.attributes.friendly_name }} {{ trigger.to_state.state }}'
   mode: single
   trace:
     stored_traces: 5

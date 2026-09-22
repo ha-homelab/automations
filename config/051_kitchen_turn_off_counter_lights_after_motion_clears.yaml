@@ -26,3 +26,4 @@
       - service: script.notify_mqtt_log
         data:
           message: Counter motion off {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+        continue_on_error: true

@@ -12,20 +12,24 @@
       entity_id: camera.front_camera
       filename: /config/www/front_camera_alert.jpg
     service: camera.snapshot
-  - service: notify.roomba
+  - action: script.notify_optional
     data:
-      title: Front Camera
-      message: Motion detected
-      data:
-        displaytime: 20000
-        icon: warning
-  - service: notify.imac21
+      notify_service: notify.roomba
+      notify_data:
+        title: Front Camera
+        message: Motion detected
+        data:
+          displaytime: 20000
+          icon: warning
+  - action: script.notify_optional
     data:
-      title: Front Camera
-      message: Motion detected
-      data:
-        displaytime: 20000
-        icon: warning
+      notify_service: notify.imac21
+      notify_data:
+        title: Front Camera
+        message: Motion detected
+        data:
+          displaytime: 20000
+          icon: warning
   mode: single
   trace:
     stored_traces: 5

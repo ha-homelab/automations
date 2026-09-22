@@ -211,14 +211,16 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "aebd36d9de14ed715cf98e87407913ec792e06ddaa3b3b6bcd63505f8468505a",
+      "behavior_sha256": "134e06b2c94adbb7904bbd5f1d9ac20b10091aded35a85305b55fa83c0e0fd39",
       "references": [
         "camera.backdoor_camera",
         "camera.snapshot",
         "input_boolean.notifications_off",
         "notify.imac21",
         "notify.roomba"
-      ]
+      ],
+      "imported_behavior_sha256": "aebd36d9de14ed715cf98e87407913ec792e06ddaa3b3b6bcd63505f8468505a",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 9,
@@ -294,14 +296,16 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "aa846da42971ca455a987f0959b3b193b92d72456aa2fd05d6067045b08bbedf",
+      "behavior_sha256": "8a146ab5e984e1b620b4b8d3d4001a29d13b04ae7c485cc424fb035deb6e5dd0",
       "references": [
         "camera.backyard_camera",
         "camera.snapshot",
         "input_boolean.notifications_off",
         "notify.imac21",
         "notify.roomba"
-      ]
+      ],
+      "imported_behavior_sha256": "aa846da42971ca455a987f0959b3b193b92d72456aa2fd05d6067045b08bbedf",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 12,
@@ -851,7 +855,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "dc9f7f0f0af23c1b96fab346ecbeee103a9a8cfb59a8faefa9d7e3fb5658c9d5",
+      "behavior_sha256": "71f4971cb56238e9a109ffb457e43013e1b75e3bce6d340c45e031c5921a5bd8",
       "references": [
         "binary_sensor.rf_dinner_motion",
         "binary_sensor.rf_dinner_motion_two",
@@ -861,7 +865,9 @@
         "light.dinning_wall_one",
         "light.turn_on",
         "sun.sun"
-      ]
+      ],
+      "imported_behavior_sha256": "dc9f7f0f0af23c1b96fab346ecbeee103a9a8cfb59a8faefa9d7e3fb5658c9d5",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 31,
@@ -884,7 +890,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "9c221b1f8b76004ec964b4052f84adcc414f504007f068d9fbcdf0ea33a470fc",
+      "behavior_sha256": "0f02ad2e7dba16b293cfe46c82cf8c74927ef43c1edd4a1bfeed279429f53556",
       "references": [
         "binary_sensor.rf_dinner_motion",
         "binary_sensor.rf_dinner_motion_two",
@@ -898,7 +904,7 @@
         "switch.turn_off"
       ],
       "imported_behavior_sha256": "2e710cffb943aa8c788b0359168df859c4aabf30b7e76d80fc88363928479d32",
-      "behavior_change": "2026-09-22 motion-light availability recovery"
+      "behavior_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
     },
     {
       "order": 32,
@@ -921,7 +927,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "f28557cd3749b7ee0d8a887b1da93619dcb2b2a55ab0dce198b31da8d0ee2850",
+      "behavior_sha256": "321ed1071d82fbe7bfee19facc7067a31db4a8b54f549b83c2e099b4c70187b2",
       "references": [
         "binary_sensor.rf_dinner_motion",
         "binary_sensor.rf_dinner_motion_two",
@@ -934,7 +940,7 @@
         "sun.sun"
       ],
       "imported_behavior_sha256": "6ddc103b91a20751ec88ba6f0d71668f472fc8c082a7f4966dc36ff3d9d892fa",
-      "behavior_change": "2026-09-22 motion-light availability recovery"
+      "behavior_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
     },
     {
       "order": 33,
@@ -957,7 +963,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "614f8816247fd14abce3c770d2bfe5976616f0c654259492d58682a1ee7cbc93",
+      "behavior_sha256": "ffc4b6bf384da9530bf845a0da24ce115d384e8356791c4edc04b0cfd8018a54",
       "references": [
         "binary_sensor.rf_dinner_motion",
         "binary_sensor.rf_dinner_motion_two",
@@ -969,7 +975,9 @@
         "sun.sun",
         "switch.dining_wall_light_2",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "614f8816247fd14abce3c770d2bfe5976616f0c654259492d58682a1ee7cbc93",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 34,
@@ -992,7 +1000,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "abcf6dd191cf93361bb369fe63835123d23db394506f0cbe24673d787508f848",
+      "behavior_sha256": "202388a7f6bc35684264004613bec2785a286607086ae459fcfd16a6c20e5b4b",
       "references": [
         "binary_sensor.rf_dinner_motion",
         "binary_sensor.rf_dinner_motion_two",
@@ -1003,7 +1011,9 @@
         "light.turn_on",
         "sun.sun",
         "switch.7636703898f4abd20462"
-      ]
+      ],
+      "imported_behavior_sha256": "abcf6dd191cf93361bb369fe63835123d23db394506f0cbe24673d787508f848",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 35,
@@ -1025,13 +1035,15 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "c51737927c248cdcc257226e7ea0274772772accbb2c36ee9f3a753e48faed06",
+      "behavior_sha256": "94f950d46e8aed7a36028c4dee5a43b30aa5778bd329dc9ea02f23be9f40c221",
       "references": [
         "camera.front_camera",
         "camera.snapshot",
         "notify.imac21",
         "notify.roomba"
-      ]
+      ],
+      "imported_behavior_sha256": "c51737927c248cdcc257226e7ea0274772772accbb2c36ee9f3a753e48faed06",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 36,
@@ -1053,14 +1065,16 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "e03e82919ec35883dbe73c3927297bddc766981f94d3b4ab466a9768db5f6d62",
+      "behavior_sha256": "3c77fe871c3c07e3f324f35aab222420bdf76a1d6740a97c59fa3203cbd293b9",
       "references": [
         "camera.garage_camera",
         "camera.snapshot",
         "notify.imac21",
         "notify.roomba",
         "script.notify_mqtt"
-      ]
+      ],
+      "imported_behavior_sha256": "e03e82919ec35883dbe73c3927297bddc766981f94d3b4ab466a9768db5f6d62",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 37,
@@ -1174,7 +1188,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "2f3338d15465f0582db5a6d662498932477babdb2bbe25387ffa935395c7b19e",
+      "behavior_sha256": "d34cf39f0aeb28fac28f6315825dc67b7ada08ba228f9c48c4ef420f943ae32e",
       "references": [
         "binary_sensor.rf_hallway_motion",
         "binary_sensor.rf_hallway_two_motion",
@@ -1184,7 +1198,9 @@
         "light.turn_on",
         "script.notify_mqtt_log",
         "sun.sun"
-      ]
+      ],
+      "imported_behavior_sha256": "2f3338d15465f0582db5a6d662498932477babdb2bbe25387ffa935395c7b19e",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 41,
@@ -1304,7 +1320,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "a04868e10a1ee8d069e5d222826b8fb5b505e7189d3612c02122a2e9ad59b2ba",
+      "behavior_sha256": "e5d3b9c0f6ddef07cf3b7ac6e3a5ebd497e155e64b4af0d6b2dccde8e096ebf1",
       "references": [
         "binary_sensor.presence_sensor_1_presence",
         "binary_sensor.rf_counter_motion",
@@ -1314,7 +1330,9 @@
         "light.turn_on",
         "script.notify_mqtt_log",
         "sun.sun"
-      ]
+      ],
+      "imported_behavior_sha256": "a04868e10a1ee8d069e5d222826b8fb5b505e7189d3612c02122a2e9ad59b2ba",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 46,
@@ -1337,7 +1355,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "63270a84c9763521a64a2ad0af03f0f827116a1cd206b24a2f17c045f5ee9454",
+      "behavior_sha256": "892498231e64335df28d2d6065dd1ab31a87831df498a5deada5536ebb6b3574",
       "references": [
         "group.kitchen_motion",
         "input_boolean.kitchen_sticky",
@@ -1345,7 +1363,9 @@
         "light.turn_on",
         "script.notify_mqtt_log",
         "sun.sun"
-      ]
+      ],
+      "imported_behavior_sha256": "63270a84c9763521a64a2ad0af03f0f827116a1cd206b24a2f17c045f5ee9454",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 47,
@@ -1368,7 +1388,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "3d1b6537be8cd56053fd653143e92d1a5943482a57699d8860065e2207ee7671",
+      "behavior_sha256": "8100f866b315f33e7ca283c177d6e50a7c9b7b578189c4142ecf0a93c4c6ee47",
       "references": [
         "binary_sensor.presence_sensor_1_presence",
         "group.kitchen_motion",
@@ -1379,7 +1399,7 @@
         "sun.sun"
       ],
       "imported_behavior_sha256": "ed8f774c2968fbd09f16b3f2aa66427c2ed597e14248dc984cdc87e8ba5109aa",
-      "behavior_change": "2026-09-22 motion-light availability recovery"
+      "behavior_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
     },
     {
       "order": 48,
@@ -1402,7 +1422,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "d494d0e86ceae13ab7f7d01bfa1c79a2db38cc54112c002729905d6c7b4e3c84",
+      "behavior_sha256": "1f527f2a8c4cbb52415ad19db412c95716700855bd8c406a4065a83d97c5edfc",
       "references": [
         "group.kitchen_motion",
         "input_boolean.kitchen_sticky",
@@ -1412,7 +1432,7 @@
         "sun.sun"
       ],
       "imported_behavior_sha256": "f1b1853f9effef7b3cc4273c2e0aa586d1ddd3f2e623bf1bdc212bacfc3ec428",
-      "behavior_change": "2026-09-22 motion-light availability recovery"
+      "behavior_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
     },
     {
       "order": 49,
@@ -1459,7 +1479,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "862404e8c2400e985c92ba49e33841611d14b3175a9441af6e1b81dbae336f52",
+      "behavior_sha256": "689c5b544f3ca3013839c4a5e3fa7a49cc1fcf94f74a112bb5b385829020781c",
       "references": [
         "binary_sensor.presence_sensor_1_moving_target",
         "binary_sensor.presence_sensor_1_presence",
@@ -1469,7 +1489,9 @@
         "light.led_under_cabinet_l",
         "light.turn_on",
         "script.notify_mqtt_log"
-      ]
+      ],
+      "imported_behavior_sha256": "862404e8c2400e985c92ba49e33841611d14b3175a9441af6e1b81dbae336f52",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 51,
@@ -1492,7 +1514,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "148a3bfba742969d20e7a80db3fad994fee0205bfb84d702145d701b00724d7c",
+      "behavior_sha256": "8d9d91ab4066c596bc5391ba43d4b260ebf1ba4c25b0e1ee4fe83ab6a728d827",
       "references": [
         "binary_sensor.presence_sensor_1_presence",
         "binary_sensor.rf_counter_motion",
@@ -1501,7 +1523,7 @@
         "script.notify_mqtt_log"
       ],
       "imported_behavior_sha256": "f2ba968120c1a7c336c6c4d821ee51fe433ac06f3e964f26aef85b3cf550a206",
-      "behavior_change": "2026-09-22 motion-light availability recovery"
+      "behavior_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
     },
     {
       "order": 52,
@@ -1953,7 +1975,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "860d89945969db0cae8c5a8ea3a48f5d44a8c0be460b1904e228130b451b3ced",
+      "behavior_sha256": "4f99e22c46e77d62992b01107ba8c7a381aea542ff3411c0cba72b074fa567f3",
       "references": [
         "binary_sensor.postbox",
         "light.purple_lamp",
@@ -1964,7 +1986,9 @@
         "media_player.mishka_bedroom_echo_dot",
         "media_player.vitaly_s_echo_show",
         "notify.alexa_media"
-      ]
+      ],
+      "imported_behavior_sha256": "860d89945969db0cae8c5a8ea3a48f5d44a8c0be460b1904e228130b451b3ced",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 67,
@@ -1987,12 +2011,14 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "eeef5fab4d15612a000a143ac66c2f8a09bec50688d1ce6813a3f355ead2d67c",
+      "behavior_sha256": "d4aa9b82797b99c1ad41b3dbcd96fe2ed619554fe3f6f0d8878c510cd9e1f13a",
       "references": [
         "binary_sensor.postbox",
         "notify.chrome",
         "notify.mobile_app_als_iphone2"
-      ]
+      ],
+      "imported_behavior_sha256": "eeef5fab4d15612a000a143ac66c2f8a09bec50688d1ce6813a3f355ead2d67c",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 68,
@@ -2074,7 +2100,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "a1efd78e37b2faaa133f97257ae4cdc615be941b5e8f8525ae1a0601d1ea841d",
+      "behavior_sha256": "1783ef6cc0ceb15d4f1c4f9761004db7ceeeba31205fade22cf5c066f955a9e1",
       "references": [
         "binary_sensor.postbox",
         "binary_sensor.rf_backporch_motion",
@@ -2101,7 +2127,9 @@
         "notify.roomba",
         "notify.send_message",
         "script.notify_mqtt"
-      ]
+      ],
+      "imported_behavior_sha256": "a1efd78e37b2faaa133f97257ae4cdc615be941b5e8f8525ae1a0601d1ea841d",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 71,
@@ -2387,7 +2415,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "56621ba7a495ff5d60e65d2140db840a05c1dce33844e2eeb40687a20ceed4e9",
+      "behavior_sha256": "d439ee9aae71cc85fdb6916f35f077972c379f2635970805af2b0b566b171767",
       "references": [
         "binary_sensor.eero_attic",
         "binary_sensor.eero_bedroom",
@@ -2400,7 +2428,9 @@
         "notify.roomba",
         "notify.send_message",
         "script.notify_mqtt"
-      ]
+      ],
+      "imported_behavior_sha256": "56621ba7a495ff5d60e65d2140db840a05c1dce33844e2eeb40687a20ceed4e9",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 80,
@@ -2449,14 +2479,16 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "8feacb9b629fbf96af0e23f7d628af69cf47e02883e9c53e63a37c1888541cf7",
+      "behavior_sha256": "31527f1e68931d1737f96140c28cdd3bc74428c5676e3b18aa7902027cb63697",
       "references": [
         "camera.porch_camera",
         "camera.snapshot",
         "notify.imac21",
         "notify.roomba",
         "script.notify_mqtt"
-      ]
+      ],
+      "imported_behavior_sha256": "8feacb9b629fbf96af0e23f7d628af69cf47e02883e9c53e63a37c1888541cf7",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 82,
@@ -2545,7 +2577,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "1da4c0fe09d15a371539009abc1ff2b66eec022948ac5cfaf326a24d769353cd",
+      "behavior_sha256": "b6572092d4dec7ec8a7bfa939d1ee0bbeed8fc3369ee21fa746259c7a357fe7f",
       "references": [
         "binary_sensor.rf_porch_one_motion",
         "binary_sensor.rf_porch_two_motion",
@@ -2556,7 +2588,9 @@
         "media_player.vitaly_s_echo_show",
         "media_player.vitaly_s_portal_2",
         "notify.alexa_media"
-      ]
+      ],
+      "imported_behavior_sha256": "1da4c0fe09d15a371539009abc1ff2b66eec022948ac5cfaf326a24d769353cd",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 85,
@@ -2583,7 +2617,7 @@
         "action",
         "mode"
       ],
-      "behavior_sha256": "6b299089446f3d173d6b76eb3ad5ca9be4119f3983c69f9af5ea3e8ee93010e2",
+      "behavior_sha256": "634bc9ed6f3b40602c3a3a5ae44a26539a415c76c2321a143cc88210caf0457f",
       "references": [
         "input_boolean.modern_self_consuming",
         "light.dining_lights_dimmer_l",
@@ -2600,7 +2634,9 @@
         "switch.playpen",
         "switch.studio_wall_lamp",
         "switch.workdesk"
-      ]
+      ],
+      "imported_behavior_sha256": "6b299089446f3d173d6b76eb3ad5ca9be4119f3983c69f9af5ea3e8ee93010e2",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 86,
@@ -2623,14 +2659,16 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "d8d787aa2f274a8c35016302f1151e97d210fd9186f09b3aa986accb75730473",
+      "behavior_sha256": "c1bda7e671da068cbafd86fc84262c98c0ff93cf2fb1e0f944fcc3ace7d0b6d5",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
         "switch.bath_fan_1st_floor",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "d8d787aa2f274a8c35016302f1151e97d210fd9186f09b3aa986accb75730473",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 87,
@@ -2653,7 +2691,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "11b15733244677d20a42336b3f9cbe16e6fe29e4a894aade09ecdd89a9c5d2b3",
+      "behavior_sha256": "9be27d64a0b3267115dce1665251a0a526bd03d4d35f3937e720eb1ef30bb829",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
@@ -2662,7 +2700,9 @@
         "switch.inewswitch",
         "switch.turn_on",
         "switch.workdesk"
-      ]
+      ],
+      "imported_behavior_sha256": "11b15733244677d20a42336b3f9cbe16e6fe29e4a894aade09ecdd89a9c5d2b3",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 88,
@@ -2685,7 +2725,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "f89a6cfc39408fceb31fc8cbba98fa9f265dca741e7f02497cd47059d97605ac",
+      "behavior_sha256": "21074857854b2bf23c62bc2d4a33df167981d3f3cf5442b4bae649798d37bf9c",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
@@ -2693,7 +2733,9 @@
         "switch.solar_s2000_switch",
         "switch.turn_on",
         "switch.workdesk"
-      ]
+      ],
+      "imported_behavior_sha256": "f89a6cfc39408fceb31fc8cbba98fa9f265dca741e7f02497cd47059d97605ac",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 89,
@@ -2716,7 +2758,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "548ccf67ac0bb890e2718e92a06f14f08103e1c67cf13874b400a1b3202b49d5",
+      "behavior_sha256": "9dacbedb970a49f97ca893e05419107b183313211e37e09f641de610dab9d02e",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
@@ -2725,7 +2767,9 @@
         "switch.solar_s2000_switch",
         "switch.turn_off",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "548ccf67ac0bb890e2718e92a06f14f08103e1c67cf13874b400a1b3202b49d5",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 90,
@@ -2748,7 +2792,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "be5d2f92872b326c100ab96c1f1e9ef4389c98de4c57cad460d1f2d4e058c794",
+      "behavior_sha256": "13343661b896a6f8a7d63a8569b233aaad8ad3eab9b90d9703539003bb5e31d7",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
@@ -2758,7 +2802,9 @@
         "switch.turn_off",
         "switch.turn_on",
         "switch.workdesk"
-      ]
+      ],
+      "imported_behavior_sha256": "be5d2f92872b326c100ab96c1f1e9ef4389c98de4c57cad460d1f2d4e058c794",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 91,
@@ -2781,7 +2827,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "91185ae33c5ef71ba5a606e5fce80558bea4efe5b343e44e1bcfb0751867ee24",
+      "behavior_sha256": "a47db52ce5d79d65700f93cf8e6d07f1c46e71fc32c6b2f8139117ccf44ba6b2",
       "references": [
         "input_boolean.self_consuming",
         "light.led_under_cabinet_2_l",
@@ -2793,7 +2839,9 @@
         "switch.stage_led_l",
         "switch.turn_on",
         "switch.workdesk"
-      ]
+      ],
+      "imported_behavior_sha256": "91185ae33c5ef71ba5a606e5fce80558bea4efe5b343e44e1bcfb0751867ee24",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 92,
@@ -2816,14 +2864,16 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "ac8e203b498a482afbd3c4a478adec77829cab265602b1f1dac1e36c0f2ab8b8",
+      "behavior_sha256": "e9749373d8f45669d61802f7f21be34bda714d1d110356b1a075d410ee408d21",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
         "switch.playpen",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "ac8e203b498a482afbd3c4a478adec77829cab265602b1f1dac1e36c0f2ab8b8",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 93,
@@ -2846,14 +2896,16 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "1cae5bd5f846b1722bc8a50d30d0925cb0a8c1ccbdafa3254887917da13e64c4",
+      "behavior_sha256": "c3b68191fcccd3496354515dca89c386914cb30ed0ca4ebbcd4fe5cfe7d37898",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
         "switch.inewswitch",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "1cae5bd5f846b1722bc8a50d30d0925cb0a8c1ccbdafa3254887917da13e64c4",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 94,
@@ -2876,14 +2928,16 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "94affeb6f53d29ac2d657b4fa1c0f2ed75ec48787d4048c68377946a386bab33",
+      "behavior_sha256": "c1b81b8c1204ea761ff301dd36859cd04a5247eed0a47ab0165762127b479caf",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
         "switch.bath_fan_1st_floor",
         "switch.turn_off"
-      ]
+      ],
+      "imported_behavior_sha256": "94affeb6f53d29ac2d657b4fa1c0f2ed75ec48787d4048c68377946a386bab33",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 95,
@@ -2906,14 +2960,16 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "2827ae6e7aa0018dae412e97c25f2619e383068cc4e0839a3d3b838069bbe905",
+      "behavior_sha256": "4a2ce00db2c9cc67113a11d2d237655d9bb620055aba681fc90b0f2f2300d5c5",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
         "switch.inewswitch",
         "switch.turn_off"
-      ]
+      ],
+      "imported_behavior_sha256": "2827ae6e7aa0018dae412e97c25f2619e383068cc4e0839a3d3b838069bbe905",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 96,
@@ -2936,7 +2992,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "73c53c611c2b1675072df89a1380dc8d480dae1b7ec3bd8af789c1e4dead8277",
+      "behavior_sha256": "7a61e07f692b2cd09f645601bdbb2dfcded59f2ba3ecc1657e3845904783e22f",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
@@ -2944,7 +3000,9 @@
         "switch.bath_fan_1st_floor",
         "switch.turn_off",
         "switch.workdesk"
-      ]
+      ],
+      "imported_behavior_sha256": "73c53c611c2b1675072df89a1380dc8d480dae1b7ec3bd8af789c1e4dead8277",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 97,
@@ -2967,14 +3025,16 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "5b3d006bba07e457c68fbb77156c738b8853262271ce52ba7ef2d34bd6fb3695",
+      "behavior_sha256": "f896c14f42f89dc1439c7b8406da81b60f061c7e02131a6797c12e1ad4076571",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
         "switch.playpen",
         "switch.turn_off"
-      ]
+      ],
+      "imported_behavior_sha256": "5b3d006bba07e457c68fbb77156c738b8853262271ce52ba7ef2d34bd6fb3695",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 98,
@@ -2997,7 +3057,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "fefefb2dfaa36c03c6bfe9838c46ed02587c86b0027a40225d5d5e56226ea6cd",
+      "behavior_sha256": "6efcd112de1761c4672757d111ba01583f1266781784a62b2cf0cd7c3212c41a",
       "references": [
         "input_boolean.man_at_work",
         "input_boolean.self_consuming",
@@ -3008,7 +3068,9 @@
         "switch.solar_s2000_switch",
         "switch.turn_off",
         "switch.workdesk"
-      ]
+      ],
+      "imported_behavior_sha256": "fefefb2dfaa36c03c6bfe9838c46ed02587c86b0027a40225d5d5e56226ea6cd",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 99,
@@ -3031,14 +3093,16 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "e9f6a703af366d99617427635c5f15cdc009e48feee960cdb639a7240e717a68",
+      "behavior_sha256": "c467e4844303341da2bd32ac731b1bb978182939b2e68b37a14d5d8c0db777c2",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
         "switch.playpen",
         "switch.turn_off"
-      ]
+      ],
+      "imported_behavior_sha256": "e9f6a703af366d99617427635c5f15cdc009e48feee960cdb639a7240e717a68",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 100,
@@ -3061,14 +3125,16 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "d3f823d3036625d1a7229746435f5d54a05134c7328c05ad554eed0ec54b7c3f",
+      "behavior_sha256": "c678d2e4d591770322d4bd4cf8dc3d1846552e2c2af91b37e33f0a14697b714d",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
         "switch.inewswitch",
         "switch.turn_off"
-      ]
+      ],
+      "imported_behavior_sha256": "d3f823d3036625d1a7229746435f5d54a05134c7328c05ad554eed0ec54b7c3f",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 101,
@@ -3091,7 +3157,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "544d07f4268b5048007c9363e70682ab73cf0fc63c2c428e841d00789d573cae",
+      "behavior_sha256": "32a52169cf0c818294b0dffb866094f8a59daac62c484d1bdab1ac453f0b47c4",
       "references": [
         "notify.imac21",
         "notify.roomba",
@@ -3101,7 +3167,9 @@
         "switch.shutoff_valve",
         "switch.turn_off",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "544d07f4268b5048007c9363e70682ab73cf0fc63c2c428e841d00789d573cae",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 102,
@@ -3124,7 +3192,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "79e722dcd59581cdf1452115ae79470f24b6abe72bd922d6e211896cd0bb4ebe",
+      "behavior_sha256": "1950f73da0bb55802de3babc7c49c3ada56c593b7d8072fc5ba474319d197c65",
       "references": [
         "notify.imac21",
         "notify.roomba",
@@ -3134,7 +3202,9 @@
         "switch.shutoff_valve",
         "switch.turn_off",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "79e722dcd59581cdf1452115ae79470f24b6abe72bd922d6e211896cd0bb4ebe",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 103,
@@ -3157,14 +3227,16 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "2b7cfbd710705a29d809c6f74b96ff8a63799058475e9e47b9938dbadc8e1ea4",
+      "behavior_sha256": "8f131000c495dc984ad965032612a7c17e08b82a88eef9bb8f7b6c88dd70d4db",
       "references": [
         "camera.ring",
         "camera.snapshot",
         "notify.imac21",
         "notify.roomba",
         "script.notify_mqtt"
-      ]
+      ],
+      "imported_behavior_sha256": "2b7cfbd710705a29d809c6f74b96ff8a63799058475e9e47b9938dbadc8e1ea4",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 104,
@@ -3187,14 +3259,16 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "19704314460d4774e8b2efd3eef8b14f69d231b97cb91f359c736e6fa7a0ec21",
+      "behavior_sha256": "cf4857a66d8e6e6936af4856bb0d3bc8cedfdfecff5c81738075a017c295112e",
       "references": [
         "camera.ring",
         "camera.snapshot",
         "input_boolean.notifications_off",
         "notify.chrome",
         "notify.mobile_app_als_iphone2"
-      ]
+      ],
+      "imported_behavior_sha256": "19704314460d4774e8b2efd3eef8b14f69d231b97cb91f359c736e6fa7a0ec21",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 105,
@@ -3413,7 +3487,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "3f605d602119655411ec1c9ab9f03f55a2ab98f1bb022df0113d7311c984a2c8",
+      "behavior_sha256": "22cf26c605f57641c66ab6dfca60f2051af74b427cdb8e0a37fb60e02ab3d843",
       "references": [
         "light.50w_l",
         "light.bathroom_two_light_l",
@@ -3449,7 +3523,9 @@
         "switch.tiny_garland_ll",
         "switch.tv_backlight_l",
         "switch.tv_l"
-      ]
+      ],
+      "imported_behavior_sha256": "3f605d602119655411ec1c9ab9f03f55a2ab98f1bb022df0113d7311c984a2c8",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 113,
@@ -3469,7 +3545,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "62f9c7fc453c28f72cd0cd248803bb220f80c324e0d829415301e499f462f9c4",
+      "behavior_sha256": "669b2c6ea764565e86119e1857a33d8c2138c300df4e06ad7357da149899eb41",
       "references": [
         "cover.bedroom_curtains_l",
         "cover.dining_curtains_l",
@@ -3483,7 +3559,9 @@
         "notify.imac21",
         "notify.roomba",
         "notify.send_message"
-      ]
+      ],
+      "imported_behavior_sha256": "62f9c7fc453c28f72cd0cd248803bb220f80c324e0d829415301e499f462f9c4",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 114,
@@ -3503,7 +3581,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "09a17c6a867513b92784a63d28de6765c7c20195b6c5b7b971bb1c814f2c0127",
+      "behavior_sha256": "0a309b7c907c4a0d95c27d007e9734d4d23c996fb5fe95445963165a34cd42b0",
       "references": [
         "cover.bedroom_curtains_l",
         "cover.dining_curtains_l",
@@ -3517,7 +3595,9 @@
         "notify.imac21",
         "notify.roomba",
         "notify.send_message"
-      ]
+      ],
+      "imported_behavior_sha256": "09a17c6a867513b92784a63d28de6765c7c20195b6c5b7b971bb1c814f2c0127",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 115,
@@ -3570,12 +3650,14 @@
         "action",
         "mode"
       ],
-      "behavior_sha256": "19de5962cc4c4808aa863638a263b7202c3c174d1064f9b62b2680e7cd30cdd8",
+      "behavior_sha256": "44f857059e9e3620d591a8e02c20e1076ed11fcf3886bd03b487058027f00fb7",
       "references": [
         "climate.set_temperature",
         "climate.thermostat_2",
         "script.notify"
-      ]
+      ],
+      "imported_behavior_sha256": "19de5962cc4c4808aa863638a263b7202c3c174d1064f9b62b2680e7cd30cdd8",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 117,
@@ -3651,13 +3733,15 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "925601a0f45ff2cfd124c93e2dd30702640cb74c09ec9572d55c662ad4950b81",
+      "behavior_sha256": "ea0fc189d501bda6f3f8bb226d354d28ff5d0cbdd7f2e624563784a6eed4ea76",
       "references": [
         "script.notify",
         "sensor.home_123_1s",
         "switch.turn_on",
         "switch.victron_quattro"
-      ]
+      ],
+      "imported_behavior_sha256": "925601a0f45ff2cfd124c93e2dd30702640cb74c09ec9572d55c662ad4950b81",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 120,
@@ -3680,7 +3764,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "94b554760f5e2c9dee95e72f52902eb49b230c71cc922cce0113db6b9b384516",
+      "behavior_sha256": "4bb654615ffa2d4cddc916fdf50021780dea07b2084e08275f4c88e765600bb9",
       "references": [
         "script.notify",
         "sensor.current_solar_production",
@@ -3689,7 +3773,9 @@
         "sensor.ppv3_w",
         "switch.turn_on",
         "switch.victron_quattro"
-      ]
+      ],
+      "imported_behavior_sha256": "94b554760f5e2c9dee95e72f52902eb49b230c71cc922cce0113db6b9b384516",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 121,
@@ -3712,7 +3798,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "e1edc7f1e94094bcd2f4c001215da15b93c4f0e1c18e7902f457607e42ff6d9a",
+      "behavior_sha256": "113642d0c17747040997b56ba089afe06481b1b026aa317ba9b0c9e06f3dd9c1",
       "references": [
         "script.notify",
         "sensor.current_solar_production",
@@ -3720,7 +3806,9 @@
         "switch.inverter_only_charging",
         "switch.turn_off",
         "switch.victron_quattro"
-      ]
+      ],
+      "imported_behavior_sha256": "e1edc7f1e94094bcd2f4c001215da15b93c4f0e1c18e7902f457607e42ff6d9a",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 122,
@@ -3743,14 +3831,16 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "e6bf5c75691a35297b3a7186f7bcdd66c2f6acfa721ea17284c7717b52bb8653",
+      "behavior_sha256": "2b1d6da017c36ff3671bdcf0668800da19178eb940d31c58c9737584c4c9d8a0",
       "references": [
         "script.notify",
         "sensor.battery_voltage",
         "switch.inverter_only_charging",
         "switch.turn_off",
         "switch.victron_quattro"
-      ]
+      ],
+      "imported_behavior_sha256": "e6bf5c75691a35297b3a7186f7bcdd66c2f6acfa721ea17284c7717b52bb8653",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 123,
@@ -3773,7 +3863,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "dda42502a66bbbd329cec944566d5e8ecf4c324d247beaafa459325710448707",
+      "behavior_sha256": "61ee34e96c7259d7a8068d883213bee922d6439b768f6ff813fe5f136d569238",
       "references": [
         "script.notify",
         "sensor.heater_one_energy_power",
@@ -3784,7 +3874,9 @@
         "switch.heater_three",
         "switch.old_lamp",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "dda42502a66bbbd329cec944566d5e8ecf4c324d247beaafa459325710448707",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 124,
@@ -3807,7 +3899,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "1e35e1fc16ec4cbbf23ed404f365e371c69ec96f5464d62241e13f973ed5f51e",
+      "behavior_sha256": "6f97adb1686a890c4d4780707b1a5c54d0f01ebd36b37c4434f00896831e4db5",
       "references": [
         "script.notify",
         "sensor.heater_one_energy_power",
@@ -3818,7 +3910,9 @@
         "switch.heater_three",
         "switch.old_lamp",
         "switch.turn_off"
-      ]
+      ],
+      "imported_behavior_sha256": "1e35e1fc16ec4cbbf23ed404f365e371c69ec96f5464d62241e13f973ed5f51e",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 125,
@@ -3932,7 +4026,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "f7cfad516299bf4ad2cdc6ef6cf7873e443df875938043988728be9f873aa025",
+      "behavior_sha256": "987f8729a512b511afbb8dc1bd4c11d25394e8b52a01ce724741bc31ecfd753e",
       "references": [
         "script.notifymax",
         "sensor.water_cm",
@@ -3940,7 +4034,9 @@
         "switch.shutoff_valve",
         "switch.turn_off",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "f7cfad516299bf4ad2cdc6ef6cf7873e443df875938043988728be9f873aa025",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 129,
@@ -3963,7 +4059,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "6591813646302a95ff021952d14e4d3288fefae1108dbe4421291201f6f89587",
+      "behavior_sha256": "6103f22d30d1a7d6f9f769dff84713ea206a6d52498cbbb24e8b7f3fe7932435",
       "references": [
         "script.notifymax",
         "sensor.water_cm",
@@ -3971,7 +4067,9 @@
         "switch.shutoff_valve",
         "switch.turn_off",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "6591813646302a95ff021952d14e4d3288fefae1108dbe4421291201f6f89587",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
       "order": 130,
@@ -3993,14 +4091,16 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "d5ef13217723a555e0e07a77a05c2be2772bbb2f3ef6bfa6d3f527b78b8b3c51",
+      "behavior_sha256": "6ba7597684aa6d24190e53941a3b11c98aa0dd679a5ecbac993c7e927d93d29c",
       "references": [
         "notify.imac21",
         "notify.roomba",
         "sensor.smart_water_timer_smart_water_timer",
         "switch.smart_water_timer_smart_water_timer",
         "switch.turn_off"
-      ]
+      ],
+      "imported_behavior_sha256": "d5ef13217723a555e0e07a77a05c2be2772bbb2f3ef6bfa6d3f527b78b8b3c51",
+      "behavior_change": "2026-09-22 runtime resilience audit"
     }
   ],
   "inactive_sources": [

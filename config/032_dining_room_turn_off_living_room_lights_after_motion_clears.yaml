@@ -21,7 +21,7 @@
         to: 'off'
         for:
           minutes: 10
-      - entity_id: binary_sensor.rf_dinner_motion_two
+      - entity_id: binary_sensor.rf_dinner_two_motion
         platform: state
         to: 'off'
         for:

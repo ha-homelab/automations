@@ -29,3 +29,4 @@
         data:
           message: Kitchen table lamp off after 40 minutes {{ as_timestamp(now()) | timestamp_custom('%H:%M', true)
             }}
+        continue_on_error: true

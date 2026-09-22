@@ -2,8 +2,8 @@
 # Stable entity: automation.porch_motion_display_on_kodi.
 - id: ha_homelab_porch_camera_show_motion_on_kodi
   alias: 'Porch camera: Show motion on Kodi'
-  description: Show motion on Kodi. Responds to MQTT messages on kios/porch. Runs only when all configured
-    guards pass.
+  description: Show motion on Kodi. Responds to MQTT messages on kios/porch. Runs only when all configured guards
+    pass.
   triggers:
   - platform: mqtt
     topic: kios/porch
@@ -15,29 +15,33 @@
   - service: script.notify_mqtt
     data:
       message: Porch camera motion {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+    continue_on_error: true
   - data:
       entity_id: camera.porch_camera
       filename: /config/www/porch_camera_alert.jpg
     service: camera.snapshot
-  - service: notify.roomba
+  - action: script.notify_optional
     data:
-      title: Porch Camera
-      message: Motion detected {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
-      data:
-        displaytime: 20000
-        icon: warning
-  - service: notify.imac21
+      notify_service: notify.roomba
+      notify_data:
+        title: Porch Camera
+        message: Motion detected {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+        data:
+          displaytime: 20000
+          icon: warning
+  - action: script.notify_optional
     data:
-      title: Porch Camera
-      message: Motion detected {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
-      data:
-        displaytime: 20000
-        icon: warning
+      notify_service: notify.imac21
+      notify_data:
+        title: Porch Camera
+        message: Motion detected {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+        data:
+          displaytime: 20000
+          icon: warning
   - service: persistent_notification.create
     data_template:
       title: Ding-dong. Porch camera motion!
-      message: Ding-dong. Porch camera motion! {{ as_timestamp(now()) | timestamp_custom('%H:%M', true)
-        }}
+      message: Ding-dong. Porch camera motion! {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
   mode: single
   trace:
     stored_traces: 5

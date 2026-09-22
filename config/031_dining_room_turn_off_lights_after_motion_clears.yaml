@@ -17,7 +17,7 @@
           minutes: 5
         entity_id:
         - binary_sensor.rf_dinner_motion
-        - binary_sensor.rf_dinner_motion_two
+        - binary_sensor.rf_dinner_two_motion
       target_entities:
       - switch.dining_wall_light_2
       - light.dining_lamp_m
@@ -35,3 +35,4 @@
       - service: script.notify_mqtt_log
         data:
           message: Dining automation motion off {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+        continue_on_error: true

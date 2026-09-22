@@ -2,8 +2,8 @@
 # Stable entity: automation.pump_running_for_more_than_a_minute.
 - id: ha_homelab_water_protect_the_pump_after_one_minute_of_high_power
   alias: 'Water: Protect the pump after one minute of high power'
-  description: Protect the pump after one minute of high power. Responds to sensor.pump_power above 700
-    for 3 minutes. Runs only when all configured guards pass.
+  description: Protect the pump after one minute of high power. Responds to sensor.pump_power above 700 for 3 minutes.
+    Runs only when all configured guards pass.
   triggers:
   - platform: numeric_state
     entity_id: sensor.pump_power
@@ -20,27 +20,28 @@
   actions:
   - service: switch.turn_off
     entity_id: switch.pump_switch
-  - service: notify.roomba
+  - action: script.notify_optional
     data:
-      title: Pump running for more than a minute
-      message: Pump running for more than a minute {{ as_timestamp(now()) | timestamp_custom('%H:%M',
-        true) }}
-      data:
-        displaytime: 20000
-        icon: warning
-  - service: notify.imac21
+      notify_service: notify.roomba
+      notify_data:
+        title: Pump running for more than a minute
+        message: Pump running for more than a minute {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+        data:
+          displaytime: 20000
+          icon: warning
+  - action: script.notify_optional
     data:
-      title: Pump running for more than a minute
-      message: Pump running for more than a minute {{ as_timestamp(now()) | timestamp_custom('%H:%M',
-        true) }}
-      data:
-        displaytime: 20000
-        icon: warning
+      notify_service: notify.imac21
+      notify_data:
+        title: Pump running for more than a minute
+        message: Pump running for more than a minute {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+        data:
+          displaytime: 20000
+          icon: warning
   - service: persistent_notification.create
     data_template:
       title: Pump running for more than a minute
-      message: Pump running for more than a minute {{ as_timestamp(now()) | timestamp_custom('%H:%M',
-        true) }}
+      message: Pump running for more than a minute {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
   - delay:
       milliseconds: 10000
   - service: switch.turn_on
