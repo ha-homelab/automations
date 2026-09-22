@@ -46,6 +46,7 @@
   - action: script.notify_optional
     data:
       notify_service: notify.roomba
+      also_chrome: "{{ trigger.entity_id != 'binary_sensor.postbox' }}"
       notify_data:
         title: Motion {{ trigger.to_state.attributes.friendly_name }} triggered:{{ trigger.to_state.state }}
         message: '{{ trigger.to_state.attributes.friendly_name }} turned {{ trigger.to_state.state }}'

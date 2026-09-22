@@ -53,6 +53,7 @@
   - action: script.notify_optional
     data:
       notify_service: notify.roomba
+      also_chrome: true
       notify_data:
         title: Switch {{ trigger.to_state.attributes.friendly_name }} triggered:{{ trigger.to_state.state }}
         message: '{{ trigger.to_state.attributes.friendly_name }} turned {{ trigger.to_state.state }}'

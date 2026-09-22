@@ -20,6 +20,8 @@
   - action: script.notify_optional
     data:
       notify_service: notify.roomba
+      also_chrome: true
+      chrome_image: /local/backyard_camera_alert.jpg?{{ as_timestamp(now()) }}
       notify_data:
         title: Backyard Camera
         message: Motion detected

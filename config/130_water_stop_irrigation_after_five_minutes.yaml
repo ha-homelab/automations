@@ -16,6 +16,7 @@
   - action: script.notify_optional
     data:
       notify_service: notify.roomba
+      also_chrome: true
       notify_data:
         title: Water timer running for more than five minutes
         message: Water timer running for more than five minutes {{ as_timestamp(now()) | timestamp_custom('%H:%M',

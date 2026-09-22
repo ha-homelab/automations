@@ -23,6 +23,7 @@
   - action: script.notify_optional
     data:
       notify_service: notify.roomba
+      also_chrome: true
       notify_data:
         title: Pump running for more than a minute
         message: Pump running for more than a minute {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}

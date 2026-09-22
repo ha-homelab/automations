@@ -23,6 +23,8 @@
   - action: script.notify_optional
     data:
       notify_service: notify.roomba
+      also_chrome: true
+      chrome_image: /local/porch_camera_alert.jpg?{{ as_timestamp(now()) }}
       notify_data:
         title: Porch Camera
         message: Motion detected {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}

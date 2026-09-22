@@ -211,7 +211,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "134e06b2c94adbb7904bbd5f1d9ac20b10091aded35a85305b55fa83c0e0fd39",
+      "behavior_sha256": "d190f623bcff53448c5c97a9798121022009b1609d0469fa8fb476ae0d4d78f3",
       "references": [
         "camera.backdoor_camera",
         "camera.snapshot",
@@ -220,7 +220,7 @@
         "notify.roomba"
       ],
       "imported_behavior_sha256": "aebd36d9de14ed715cf98e87407913ec792e06ddaa3b3b6bcd63505f8468505a",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule."
     },
     {
       "order": 9,
@@ -296,7 +296,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "8a146ab5e984e1b620b4b8d3d4001a29d13b04ae7c485cc424fb035deb6e5dd0",
+      "behavior_sha256": "79e573c4d4ba7bbeee020741a6a5520333a36415c106ca5b54d0306674bb83e6",
       "references": [
         "camera.backyard_camera",
         "camera.snapshot",
@@ -305,7 +305,7 @@
         "notify.roomba"
       ],
       "imported_behavior_sha256": "aa846da42971ca455a987f0959b3b193b92d72456aa2fd05d6067045b08bbedf",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule."
     },
     {
       "order": 12,
@@ -1035,7 +1035,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "94f950d46e8aed7a36028c4dee5a43b30aa5778bd329dc9ea02f23be9f40c221",
+      "behavior_sha256": "5e4b00214bbd6fefd07ca514b2a65884e54285c715e3cb9165706ae3521e157d",
       "references": [
         "camera.front_camera",
         "camera.snapshot",
@@ -1043,7 +1043,7 @@
         "notify.roomba"
       ],
       "imported_behavior_sha256": "c51737927c248cdcc257226e7ea0274772772accbb2c36ee9f3a753e48faed06",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule."
     },
     {
       "order": 36,
@@ -1065,7 +1065,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "3c77fe871c3c07e3f324f35aab222420bdf76a1d6740a97c59fa3203cbd293b9",
+      "behavior_sha256": "02596452903e8b080cc70c1972d848b2a1cd8042b972dfea41dadf24a84dd8e9",
       "references": [
         "camera.garage_camera",
         "camera.snapshot",
@@ -1074,7 +1074,7 @@
         "script.notify_mqtt"
       ],
       "imported_behavior_sha256": "e03e82919ec35883dbe73c3927297bddc766981f94d3b4ab466a9768db5f6d62",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule."
     },
     {
       "order": 37,
@@ -2104,7 +2104,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "1783ef6cc0ceb15d4f1c4f9761004db7ceeeba31205fade22cf5c066f955a9e1",
+      "behavior_sha256": "2a2f4afe847dc5a583b9b7a3c39e7d71bf2c1228e97d05176dc9619093b84a3f",
       "references": [
         "binary_sensor.postbox",
         "binary_sensor.rf_backporch_motion",
@@ -2133,7 +2133,7 @@
         "script.notify_mqtt"
       ],
       "imported_behavior_sha256": "a1efd78e37b2faaa133f97257ae4cdc615be941b5e8f8525ae1a0601d1ea841d",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule."
     },
     {
       "order": 71,
@@ -2419,7 +2419,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "d439ee9aae71cc85fdb6916f35f077972c379f2635970805af2b0b566b171767",
+      "behavior_sha256": "2d769919bfdecffb1f025f3709be94239ff32635ec18922c50148f2509842410",
       "references": [
         "binary_sensor.eero_attic",
         "binary_sensor.eero_bedroom",
@@ -2434,7 +2434,7 @@
         "script.notify_mqtt"
       ],
       "imported_behavior_sha256": "56621ba7a495ff5d60e65d2140db840a05c1dce33844e2eeb40687a20ceed4e9",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule."
     },
     {
       "order": 80,
@@ -2485,7 +2485,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "31527f1e68931d1737f96140c28cdd3bc74428c5676e3b18aa7902027cb63697",
+      "behavior_sha256": "bfaecbff633a81d745cbe97f21a82f733ce534b155bb7f3cd47a38fa95a3e125",
       "references": [
         "camera.porch_camera",
         "camera.snapshot",
@@ -2494,7 +2494,7 @@
         "script.notify_mqtt"
       ],
       "imported_behavior_sha256": "8feacb9b629fbf96af0e23f7d628af69cf47e02883e9c53e63a37c1888541cf7",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule."
     },
     {
       "order": 82,
@@ -3163,7 +3163,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "32a52169cf0c818294b0dffb866094f8a59daac62c484d1bdab1ac453f0b47c4",
+      "behavior_sha256": "ac539a85eb3b93a9d6edaa03ccd35b737fe51b086a9cd011f3b5ba7d32247c31",
       "references": [
         "notify.imac21",
         "notify.roomba",
@@ -3175,7 +3175,7 @@
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "544d07f4268b5048007c9363e70682ab73cf0fc63c2c428e841d00789d573cae",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule."
     },
     {
       "order": 102,
@@ -3198,7 +3198,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "1950f73da0bb55802de3babc7c49c3ada56c593b7d8072fc5ba474319d197c65",
+      "behavior_sha256": "eab7e8b7b571066d168c487597756dd08bd594eb95c2906c36fa2c5ddb26566f",
       "references": [
         "notify.imac21",
         "notify.roomba",
@@ -3210,7 +3210,7 @@
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "79e722dcd59581cdf1452115ae79470f24b6abe72bd922d6e211896cd0bb4ebe",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule."
     },
     {
       "order": 103,
@@ -3493,7 +3493,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "22cf26c605f57641c66ab6dfca60f2051af74b427cdb8e0a37fb60e02ab3d843",
+      "behavior_sha256": "ccd73b6e88418fa07f0fd1ea7388acc5320af0bf27b099b528ba12f14fa69eab",
       "references": [
         "light.50w_l",
         "light.bathroom_two_light_l",
@@ -3531,7 +3531,7 @@
         "switch.tv_l"
       ],
       "imported_behavior_sha256": "3f605d602119655411ec1c9ab9f03f55a2ab98f1bb022df0113d7311c984a2c8",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule."
     },
     {
       "order": 113,
@@ -3551,7 +3551,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "669b2c6ea764565e86119e1857a33d8c2138c300df4e06ad7357da149899eb41",
+      "behavior_sha256": "bfd0bd8e0aec60d0f1364346ca3013b1f3ba4e8e3e97d879f2c1014446ad6578",
       "references": [
         "cover.bedroom_curtains_l",
         "cover.dining_curtains_l",
@@ -3567,7 +3567,7 @@
         "notify.send_message"
       ],
       "imported_behavior_sha256": "62f9c7fc453c28f72cd0cd248803bb220f80c324e0d829415301e499f462f9c4",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule."
     },
     {
       "order": 114,
@@ -3587,7 +3587,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "0a309b7c907c4a0d95c27d007e9734d4d23c996fb5fe95445963165a34cd42b0",
+      "behavior_sha256": "b81469a7b197a4a9112110a4a13057b336646d3c938a58589317c5fb0ab2f7a3",
       "references": [
         "cover.bedroom_curtains_l",
         "cover.dining_curtains_l",
@@ -3603,7 +3603,7 @@
         "notify.send_message"
       ],
       "imported_behavior_sha256": "09a17c6a867513b92784a63d28de6765c7c20195b6c5b7b971bb1c814f2c0127",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule."
     },
     {
       "order": 115,
@@ -4097,7 +4097,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "6ba7597684aa6d24190e53941a3b11c98aa0dd679a5ecbac993c7e927d93d29c",
+      "behavior_sha256": "2c1324c82a693fcfb3150df11bd419614110de23ebc477049f13b753f720e042",
       "references": [
         "notify.imac21",
         "notify.roomba",
@@ -4106,7 +4106,7 @@
         "switch.turn_off"
       ],
       "imported_behavior_sha256": "d5ef13217723a555e0e07a77a05c2be2772bbb2f3ef6bfa6d3f527b78b8b3c51",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule."
     }
   ],
   "inactive_sources": [
