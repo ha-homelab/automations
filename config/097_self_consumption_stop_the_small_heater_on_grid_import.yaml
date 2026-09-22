@@ -29,6 +29,7 @@
   - service: script.notify
     data:
       message: Power above five hundred
+    continue_on_error: true
   mode: single
   trace:
     stored_traces: 5

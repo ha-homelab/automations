@@ -2,8 +2,8 @@
 # Stable entity: automation.power.
 - id: '1234567890123'
   alias: 'Self-consumption: Select controllable loads from grid power'
-  description: Select controllable loads from grid power. Responds to the repeating schedule (seconds=/2).
-    Runs only when all configured guards pass.
+  description: Select controllable loads from grid power. Responds to the repeating schedule (seconds=/2). Runs
+    only when all configured guards pass.
   triggers:
   - platform: time_pattern
     seconds: /2
@@ -13,27 +13,16 @@
     state: 'on'
   actions:
   - variables:
-      sensor_val: '{{ (states(''sensor.home_123_1s'') | float(0)) - (states(''sensor.battery_w'') | float(0))
-        + 200 | float }}'
-      watt_map: |
-        {
-          "switch.inewswitch": 750,
-          "switch.playpen": 450,
-          "switch.workdesk": 235,
-          "switch.bath_fan_1st_floor": 60,
-          "light.dining_lights_dimmer_l": 90,
-          "switch.living_room_light_l": 90,
-          "switch.studio_wall_lamp": 35,
-          "switch.dining_wall_light_2": 20,
-          "light.garage": 55,
-          "light.garage_beam_light": 108,
-          "light.led_under_cabinet_2_l": 35
-        }
+      sensor_val: '{{ (states(''sensor.home_123_1s'') | float(0)) - (states(''sensor.battery_w'') | float(0)) +
+        200 | float }}'
+      watt_map: "{\n  \"switch.inewswitch\": 750,\n  \"switch.playpen\": 450,\n  \"switch.workdesk\": 235,\n  \"\
+        switch.bath_fan_1st_floor\": 60,\n  \"light.dining_lights_dimmer_l\": 90,\n  \"switch.living_room_light_l\"\
+        : 90,\n  \"switch.studio_wall_lamp\": 35,\n  \"switch.dining_wall_light_2\": 20,\n  \"light.garage\": 55,\n\
+        \  \"light.garage_beam_light\": 108,\n  \"light.led_under_cabinet_2_l\": 35\n}\n"
       md: '{{ ''turn_off'' if sensor_val >= 0 else ''turn_on'' }}'
   - service: python_script.select_devices
     data:
-      sensor_value: '{{ states(''sensor.home_123_1s'') | float -  states(''sensor.battery_w'') | float
-        }}'
+      sensor_value: '{{ states(''sensor.home_123_1s'') | float -  states(''sensor.battery_w'') | float }}'
       devices: '{{ watt_map }}'
       action: '{{ md }}'
       tolerance: 30
@@ -42,8 +31,9 @@
       selected_entities: '{{ select_result.entities if ''entities'' in select_result else [] }}'
   - service: script.notify_mqtt
     data:
-      message: 'Self-consuming:  {{ states(''sensor.home_123_1s'') }};  {{ md }}: {{ selected_entities
-        | join('', '') }}'
+      message: 'Self-consuming:  {{ states(''sensor.home_123_1s'') }};  {{ md }}: {{ selected_entities | join('',
+        '') }}'
+    continue_on_error: true
   - choose:
     - conditions:
       - condition: template
@@ -71,6 +61,7 @@
           - service: script.notify_mqtt
             data:
               message: '{{ md }}: {{ repeat.item[0] }} ({{ repeat.item[1] }} Вт)'
+            continue_on_error: true
   - delay: 00:00:05
   mode: single
   trace:

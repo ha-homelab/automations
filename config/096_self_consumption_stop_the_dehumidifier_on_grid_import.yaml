@@ -3,8 +3,8 @@
 - id: ha_homelab_self_consumption_stop_the_dehumidifier_on_grid_import
   alias: 'Self-consumption: Stop the dehumidifier on grid import'
   description: Stop the dehumidifier on grid import. Responds to sensor.home_123_1s above 70; or sensor.home_123_1s
-    above 125; or sensor.home_123_1s above 150; or sensor.home_123_1s above 200. Runs only when all configured
-    guards pass.
+    above 125; or sensor.home_123_1s above 150; or sensor.home_123_1s above 200. Runs only when all configured guards
+    pass.
   triggers:
   - platform: numeric_state
     entity_id: sensor.home_123_1s
@@ -36,6 +36,7 @@
   - service: script.notify
     data:
       message: Power above hundred off dehumidifier
+    continue_on_error: true
   mode: single
   trace:
     stored_traces: 5

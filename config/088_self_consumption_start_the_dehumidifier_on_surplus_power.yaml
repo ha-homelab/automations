@@ -2,9 +2,9 @@
 # Stable entity: automation.power_below_100_dehumidifier.
 - id: ha_homelab_self_consumption_start_the_dehumidifier_on_surplus_power
   alias: 'Self-consumption: Start the dehumidifier on surplus power'
-  description: Start the dehumidifier on surplus power. Responds to sensor.home_123_1s below -100; or
-    sensor.home_123_1s below -150; or sensor.home_123_1s below -200; or sensor.home_123_1s below -250.
-    Runs only when all configured guards pass.
+  description: Start the dehumidifier on surplus power. Responds to sensor.home_123_1s below -100; or sensor.home_123_1s
+    below -150; or sensor.home_123_1s below -200; or sensor.home_123_1s below -250. Runs only when all configured
+    guards pass.
   triggers:
   - platform: numeric_state
     entity_id: sensor.home_123_1s
@@ -33,6 +33,7 @@
   - service: script.notify
     data:
       message: 'Power below 100: Dehumidifier'
+    continue_on_error: true
   mode: single
   trace:
     stored_traces: 5

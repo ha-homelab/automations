@@ -2,8 +2,8 @@
 # Stable entity: automation.mailbox_triggered_msg.
 - id: ha_homelab_mailbox_send_browser_and_mobile_activity_notifications
   alias: 'Mailbox: Send browser and mobile activity notifications'
-  description: Send browser and mobile activity notifications. Responds to binary_sensor.postbox changing
-    to on. Runs only when all configured guards pass.
+  description: Send browser activity notifications. Responds to binary_sensor.postbox changing to on. Runs
+    only when all configured guards pass.
   triggers:
   - entity_id: binary_sensor.postbox
     platform: state
@@ -13,12 +13,14 @@
     after: '9:05:00'
     before: '23:00:00'
   actions:
-  - service: notify.chrome
-    data_template:
-      message: Ding-dong. mail arrived! {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
-  - service: notify.mobile_app_als_iphone2
+  - action: script.notify_optional
     data:
-      message: Ding-dong. mail arrived! {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+      notify_service: html5.send_message
+      notify_data:
+        message: Ding-dong. mail arrived! {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+        entity_id: notify.chrome
+        data:
+          url: /
   mode: single
   trace:
     stored_traces: 5

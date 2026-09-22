@@ -2,31 +2,31 @@
 # Stable entity: automation.hallway_motion_off.
 - id: ha_homelab_hallway_turn_off_lights_after_motion_clears
   alias: 'Hallway: Turn off lights after motion clears'
-  description: Turn off lights after motion clears. Responds to binary_sensor.rf_hallway_motion changing
-    to off for 5 minutes; or binary_sensor.rf_hallway_two_motion changing to off for 5 minutes. Runs only
-    when all configured guards pass.
-  triggers:
-  - entity_id: binary_sensor.rf_hallway_motion
-    platform: state
-    to: 'off'
-    for:
-      minutes: 5
-  - entity_id: binary_sensor.rf_hallway_two_motion
-    platform: state
-    to: 'off'
-    for:
-      minutes: 5
-  conditions:
-  - condition: template
-    value_template: '{{ state_attr("sun.sun", "elevation") < 1.95 }}'
-  - condition: state
-    entity_id: input_boolean.hallway_sticky
-    state: 'off'
-  actions:
-  - service: light.turn_off
-    entity_id: light.hall_1_m
-  - service: light.turn_off
-    entity_id: light.hall_2_m
+  description: Turn off lights after the configured inactivity timeout; retry after availability recovery and every
+    minute. Recheck current motion, manual overrides and all existing guards before each device.
   mode: single
   trace:
     stored_traces: 5
+  use_blueprint:
+    path: ha_homelab/motion_light_off.yaml
+    input:
+      motion_triggers:
+      - entity_id: binary_sensor.rf_hallway_motion
+        platform: state
+        to: 'off'
+        for:
+          minutes: 5
+      - entity_id: binary_sensor.rf_hallway_two_motion
+        platform: state
+        to: 'off'
+        for:
+          minutes: 5
+      target_entities:
+      - light.hall_1_m
+      - light.hall_2_m
+      guards:
+      - condition: template
+        value_template: '{{ state_attr("sun.sun", "elevation") < 1.95 }}'
+      - condition: state
+        entity_id: input_boolean.hallway_sticky
+        state: 'off'

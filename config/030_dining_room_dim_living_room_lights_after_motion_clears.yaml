@@ -2,8 +2,8 @@
 # Stable entity: automation.dinning_motion_dim_living.
 - id: ha_homelab_dining_room_dim_living_room_lights_after_motion_clears
   alias: 'Dining room: Dim living-room lights after motion clears'
-  description: Dim living-room lights after motion clears. Responds to binary_sensor.rf_lobby_motion changing
-    to off for 1 minutes; or binary_sensor.rf_dinner_motion changing to off for 1 minutes; or binary_sensor.rf_dinner_motion_two
+  description: Dim living-room lights after motion clears. Responds to binary_sensor.rf_lobby_motion changing to
+    off for 1 minutes; or binary_sensor.rf_dinner_motion changing to off for 1 minutes; or binary_sensor.rf_dinner_two_motion
     changing to off for 1 minutes. Runs only when all configured guards pass.
   triggers:
   - entity_id: binary_sensor.rf_lobby_motion
@@ -16,7 +16,7 @@
     to: 'off'
     for:
       minutes: 1
-  - entity_id: binary_sensor.rf_dinner_motion_two
+  - entity_id: binary_sensor.rf_dinner_two_motion
     platform: state
     to: 'off'
     for:

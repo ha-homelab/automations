@@ -2,32 +2,35 @@
 # Stable entity: automation.table_lamp_motion_off.
 - id: ha_homelab_kitchen_turn_off_the_table_lamp_after_motion_clears
   alias: 'Kitchen: Turn off the table lamp after motion clears'
-  description: Turn off the table lamp after motion clears. Responds to binary_sensor.presence_sensor_1_presence
-    changing to off for 1 minutes; or group.kitchen_motion changing to off for 35 minutes. Runs only when
-    all configured guards pass.
-  triggers:
-  - platform: state
-    entity_id: binary_sensor.presence_sensor_1_presence
-    to: 'off'
-    for:
-      minutes: 1
-  - entity_id: group.kitchen_motion
-    platform: state
-    to: 'off'
-    for:
-      minutes: 35
-  conditions:
-  - condition: template
-    value_template: '{{ state_attr("sun.sun", "elevation") < 0.60 }}'
-  - condition: state
-    entity_id: input_boolean.kitchen_sticky
-    state: 'off'
-  actions:
-  - service: script.notify_mqtt_log
-    data:
-      message: Kitchen table lamp off {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
-  - service: light.turn_off
-    entity_id: light.kitchen_lamp_m
+  description: Turn off lights after the configured inactivity timeout; retry after availability recovery and every
+    minute. Recheck current motion, manual overrides and all existing guards before each device.
   mode: single
   trace:
     stored_traces: 5
+  use_blueprint:
+    path: ha_homelab/motion_light_off.yaml
+    input:
+      motion_triggers:
+      - platform: state
+        entity_id: binary_sensor.presence_sensor_1_presence
+        to: 'off'
+        for:
+          minutes: 1
+      - entity_id: group.kitchen_motion
+        platform: state
+        to: 'off'
+        for:
+          minutes: 35
+      target_entities:
+      - light.kitchen_lamp_m
+      guards:
+      - condition: template
+        value_template: '{{ state_attr("sun.sun", "elevation") < 0.60 }}'
+      - condition: state
+        entity_id: input_boolean.kitchen_sticky
+        state: 'off'
+      after_actions:
+      - service: script.notify_mqtt_log
+        data:
+          message: Kitchen table lamp off {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
+        continue_on_error: true
