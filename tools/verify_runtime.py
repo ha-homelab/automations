@@ -17,7 +17,10 @@ def main():
     states = json.loads(args.states.read_text())
     by_id = {state['entity_id']: state for state in states}
     previous = {state['entity_id']: state for state in json.loads(args.before.read_text())} if args.before else {}
-    entries = read_manifest()['automations']
+    manifest = read_manifest()
+    entries = manifest['automations']
+    retired_entities = {e['entity_id'] for e in manifest.get('retired_automations', [])}
+    assert not retired_entities & by_id.keys(), 'Retired automation entities remain in the runtime'
     expected_ids = {entry['id'] for entry in entries}
     expected_entities = {entry['entity_id'] for entry in entries}
     active_entities = {state['entity_id'] for state in states
