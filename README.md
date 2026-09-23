@@ -1,6 +1,15 @@
 # Home Assistant automations
 
-The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains all **130 active automations** imported from `/config/automations`, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
+The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **119 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
+
+The owner retired 11 obsolete rules on 2026-09-22: five guest-indicator rules,
+five legacy Tuya device/quiet-mode rules, and the unused battery-discharge capture.
+Their original identities and reasons remain in `retired_automations` in the
+migration manifest. The validator requires the complete original inventory to
+be accounted for and rejects undeclared deletion or identity reuse. Retained
+lighting rules preserve their TV-state guards using `switch.tv_l`, matched to
+the same physical Tuya device and channel. Four retired motion sensors are
+removed from the remaining bathroom and notification rules.
 
 The initial migration preserves every trigger, condition, action, delay, template, target, execution limit, and configured initial state. Existing notification text is retained because it is part of the running behavior.
 

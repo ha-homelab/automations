@@ -1,89 +1,9 @@
 {
   "schema_version": 1,
   "source_home_assistant_version": "2026.9.1",
-  "automation_count": 130,
+  "automation_count": 119,
   "preserved_existing_ids": 4,
   "automations": [
-    {
-      "order": 1,
-      "file": "config/001_guests_turn_off_the_status_indicator_on_departure_rule_1.yaml",
-      "source_file": "automations/airbnb_angelbnb_off.yaml",
-      "source_index": 0,
-      "previous_alias": "AngelBnB off",
-      "alias": "Guests: Turn off the status indicator on departure (rule 1)",
-      "entity_id": "automation.angelbnb_off",
-      "previous_id": null,
-      "id": "ha_homelab_guests_turn_off_the_status_indicator_on_departure_rule_1",
-      "previous_metadata": {
-        "alias": "AngelBnB off"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "initial_state",
-        "trigger",
-        "action"
-      ],
-      "behavior_sha256": "b00425039e207dcb012db050944be17ee66f27aa2e6949cb9b236c08d0bc8869",
-      "references": [
-        "device_tracker.example_phone_2",
-        "switch.012002096001945368f0",
-        "switch.turn_off"
-      ]
-    },
-    {
-      "order": 2,
-      "file": "config/002_guests_turn_off_the_status_indicator_on_departure_rule_2.yaml",
-      "source_file": "automations/airbnb_angelbnb_off_away.yaml",
-      "source_index": 0,
-      "previous_alias": "AngelBnB off away",
-      "alias": "Guests: Turn off the status indicator on departure (rule 2)",
-      "entity_id": "automation.angelbnb_off_away",
-      "previous_id": null,
-      "id": "ha_homelab_guests_turn_off_the_status_indicator_on_departure_rule_2",
-      "previous_metadata": {
-        "alias": "AngelBnB off away"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "initial_state",
-        "trigger",
-        "action"
-      ],
-      "behavior_sha256": "b00425039e207dcb012db050944be17ee66f27aa2e6949cb9b236c08d0bc8869",
-      "references": [
-        "device_tracker.example_phone_2",
-        "switch.012002096001945368f0",
-        "switch.turn_off"
-      ]
-    },
-    {
-      "order": 3,
-      "file": "config/003_guests_turn_on_the_status_indicator_on_arrival.yaml",
-      "source_file": "automations/airbnb_angelbnb_on.yaml",
-      "source_index": 0,
-      "previous_alias": "AngelBnB on",
-      "alias": "Guests: Turn on the status indicator on arrival",
-      "entity_id": "automation.angelbnb_on",
-      "previous_id": null,
-      "id": "ha_homelab_guests_turn_on_the_status_indicator_on_arrival",
-      "previous_metadata": {
-        "alias": "AngelBnB on"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "initial_state",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "0bc3459eb4c17bf9c732470e46d4cc298edc4fd5be02fd33a76182e764db3cc8",
-      "references": [
-        "device_tracker.example_phone_2",
-        "group.family",
-        "switch.012002096001945368f0",
-        "switch.turn_on"
-      ]
-    },
     {
       "order": 4,
       "file": "config/004_guests_enable_dehumidifiers_on_arrival.yaml",
@@ -110,58 +30,6 @@
         "group.family",
         "scene.dehumidifiers_on",
         "scene.turn_on"
-      ]
-    },
-    {
-      "order": 5,
-      "file": "config/005_guests_show_guest_presence_when_family_arrives.yaml",
-      "source_file": "automations/airbnb_family_back_home_and_need_to_see_angelbnb_status.yaml",
-      "source_index": 0,
-      "previous_alias": "Family back home and need to see AngelBnB status",
-      "alias": "Guests: Show guest presence when family arrives",
-      "entity_id": "automation.family_back_home_and_need_to_see_angelbnb_status",
-      "previous_id": null,
-      "id": "ha_homelab_guests_show_guest_presence_when_family_arrives",
-      "previous_metadata": {
-        "alias": "Family back home and need to see AngelBnB status"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "initial_state",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "102be3b3fd193a8e8c61d45fa6a132741166a2e0c8161fa99dd00102ba2230c3",
-      "references": [
-        "device_tracker.example_phone_2",
-        "group.family",
-        "switch.012002096001945368f0",
-        "switch.turn_on"
-      ]
-    },
-    {
-      "order": 6,
-      "file": "config/006_guests_turn_off_the_status_indicator_at_night.yaml",
-      "source_file": "automations/airbnb_off_at_night.yaml",
-      "source_index": 0,
-      "previous_alias": "AngelBnB off at night",
-      "alias": "Guests: Turn off the status indicator at night",
-      "entity_id": "automation.angelbnb_off_at_night",
-      "previous_id": null,
-      "id": "ha_homelab_guests_turn_off_the_status_indicator_at_night",
-      "previous_metadata": {
-        "alias": "AngelBnB off at night"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "trigger",
-        "action"
-      ],
-      "behavior_sha256": "28120290875f262e275c9f2673d5b540ce67dbbffc184002db22c145b8730e4e",
-      "references": [
-        "switch.012002096001945368f0",
-        "switch.turn_off"
       ]
     },
     {
@@ -355,16 +223,15 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "821df1d40e78019d296bbce82a314afcf860a9509256ca655deb2ef54bce328b",
+      "behavior_sha256": "6b9a03fe3a4dbf4af80656ee247fb8e4dab2515eff424e0b078c2f105bffcc8c",
       "references": [
         "binary_sensor.rf_restroom_one_motion",
-        "binary_sensor.rf_rf_motion_kitchen_zigbee_occupancy",
         "input_boolean.bathroom_sticky",
         "light.bathroom_mirror_light",
-        "light.turn_off"
+        "motion_light_off.yaml"
       ],
       "imported_behavior_sha256": "d0bc0a82b26747838273680494d031dac3950a65222b1c1cc04fcb8f3e127c58",
-      "behavior_change": "2026-09-22 motion-light availability recovery"
+      "behavior_change": "2026-09-22 motion-light availability recovery; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel."
     },
     {
       "order": 14,
@@ -414,14 +281,15 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "c679d0a878e736e3b09df14ad459c5a400d2beac7d2215bff74d13836334609a",
+      "behavior_sha256": "4f0359c51b0ecb116ccc821dc51eb8ceefdb58d072c8f02ddfc5e420808149df",
       "references": [
         "binary_sensor.rf_restroom_one_motion",
-        "binary_sensor.rf_rf_motion_kitchen_zigbee_occupancy",
         "input_boolean.bathroom_sticky",
         "light.bathroom_mirror_light",
         "light.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "c679d0a878e736e3b09df14ad459c5a400d2beac7d2215bff74d13836334609a",
+      "behavior_change": "; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel."
     },
     {
       "order": 16,
@@ -1000,20 +868,21 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "202388a7f6bc35684264004613bec2785a286607086ae459fcfd16a6c20e5b4b",
+      "behavior_sha256": "484782b883017bd9386d701f19705057b94a68117952d37ed19402a172e299b6",
       "references": [
         "binary_sensor.rf_dinner_motion",
-        "binary_sensor.rf_dinner_motion_two",
+        "binary_sensor.rf_dinner_two_motion",
         "binary_sensor.rf_lobby_motion",
         "input_boolean.living_room_sticky",
         "light.arc_lamp",
         "light.dinning_wall_one",
         "light.turn_on",
         "sun.sun",
-        "switch.7636703898f4abd20462"
+        "switch.tv_l",
+        "trigger.to_state"
       ],
       "imported_behavior_sha256": "abcf6dd191cf93361bb369fe63835123d23db394506f0cbe24673d787508f848",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel."
     },
     {
       "order": 35,
@@ -1644,7 +1513,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "3ec1142cd6ae7938b4f2febb74dd2feec7a813e16102e0cd6a4e4481d5be7166",
+      "behavior_sha256": "3efaf78b87ab5f3b738df540a47fc88520fb2ddc19a32594d39a0e4b8f690684",
       "references": [
         "binary_sensor.rf_living_one_motion",
         "input_boolean.living_room_sticky",
@@ -1652,8 +1521,11 @@
         "light.purple_lamp",
         "light.turn_on",
         "sun.sun",
-        "switch.7636703898f4abd20462"
-      ]
+        "switch.tv_l",
+        "trigger.to_state"
+      ],
+      "imported_behavior_sha256": "3ec1142cd6ae7938b4f2febb74dd2feec7a813e16102e0cd6a4e4481d5be7166",
+      "behavior_change": "; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel."
     },
     {
       "order": 56,
@@ -1676,16 +1548,17 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "8dfcfc87ef881ecdef2a101121d61c170bf3d0c2c1d382103345133f55801bd6",
+      "behavior_sha256": "60cc9685c35eb0b9981c645245b343b6776588810fcc2e598016ddbac15fa4fc",
       "references": [
         "input_boolean.living_room_sticky",
         "light.arc_lamp",
         "light.turn_on",
         "sun.sun",
-        "switch.45142045c82b96c20281",
-        "switch.7636703898f4abd20462",
-        "switch.turn_on"
-      ]
+        "switch.tv_l",
+        "trigger.to_state"
+      ],
+      "imported_behavior_sha256": "8dfcfc87ef881ecdef2a101121d61c170bf3d0c2c1d382103345133f55801bd6",
+      "behavior_change": "; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel."
     },
     {
       "order": 57,
@@ -1708,82 +1581,17 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "af2a17346e1d7a9db32ef9b255f17c09956283bb978e7aeb6075caecc13d56d4",
+      "behavior_sha256": "12c63fa7287ec432d34c465c3b1860285659c7a5987973441cc1ffb7f9e331ef",
       "references": [
         "binary_sensor.rf_living_one_motion",
         "input_boolean.living_room_sticky",
         "light.arc_lamp",
-        "light.turn_off",
+        "motion_light_off.yaml",
         "sun.sun",
-        "switch.7636703898f4abd20462"
+        "switch.tv_l"
       ],
       "imported_behavior_sha256": "df71bc56e8c2edd48c34d3586182cdb5b8880b13d69c39e0353d25d59a3f5a9d",
-      "behavior_change": "2026-09-22 motion-light availability recovery"
-    },
-    {
-      "order": 58,
-      "file": "config/058_living_room_turn_off_devices_after_motion_clears.yaml",
-      "source_file": "automations/living_motion_off_devices.yaml",
-      "source_index": 0,
-      "previous_alias": "Living Motion off devices",
-      "alias": "Living room: Turn off devices after motion clears",
-      "entity_id": "automation.living_motion_off_devices",
-      "previous_id": null,
-      "id": "ha_homelab_living_room_turn_off_devices_after_motion_clears",
-      "previous_metadata": {
-        "alias": "Living Motion off devices",
-        "description": "Living Motion off devices"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "132bfc45da28aa31efcdaa36d0266d8b395829dc2cccc9db0e019d75383629fb",
-      "references": [
-        "binary_sensor.rf_living_one_motion",
-        "input_boolean.living_room_sticky",
-        "switch.01200209600194536430",
-        "switch.7636703898f4abd20462",
-        "switch.7636703898f4abd205af",
-        "switch.turn_off"
-      ]
-    },
-    {
-      "order": 59,
-      "file": "config/059_living_room_turn_off_loud_devices_after_motion_clears.yaml",
-      "source_file": "automations/living_motion_off_devices_loud.yaml",
-      "source_index": 0,
-      "previous_alias": "Living Motion off devices loud",
-      "alias": "Living room: Turn off loud devices after motion clears",
-      "entity_id": "automation.living_motion_off_devices_loud",
-      "previous_id": null,
-      "id": "ha_homelab_living_room_turn_off_loud_devices_after_motion_clears",
-      "previous_metadata": {
-        "alias": "Living Motion off devices loud",
-        "description": "Living Motion off devices loud"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "f60d6724e219f7d6e49c1fa979d8e0d1af7eba86e3904f41bc7750a9b38020d3",
-      "references": [
-        "binary_sensor.rf_living_one_motion",
-        "input_boolean.living_room_sticky",
-        "input_boolean.silent_mode",
-        "switch.0220049668c63aa69c01_1",
-        "switch.02200496ecfabc911bc1_2",
-        "switch.06200903b4e62d29879e_1",
-        "switch.7636703898f4abd20462",
-        "switch.7636703898f4abd205af",
-        "switch.turn_off"
-      ]
+      "behavior_change": "2026-09-22 motion-light availability recovery; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel."
     },
     {
       "order": 60,
@@ -1806,73 +1614,18 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "00efd037a20124b2e0ab6a7d2dd961b1665556f846529afb012a41a8d86be97e",
+      "behavior_sha256": "f6d0d64c6c2e6087c5154dc4d6f70944d21cc933daca3b939cf05b9bb078df11",
       "references": [
         "binary_sensor.rf_living_one_motion",
         "input_boolean.living_room_sticky",
         "light.arc_lamp",
         "light.turn_on",
         "sun.sun",
-        "switch.7636703898f4abd20462"
-      ]
-    },
-    {
-      "order": 61,
-      "file": "config/061_living_room_turn_on_devices_after_motion.yaml",
-      "source_file": "automations/living_motion_triggered_devices.yaml",
-      "source_index": 0,
-      "previous_alias": "Living Motion triggered devices",
-      "alias": "Living room: Turn on devices after motion",
-      "entity_id": "automation.living_motion_triggered_devices",
-      "previous_id": null,
-      "id": "ha_homelab_living_room_turn_on_devices_after_motion",
-      "previous_metadata": {
-        "alias": "Living Motion triggered devices",
-        "description": "Living Motion triggered devices"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
+        "switch.tv_l",
+        "trigger.to_state"
       ],
-      "behavior_sha256": "c1f0ddc7b28fc6419a37a163c2e65d3a289ab2bbc311d9a41fbc53e4b67667c6",
-      "references": [
-        "binary_sensor.rf_living_one_motion",
-        "input_boolean.living_room_sticky",
-        "switch.01200209600194536430",
-        "switch.turn_on"
-      ]
-    },
-    {
-      "order": 62,
-      "file": "config/062_living_room_observe_motion_for_the_legacy_loud_device_rule.yaml",
-      "source_file": "automations/living_motion_triggered_devices_loud.yaml",
-      "source_index": 0,
-      "previous_alias": "Living Motion triggered devices loud",
-      "alias": "Living room: Observe motion for the legacy loud-device rule",
-      "entity_id": "automation.living_motion_triggered_devices_loud",
-      "previous_id": null,
-      "id": "ha_homelab_living_room_observe_motion_for_the_legacy_loud_device_rule",
-      "previous_metadata": {
-        "alias": "Living Motion triggered devices loud",
-        "description": "Living Motion triggered devices loud"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "9b4163e630c4824f5c3c30710afdbb8a9a66a648d770d797295d14d60fbf7f7d",
-      "references": [
-        "binary_sensor.rf_living_one_motion",
-        "input_boolean.living_room_sticky",
-        "input_boolean.silent_mode",
-        "switch.7636703898f4abd20462"
-      ]
+      "imported_behavior_sha256": "00efd037a20124b2e0ab6a7d2dd961b1665556f846529afb012a41a8d86be97e",
+      "behavior_change": "; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel."
     },
     {
       "order": 63,
@@ -2104,16 +1857,14 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "2a2f4afe847dc5a583b9b7a3c39e7d71bf2c1228e97d05176dc9619093b84a3f",
+      "behavior_sha256": "ab7cc89ebaed073b612291801bfc01d7619b7ee0c8565b310ae39c0d2336e8d6",
       "references": [
+        "attributes.friendly_name",
         "binary_sensor.postbox",
-        "binary_sensor.rf_backporch_motion",
         "binary_sensor.rf_bedroom_motion",
         "binary_sensor.rf_counter_motion",
         "binary_sensor.rf_dinner_motion",
         "binary_sensor.rf_dinner_two_motion",
-        "binary_sensor.rf_garage_one_motion",
-        "binary_sensor.rf_garage_two_motion",
         "binary_sensor.rf_hallway_motion",
         "binary_sensor.rf_hallway_two_motion",
         "binary_sensor.rf_living_one_motion",
@@ -2126,14 +1877,16 @@
         "binary_sensor.rf_studio_motion",
         "binary_sensor.rf_tea_motion",
         "input_boolean.notifications_off",
-        "media_player.living_room_tv_77",
         "notify.inew",
+        "notify.lg_webos_tv_oled77c5pua_dusqljr",
         "notify.roomba",
-        "notify.send_message",
-        "script.notify_mqtt"
+        "script.notify_mqtt",
+        "script.notify_optional",
+        "trigger.entity_id",
+        "trigger.to_state"
       ],
       "imported_behavior_sha256": "a1efd78e37b2faaa133f97257ae4cdc615be941b5e8f8525ae1a0601d1ea841d",
-      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule."
+      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule.; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel."
     },
     {
       "order": 71,
@@ -3277,33 +3030,6 @@
       "behavior_change": "2026-09-22 runtime resilience audit; 2026-09-22: remove owner-retired phone/Pushbullet targets and restore Chrome through current HTML5 notification entity"
     },
     {
-      "order": 105,
-      "file": "config/105_quiet_mode_turn_off_the_configured_device.yaml",
-      "source_file": "automations/silent_mode_on.yaml",
-      "source_index": 0,
-      "previous_alias": "Silent mode on",
-      "alias": "Quiet mode: Turn off the configured device",
-      "entity_id": "automation.silent_mode_on",
-      "previous_id": null,
-      "id": "ha_homelab_quiet_mode_turn_off_the_configured_device",
-      "previous_metadata": {
-        "alias": "Silent mode on",
-        "description": "Silent mode on"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "action"
-      ],
-      "behavior_sha256": "11ba3b1688daf9506804ae26d0f21dc47ac6940bd409fed63363962cec026964",
-      "references": [
-        "input_boolean.silent_mode",
-        "switch.02200496ecfabc911bc1_1",
-        "switch.turn_off"
-      ]
-    },
-    {
       "order": 106,
       "file": "config/106_solar_keep_the_selected_solar_switches_enabled.yaml",
       "source_file": "automations/solar_on.yaml",
@@ -3664,34 +3390,6 @@
       ],
       "imported_behavior_sha256": "19de5962cc4c4808aa863638a263b7202c3c174d1064f9b62b2680e7cd30cdd8",
       "behavior_change": "2026-09-22 runtime resilience audit"
-    },
-    {
-      "order": 117,
-      "file": "config/117_victron_record_battery_discharge_near_the_horizon.yaml",
-      "source_file": "automations/victron.yaml",
-      "source_index": 0,
-      "previous_alias": "Capture Battery Out since sunset",
-      "alias": "Victron: Record battery discharge near the horizon",
-      "entity_id": "automation.capture_battery_out_since_sunset",
-      "previous_id": null,
-      "id": "ha_homelab_victron_record_battery_discharge_near_the_horizon",
-      "previous_metadata": {
-        "alias": "Capture Battery Out since sunset"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "0ab7e9f92c7260a3476c74eccf7f658a95469badcde355c0e6a71843f24daebc",
-      "references": [
-        "input_number.battery_out_at_17_yesterday",
-        "input_number.set_value",
-        "sensor.ac_in_power",
-        "sensor.total_battery_out_integral",
-        "sun.sun"
-      ]
     },
     {
       "order": 118,
@@ -4134,6 +3832,362 @@
       "file": "archive/knob.yaml.disabled",
       "source_file": "automations/knob.yaml",
       "reason": "mapping ignored by merge-list include"
+    }
+  ],
+  "retired_automations": [
+    {
+      "order": 1,
+      "file": "config/001_guests_turn_off_the_status_indicator_on_departure_rule_1.yaml",
+      "source_file": "automations/airbnb_angelbnb_off.yaml",
+      "source_index": 0,
+      "previous_alias": "AngelBnB off",
+      "alias": "Guests: Turn off the status indicator on departure (rule 1)",
+      "entity_id": "automation.angelbnb_off",
+      "previous_id": null,
+      "id": "ha_homelab_guests_turn_off_the_status_indicator_on_departure_rule_1",
+      "previous_metadata": {
+        "alias": "AngelBnB off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "initial_state",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "b00425039e207dcb012db050944be17ee66f27aa2e6949cb9b236c08d0bc8869",
+      "references": [
+        "device_tracker.example_phone_2",
+        "switch.012002096001945368f0",
+        "switch.turn_off"
+      ],
+      "retirement": {
+        "date": "2026-09-22",
+        "reason": "Owner retired missing cloud Tuya targets; no retained device action remains."
+      }
+    },
+    {
+      "order": 2,
+      "file": "config/002_guests_turn_off_the_status_indicator_on_departure_rule_2.yaml",
+      "source_file": "automations/airbnb_angelbnb_off_away.yaml",
+      "source_index": 0,
+      "previous_alias": "AngelBnB off away",
+      "alias": "Guests: Turn off the status indicator on departure (rule 2)",
+      "entity_id": "automation.angelbnb_off_away",
+      "previous_id": null,
+      "id": "ha_homelab_guests_turn_off_the_status_indicator_on_departure_rule_2",
+      "previous_metadata": {
+        "alias": "AngelBnB off away"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "initial_state",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "b00425039e207dcb012db050944be17ee66f27aa2e6949cb9b236c08d0bc8869",
+      "references": [
+        "device_tracker.example_phone_2",
+        "switch.012002096001945368f0",
+        "switch.turn_off"
+      ],
+      "retirement": {
+        "date": "2026-09-22",
+        "reason": "Owner retired missing cloud Tuya targets; no retained device action remains."
+      }
+    },
+    {
+      "order": 3,
+      "file": "config/003_guests_turn_on_the_status_indicator_on_arrival.yaml",
+      "source_file": "automations/airbnb_angelbnb_on.yaml",
+      "source_index": 0,
+      "previous_alias": "AngelBnB on",
+      "alias": "Guests: Turn on the status indicator on arrival",
+      "entity_id": "automation.angelbnb_on",
+      "previous_id": null,
+      "id": "ha_homelab_guests_turn_on_the_status_indicator_on_arrival",
+      "previous_metadata": {
+        "alias": "AngelBnB on"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "initial_state",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "0bc3459eb4c17bf9c732470e46d4cc298edc4fd5be02fd33a76182e764db3cc8",
+      "references": [
+        "device_tracker.example_phone_2",
+        "group.family",
+        "switch.012002096001945368f0",
+        "switch.turn_on"
+      ],
+      "retirement": {
+        "date": "2026-09-22",
+        "reason": "Owner retired missing cloud Tuya targets; no retained device action remains."
+      }
+    },
+    {
+      "order": 5,
+      "file": "config/005_guests_show_guest_presence_when_family_arrives.yaml",
+      "source_file": "automations/airbnb_family_back_home_and_need_to_see_angelbnb_status.yaml",
+      "source_index": 0,
+      "previous_alias": "Family back home and need to see AngelBnB status",
+      "alias": "Guests: Show guest presence when family arrives",
+      "entity_id": "automation.family_back_home_and_need_to_see_angelbnb_status",
+      "previous_id": null,
+      "id": "ha_homelab_guests_show_guest_presence_when_family_arrives",
+      "previous_metadata": {
+        "alias": "Family back home and need to see AngelBnB status"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "initial_state",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "102be3b3fd193a8e8c61d45fa6a132741166a2e0c8161fa99dd00102ba2230c3",
+      "references": [
+        "device_tracker.example_phone_2",
+        "group.family",
+        "switch.012002096001945368f0",
+        "switch.turn_on"
+      ],
+      "retirement": {
+        "date": "2026-09-22",
+        "reason": "Owner retired missing cloud Tuya targets; no retained device action remains."
+      }
+    },
+    {
+      "order": 6,
+      "file": "config/006_guests_turn_off_the_status_indicator_at_night.yaml",
+      "source_file": "automations/airbnb_off_at_night.yaml",
+      "source_index": 0,
+      "previous_alias": "AngelBnB off at night",
+      "alias": "Guests: Turn off the status indicator at night",
+      "entity_id": "automation.angelbnb_off_at_night",
+      "previous_id": null,
+      "id": "ha_homelab_guests_turn_off_the_status_indicator_at_night",
+      "previous_metadata": {
+        "alias": "AngelBnB off at night"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "28120290875f262e275c9f2673d5b540ce67dbbffc184002db22c145b8730e4e",
+      "references": [
+        "switch.012002096001945368f0",
+        "switch.turn_off"
+      ],
+      "retirement": {
+        "date": "2026-09-22",
+        "reason": "Owner retired missing cloud Tuya targets; no retained device action remains."
+      }
+    },
+    {
+      "order": 58,
+      "file": "config/058_living_room_turn_off_devices_after_motion_clears.yaml",
+      "source_file": "automations/living_motion_off_devices.yaml",
+      "source_index": 0,
+      "previous_alias": "Living Motion off devices",
+      "alias": "Living room: Turn off devices after motion clears",
+      "entity_id": "automation.living_motion_off_devices",
+      "previous_id": null,
+      "id": "ha_homelab_living_room_turn_off_devices_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Living Motion off devices",
+        "description": "Living Motion off devices"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "132bfc45da28aa31efcdaa36d0266d8b395829dc2cccc9db0e019d75383629fb",
+      "references": [
+        "binary_sensor.rf_living_one_motion",
+        "input_boolean.living_room_sticky",
+        "switch.01200209600194536430",
+        "switch.7636703898f4abd20462",
+        "switch.7636703898f4abd205af",
+        "switch.turn_off"
+      ],
+      "retirement": {
+        "date": "2026-09-22",
+        "reason": "Owner retired missing cloud Tuya targets; no retained device action remains."
+      }
+    },
+    {
+      "order": 59,
+      "file": "config/059_living_room_turn_off_loud_devices_after_motion_clears.yaml",
+      "source_file": "automations/living_motion_off_devices_loud.yaml",
+      "source_index": 0,
+      "previous_alias": "Living Motion off devices loud",
+      "alias": "Living room: Turn off loud devices after motion clears",
+      "entity_id": "automation.living_motion_off_devices_loud",
+      "previous_id": null,
+      "id": "ha_homelab_living_room_turn_off_loud_devices_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Living Motion off devices loud",
+        "description": "Living Motion off devices loud"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "f60d6724e219f7d6e49c1fa979d8e0d1af7eba86e3904f41bc7750a9b38020d3",
+      "references": [
+        "binary_sensor.rf_living_one_motion",
+        "input_boolean.living_room_sticky",
+        "input_boolean.silent_mode",
+        "switch.0220049668c63aa69c01_1",
+        "switch.02200496ecfabc911bc1_2",
+        "switch.06200903b4e62d29879e_1",
+        "switch.7636703898f4abd20462",
+        "switch.7636703898f4abd205af",
+        "switch.turn_off"
+      ],
+      "retirement": {
+        "date": "2026-09-22",
+        "reason": "Owner retired missing cloud Tuya targets; no retained device action remains."
+      }
+    },
+    {
+      "order": 61,
+      "file": "config/061_living_room_turn_on_devices_after_motion.yaml",
+      "source_file": "automations/living_motion_triggered_devices.yaml",
+      "source_index": 0,
+      "previous_alias": "Living Motion triggered devices",
+      "alias": "Living room: Turn on devices after motion",
+      "entity_id": "automation.living_motion_triggered_devices",
+      "previous_id": null,
+      "id": "ha_homelab_living_room_turn_on_devices_after_motion",
+      "previous_metadata": {
+        "alias": "Living Motion triggered devices",
+        "description": "Living Motion triggered devices"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "c1f0ddc7b28fc6419a37a163c2e65d3a289ab2bbc311d9a41fbc53e4b67667c6",
+      "references": [
+        "binary_sensor.rf_living_one_motion",
+        "input_boolean.living_room_sticky",
+        "switch.01200209600194536430",
+        "switch.turn_on"
+      ],
+      "retirement": {
+        "date": "2026-09-22",
+        "reason": "Owner retired missing cloud Tuya targets; no retained device action remains."
+      }
+    },
+    {
+      "order": 62,
+      "file": "config/062_living_room_observe_motion_for_the_legacy_loud_device_rule.yaml",
+      "source_file": "automations/living_motion_triggered_devices_loud.yaml",
+      "source_index": 0,
+      "previous_alias": "Living Motion triggered devices loud",
+      "alias": "Living room: Observe motion for the legacy loud-device rule",
+      "entity_id": "automation.living_motion_triggered_devices_loud",
+      "previous_id": null,
+      "id": "ha_homelab_living_room_observe_motion_for_the_legacy_loud_device_rule",
+      "previous_metadata": {
+        "alias": "Living Motion triggered devices loud",
+        "description": "Living Motion triggered devices loud"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "9b4163e630c4824f5c3c30710afdbb8a9a66a648d770d797295d14d60fbf7f7d",
+      "references": [
+        "binary_sensor.rf_living_one_motion",
+        "input_boolean.living_room_sticky",
+        "input_boolean.silent_mode",
+        "switch.7636703898f4abd20462"
+      ],
+      "retirement": {
+        "date": "2026-09-22",
+        "reason": "Owner retired missing cloud Tuya targets; no retained device action remains."
+      }
+    },
+    {
+      "order": 105,
+      "file": "config/105_quiet_mode_turn_off_the_configured_device.yaml",
+      "source_file": "automations/silent_mode_on.yaml",
+      "source_index": 0,
+      "previous_alias": "Silent mode on",
+      "alias": "Quiet mode: Turn off the configured device",
+      "entity_id": "automation.silent_mode_on",
+      "previous_id": null,
+      "id": "ha_homelab_quiet_mode_turn_off_the_configured_device",
+      "previous_metadata": {
+        "alias": "Silent mode on",
+        "description": "Silent mode on"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "action"
+      ],
+      "behavior_sha256": "11ba3b1688daf9506804ae26d0f21dc47ac6940bd409fed63363962cec026964",
+      "references": [
+        "input_boolean.silent_mode",
+        "switch.02200496ecfabc911bc1_1",
+        "switch.turn_off"
+      ],
+      "retirement": {
+        "date": "2026-09-22",
+        "reason": "Owner retired missing cloud Tuya targets; no retained device action remains."
+      }
+    },
+    {
+      "order": 117,
+      "file": "config/117_victron_record_battery_discharge_near_the_horizon.yaml",
+      "source_file": "automations/victron.yaml",
+      "source_index": 0,
+      "previous_alias": "Capture Battery Out since sunset",
+      "alias": "Victron: Record battery discharge near the horizon",
+      "entity_id": "automation.capture_battery_out_since_sunset",
+      "previous_id": null,
+      "id": "ha_homelab_victron_record_battery_discharge_near_the_horizon",
+      "previous_metadata": {
+        "alias": "Capture Battery Out since sunset"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "0ab7e9f92c7260a3476c74eccf7f658a95469badcde355c0e6a71843f24daebc",
+      "references": [
+        "input_number.battery_out_at_17_yesterday",
+        "input_number.set_value",
+        "sensor.ac_in_power",
+        "sensor.total_battery_out_integral",
+        "sun.sun"
+      ],
+      "retirement": {
+        "date": "2026-09-22",
+        "reason": "Owner retired the obsolete battery-discharge capture chain."
+      }
     }
   ]
 }

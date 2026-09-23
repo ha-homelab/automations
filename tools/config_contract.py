@@ -56,6 +56,22 @@ def read_manifest():
     return json.loads((ROOT / 'migration/automations.json').read_text())
 
 
+def validate_inventory(manifest, files):
+    """Allow only explicit retirements from the original 130-rule inventory."""
+    active = manifest['automations']
+    retired = manifest.get('retired_automations', [])
+    original = active + retired
+    assert len(active) == manifest['automation_count'], 'Unexpected automation count'
+    assert sorted(e['order'] for e in original) == list(range(1, 131)), 'Original automation inventory changed'
+    for key in ('id', 'entity_id', 'file'):
+        assert len({e[key] for e in original}) == 130, f'Duplicate original {key}'
+    assert files == [e['file'] for e in active], 'Include order or file inventory changed'
+    assert [e['order'] for e in active] == sorted(e['order'] for e in active), 'Registration order changed'
+    for entry in retired:
+        retirement = entry.get('retirement', {})
+        assert retirement.get('date') and retirement.get('reason'), 'Retirement needs a date and reason'
+
+
 def seed_value(value, entry):
     """Add registry identities while retaining every original name and setting."""
     seeded = copy.deepcopy(value)

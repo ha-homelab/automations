@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 
-from config_contract import ROOT, fingerprint, read_manifest, read_yaml, seed_value
+from config_contract import ROOT, fingerprint, read_manifest, read_yaml, seed_value, validate_inventory
 
 
 def main():
@@ -16,17 +16,15 @@ def main():
     manifest = read_manifest()
     entries = manifest['automations']
     files = sorted(str(path.relative_to(ROOT)) for path in (ROOT / 'config').rglob('*.yaml'))
-    assert len(entries) == manifest['automation_count'] == 130, 'Unexpected automation count'
-    assert files == [entry['file'] for entry in entries], 'Include order or file inventory changed'
+    validate_inventory(manifest, files)
     ids, aliases, entities = set(), set(), set()
     baseline_cache = {}
-    for number, entry in enumerate(entries, 1):
+    for entry in entries:
         path = ROOT / entry['file']
         config = read_yaml(path)
         assert isinstance(config, list) and len(config) == 1, f'{path}: expected one-item automation list'
         value = config[0]
         assert isinstance(value, dict), f'{path}: automation must be a mapping'
-        assert entry['order'] == number, f'{path}: registration order changed'
         for field, seen in [('id', ids), ('alias', aliases)]:
             assert isinstance(value.get(field), str) and value[field].strip(), f'{path}: missing {field}'
             assert value[field] == entry[field], f'{path}: {field} differs from migration map'
