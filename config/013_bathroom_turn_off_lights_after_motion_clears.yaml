@@ -16,11 +16,6 @@
         to: 'off'
         for:
           minutes: 5
-      - entity_id: binary_sensor.rf_rf_motion_kitchen_zigbee_occupancy
-        platform: state
-        to: 'off'
-        for:
-          minutes: 5
       target_entities:
       - light.bathroom_mirror_light
       guards:

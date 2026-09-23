@@ -2,14 +2,10 @@
 # Stable entity: automation.bathroom_motion_triggered.
 - id: ha_homelab_bathroom_turn_on_lights_after_motion
   alias: 'Bathroom: Turn on lights after motion'
-  description: Turn on lights after motion. Responds to binary_sensor.rf_restroom_one_motion changing
-    to on; or binary_sensor.rf_rf_motion_kitchen_zigbee_occupancy changing to on. Runs only when all configured
-    guards pass.
+  description: Turn on the bathroom mirror light after the retained restroom motion sensor detects motion, unless
+    the manual override is enabled.
   triggers:
   - entity_id: binary_sensor.rf_restroom_one_motion
-    platform: state
-    to: 'on'
-  - entity_id: binary_sensor.rf_rf_motion_kitchen_zigbee_occupancy
     platform: state
     to: 'on'
   conditions:
