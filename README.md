@@ -1,6 +1,6 @@
 # Home Assistant automations
 
-The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **119 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
+The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **117 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
 
 The owner retired 11 obsolete rules on 2026-09-22: five guest-indicator rules,
 five legacy Tuya device/quiet-mode rules, and the unused battery-discharge capture.
@@ -13,6 +13,10 @@ independently of TV power, retaining their motion triggers, timeouts, solar chec
 and manual overrides. Switch notifications no longer watch the retired TV.
 
 The initial migration preserves every trigger, condition, action, delay, template, target, execution limit, and configured initial state. Existing notification text is retained because it is part of the running behavior.
+
+On 2026-09-24 the owner retired the unused Backyard camera. Its two motion
+snapshot/notification rules are removed; their identities and retirement reason
+remain in the migration inventory.
 
 ## Layout
 
