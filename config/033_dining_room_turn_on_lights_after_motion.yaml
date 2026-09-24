@@ -25,7 +25,7 @@
   - service: switch.turn_on
     entity_id: switch.dining_wall_light_2
   - service: light.turn_on
-    entity_id: light.dining_lamp_m
+    entity_id: light.adining_lamp_m
   - service: light.turn_on
     entity_id: light.arc_lamp_m
   mode: single

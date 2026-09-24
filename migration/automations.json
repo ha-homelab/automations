@@ -709,12 +709,12 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "0f02ad2e7dba16b293cfe46c82cf8c74927ef43c1edd4a1bfeed279429f53556",
+      "behavior_sha256": "2f879f9e49809a5833be04e8a1a88e2dacbba42f259bf4f5ddc38951079a8770",
       "references": [
         "binary_sensor.rf_dinner_motion",
         "binary_sensor.rf_dinner_motion_two",
         "input_boolean.dining_room_sticky",
-        "light.dining_lamp_m",
+        "light.adining_lamp_m",
         "light.dining_lights_dimmer_l",
         "light.turn_off",
         "script.notify_mqtt_log",
@@ -723,7 +723,11 @@
         "switch.turn_off"
       ],
       "imported_behavior_sha256": "2e710cffb943aa8c788b0359168df859c4aabf30b7e76d80fc88363928479d32",
-      "behavior_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
+      "behavior_change": {
+        "date": "2026-09-24",
+        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+        "previous_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
+      }
     },
     {
       "order": 32,
@@ -782,13 +786,13 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "ffc4b6bf384da9530bf845a0da24ce115d384e8356791c4edc04b0cfd8018a54",
+      "behavior_sha256": "b2f2f07df9a2517fb558447b90eb080bc91b2982bfed132f3e7452ecc2223635",
       "references": [
         "binary_sensor.rf_dinner_motion",
         "binary_sensor.rf_dinner_motion_two",
         "input_boolean.dining_room_sticky",
         "light.arc_lamp_m",
-        "light.dining_lamp_m",
+        "light.adining_lamp_m",
         "light.turn_on",
         "script.notify_mqtt_log",
         "sun.sun",
@@ -796,7 +800,11 @@
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "614f8816247fd14abce3c770d2bfe5976616f0c654259492d58682a1ee7cbc93",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": {
+        "date": "2026-09-24",
+        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+        "previous_change": "2026-09-22 runtime resilience audit"
+      }
     },
     {
       "order": 34,
@@ -1758,13 +1766,18 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "96900fc2831d12116487e1ba8a82f49ef7346367504ac323dc057336720b513c",
+      "behavior_sha256": "44c9e42216e4a113c5271462212aaff9d00c44b6df100377d31fa8cd99697054",
       "references": [
         "binary_sensor.rf_mishka_motion",
         "input_boolean.mishka_room_sticky",
-        "light.hall_2_m_l_l",
+        "light.hall_2_m",
         "light.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "96900fc2831d12116487e1ba8a82f49ef7346367504ac323dc057336720b513c",
+      "behavior_change": {
+        "date": "2026-09-24",
+        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+      }
     },
     {
       "order": 69,
@@ -1784,7 +1797,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "27338414c6dc134e1a8c4e38637fa1c60efd496162cbbec70c345aa1c7276055",
+      "behavior_sha256": "e0b50b8312b958bf7bb09dfc2fc7eca469de99a9619ee628ad59843f9a90bfb3",
       "references": [
         "input_boolean.bathroom_sticky",
         "input_boolean.bedroom_sticky",
@@ -1793,10 +1806,15 @@
         "input_boolean.kitchen_sticky",
         "input_boolean.living_room_sticky",
         "input_boolean.lobby_sticky",
-        "input_boolean.mishka_sticky",
+        "input_boolean.mishka_room_sticky",
         "input_boolean.porch_sticky",
         "input_boolean.turn_off"
-      ]
+      ],
+      "imported_behavior_sha256": "27338414c6dc134e1a8c4e38637fa1c60efd496162cbbec70c345aa1c7276055",
+      "behavior_change": {
+        "date": "2026-09-24",
+        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+      }
     },
     {
       "order": 70,
@@ -1817,7 +1835,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "ab7cc89ebaed073b612291801bfc01d7619b7ee0c8565b310ae39c0d2336e8d6",
+      "behavior_sha256": "7ad40666640c95f06be1002fcf84980ea1b9e0022d4f4faf071263bb94c8d7cf",
       "references": [
         "attributes.friendly_name",
         "binary_sensor.postbox",
@@ -1833,7 +1851,7 @@
         "binary_sensor.rf_porch_one_motion",
         "binary_sensor.rf_porch_two_motion",
         "binary_sensor.rf_restroom_one_motion",
-        "binary_sensor.rf_studio_bathroom_motion",
+        "binary_sensor.studio_bathroom_motion",
         "binary_sensor.rf_studio_motion",
         "binary_sensor.rf_tea_motion",
         "input_boolean.notifications_off",
@@ -1846,7 +1864,11 @@
         "trigger.to_state"
       ],
       "imported_behavior_sha256": "a1efd78e37b2faaa133f97257ae4cdc615be941b5e8f8525ae1a0601d1ea841d",
-      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule.; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel."
+      "behavior_change": {
+        "date": "2026-09-24",
+        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+        "previous_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule.; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel."
+      }
     },
     {
       "order": 71,
@@ -1935,7 +1957,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "27f40891a35eb2eeb33f2f8dda8ab96031468efae7af5b2d7d104f24b5f0eeb4",
+      "behavior_sha256": "00f84cad5de6a5090ddd8cf354935c00d332463778ec58692e60477b8b699594",
       "references": [
         "light.50w_l",
         "light.arc_lamp",
@@ -1974,11 +1996,15 @@
         "switch.living_room_light_l",
         "switch.mishka_bedroom_desk_lamp_l",
         "switch.stage_led_l",
-        "switch.studio_wall_lamp",
-        "switch.tiny_garland_ll",
+        "switch.studiowalllamp_studio_wall_lamp",
         "switch.turn_off",
         "switch.tv_backlight_l"
-      ]
+      ],
+      "imported_behavior_sha256": "27f40891a35eb2eeb33f2f8dda8ab96031468efae7af5b2d7d104f24b5f0eeb4",
+      "behavior_change": {
+        "date": "2026-09-24",
+        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+      }
     },
     {
       "order": 75,
@@ -1998,7 +2024,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "7fbd1558dcd423d768f0964ebfa72a3e4860bb4863b2d9116726933982601de1",
+      "behavior_sha256": "a9368dd48955fe78c7b44ba64ad16e156371ea6408759d654efe1480f878dd12",
       "references": [
         "light.50w_l",
         "light.backdoor_porch",
@@ -2023,9 +2049,14 @@
         "switch.50w_ll",
         "switch.dining_wall_light_2",
         "switch.mishka_bedroom_desk_lamp_l",
-        "switch.studio_wall_lamp",
+        "switch.studiowalllamp_studio_wall_lamp",
         "switch.turn_off"
-      ]
+      ],
+      "imported_behavior_sha256": "7fbd1558dcd423d768f0964ebfa72a3e4860bb4863b2d9116726933982601de1",
+      "behavior_change": {
+        "date": "2026-09-24",
+        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+      }
     },
     {
       "order": 76,
@@ -2340,7 +2371,7 @@
         "action",
         "mode"
       ],
-      "behavior_sha256": "634bc9ed6f3b40602c3a3a5ae44a26539a415c76c2321a143cc88210caf0457f",
+      "behavior_sha256": "a00caaced72415aa025390acd606b3fd8bd00cc3802ba0fd9c823ff3ce1b4774",
       "references": [
         "input_boolean.modern_self_consuming",
         "light.dining_lights_dimmer_l",
@@ -2355,11 +2386,15 @@
         "switch.inewswitch",
         "switch.living_room_light_l",
         "switch.playpen",
-        "switch.studio_wall_lamp",
+        "switch.studiowalllamp_studio_wall_lamp",
         "switch.workdesk"
       ],
       "imported_behavior_sha256": "6b299089446f3d173d6b76eb3ad5ca9be4119f3983c69f9af5ea3e8ee93010e2",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": {
+        "date": "2026-09-24",
+        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+        "previous_change": "2026-09-22 runtime resilience audit"
+      }
     },
     {
       "order": 86,
@@ -3132,16 +3167,20 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "f91689b2ffff7f5dadb305fd7da97789a90f7146f2ad1b01dcfd934b4b42f686",
+      "behavior_sha256": "106eb97a59b8f4b3c4adad01da2999b105f6239001a29aacc9a9d89a6fc83e86",
       "references": [
         "binary_sensor.rf_studio_motion",
         "input_boolean.studio_sticky",
         "sun.sun",
-        "switch.studio_wall_lamp",
+        "switch.studiowalllamp_studio_wall_lamp",
         "switch.turn_off"
       ],
       "imported_behavior_sha256": "6cbf827f3a6c0b3669d7341f6403dff591dd689b444d605c5dab2e7e8605c95a",
-      "behavior_change": "2026-09-22 motion-light availability recovery"
+      "behavior_change": {
+        "date": "2026-09-24",
+        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+        "previous_change": "2026-09-22 motion-light availability recovery"
+      }
     },
     {
       "order": 111,
@@ -3164,14 +3203,19 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "cb6bfcb3f6622646359db99a73e9b6a82e383bb1dac8ded4c33f1f9bc3829ba7",
+      "behavior_sha256": "2c50ccef1bfc79b579b1de740ef52769551c30557228dea858d14c675810f7a8",
       "references": [
         "binary_sensor.rf_studio_motion",
         "input_boolean.studio_sticky",
         "sun.sun",
-        "switch.studio_wall_lamp",
+        "switch.studiowalllamp_studio_wall_lamp",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "cb6bfcb3f6622646359db99a73e9b6a82e383bb1dac8ded4c33f1f9bc3829ba7",
+      "behavior_change": {
+        "date": "2026-09-24",
+        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+      }
     },
     {
       "order": 112,
@@ -3191,7 +3235,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "615ff2d06e550386fa51fffce924f0b0e453cd1617a087aa51ebcf7c8720ddd5",
+      "behavior_sha256": "d4f4c1136440f9010ccc735c354d9e595fe3f9bb2ad84a9a64269027499fdabb",
       "references": [
         "light.50w_l",
         "light.bathroom_two_light_l",
@@ -3224,11 +3268,14 @@
         "switch.range_hood_l",
         "switch.sockets_behind_fireplace_3_l",
         "switch.stage_led_l",
-        "switch.tiny_garland_ll",
         "switch.tv_backlight_l"
       ],
       "imported_behavior_sha256": "3f605d602119655411ec1c9ab9f03f55a2ab98f1bb022df0113d7311c984a2c8",
-      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
+      "behavior_change": {
+        "date": "2026-09-24",
+        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+        "previous_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
+      }
     },
     {
       "order": 113,

@@ -16,7 +16,7 @@
     state: 'off'
   actions:
   - service: switch.turn_on
-    entity_id: switch.studio_wall_lamp
+    entity_id: switch.studiowalllamp_studio_wall_lamp
   mode: single
   trace:
     stored_traces: 5

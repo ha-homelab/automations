@@ -19,7 +19,7 @@
     - binary_sensor.rf_dinner_two_motion
     - binary_sensor.rf_studio_motion
     - binary_sensor.rf_restroom_one_motion
-    - binary_sensor.rf_studio_bathroom_motion
+    - binary_sensor.studio_bathroom_motion
     - binary_sensor.rf_mishka_motion
     - binary_sensor.rf_porch_one_motion
     - binary_sensor.rf_porch_two_motion

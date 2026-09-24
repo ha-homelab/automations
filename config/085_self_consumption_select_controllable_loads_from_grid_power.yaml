@@ -17,7 +17,7 @@
         200 | float }}'
       watt_map: "{\n  \"switch.inewswitch\": 750,\n  \"switch.playpen\": 450,\n  \"switch.workdesk\": 235,\n  \"\
         switch.bath_fan_1st_floor\": 60,\n  \"light.dining_lights_dimmer_l\": 90,\n  \"switch.living_room_light_l\"\
-        : 90,\n  \"switch.studio_wall_lamp\": 35,\n  \"switch.dining_wall_light_2\": 20,\n  \"light.garage\": 55,\n\
+        : 90,\n  \"switch.studiowalllamp_studio_wall_lamp\": 35,\n  \"switch.dining_wall_light_2\": 20,\n  \"light.garage\": 55,\n\
         \  \"light.garage_beam_light\": 108,\n  \"light.led_under_cabinet_2_l\": 35\n}\n"
       md: '{{ ''turn_off'' if sensor_val >= 0 else ''turn_on'' }}'
   - service: python_script.select_devices
