@@ -868,7 +868,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "484782b883017bd9386d701f19705057b94a68117952d37ed19402a172e299b6",
+      "behavior_sha256": "f1f07beed5300fb4eeb336f73de9f5672f8f486c9a04f43ee301a0894a31d9dc",
       "references": [
         "binary_sensor.rf_dinner_motion",
         "binary_sensor.rf_dinner_two_motion",
@@ -882,7 +882,7 @@
         "trigger.to_state"
       ],
       "imported_behavior_sha256": "abcf6dd191cf93361bb369fe63835123d23db394506f0cbe24673d787508f848",
-      "behavior_change": "2026-09-22 runtime resilience audit; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel."
+      "behavior_change": "2026-09-22 runtime resilience audit; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
     },
     {
       "order": 35,
@@ -1513,7 +1513,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "3efaf78b87ab5f3b738df540a47fc88520fb2ddc19a32594d39a0e4b8f690684",
+      "behavior_sha256": "fd4ea17fdb656770a80a4ba7ba65f30f7c8e09353a63895419d07321d51fe282",
       "references": [
         "binary_sensor.rf_living_one_motion",
         "input_boolean.living_room_sticky",
@@ -1525,7 +1525,7 @@
         "trigger.to_state"
       ],
       "imported_behavior_sha256": "3ec1142cd6ae7938b4f2febb74dd2feec7a813e16102e0cd6a4e4481d5be7166",
-      "behavior_change": "; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel."
+      "behavior_change": "; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
     },
     {
       "order": 56,
@@ -1548,7 +1548,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "60cc9685c35eb0b9981c645245b343b6776588810fcc2e598016ddbac15fa4fc",
+      "behavior_sha256": "191aead166d25fcaab1d9ba2fa33755deed78e08f0c4be01be41d87e4ad44b4f",
       "references": [
         "input_boolean.living_room_sticky",
         "light.arc_lamp",
@@ -1558,7 +1558,7 @@
         "trigger.to_state"
       ],
       "imported_behavior_sha256": "8dfcfc87ef881ecdef2a101121d61c170bf3d0c2c1d382103345133f55801bd6",
-      "behavior_change": "; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel."
+      "behavior_change": "; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
     },
     {
       "order": 57,
@@ -1581,7 +1581,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "12c63fa7287ec432d34c465c3b1860285659c7a5987973441cc1ffb7f9e331ef",
+      "behavior_sha256": "b147d8bf879532f0b82a7166687c782c19113765b8f4a3a3ee91ecb087869891",
       "references": [
         "binary_sensor.rf_living_one_motion",
         "input_boolean.living_room_sticky",
@@ -1591,7 +1591,7 @@
         "switch.tv_l"
       ],
       "imported_behavior_sha256": "df71bc56e8c2edd48c34d3586182cdb5b8880b13d69c39e0353d25d59a3f5a9d",
-      "behavior_change": "2026-09-22 motion-light availability recovery; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel."
+      "behavior_change": "2026-09-22 motion-light availability recovery; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
     },
     {
       "order": 60,
@@ -1614,7 +1614,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "f6d0d64c6c2e6087c5154dc4d6f70944d21cc933daca3b939cf05b9bb078df11",
+      "behavior_sha256": "db09c9fb7a0fdea55e94a7566868976aa557124c016384f31f66dbdece653d2b",
       "references": [
         "binary_sensor.rf_living_one_motion",
         "input_boolean.living_room_sticky",
@@ -1625,7 +1625,7 @@
         "trigger.to_state"
       ],
       "imported_behavior_sha256": "00efd037a20124b2e0ab6a7d2dd961b1665556f846529afb012a41a8d86be97e",
-      "behavior_change": "; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel."
+      "behavior_change": "; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
     },
     {
       "order": 63,
@@ -3219,7 +3219,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "ccd73b6e88418fa07f0fd1ea7388acc5320af0bf27b099b528ba12f14fa69eab",
+      "behavior_sha256": "615ff2d06e550386fa51fffce924f0b0e453cd1617a087aa51ebcf7c8720ddd5",
       "references": [
         "light.50w_l",
         "light.bathroom_two_light_l",
@@ -3257,7 +3257,7 @@
         "switch.tv_l"
       ],
       "imported_behavior_sha256": "3f605d602119655411ec1c9ab9f03f55a2ab98f1bb022df0113d7311c984a2c8",
-      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule."
+      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
     },
     {
       "order": 113,
