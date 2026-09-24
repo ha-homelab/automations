@@ -20,7 +20,7 @@
         - binary_sensor.rf_dinner_two_motion
       target_entities:
       - switch.dining_wall_light_2
-      - light.dining_lamp_m
+      - light.adining_lamp_m
       - light.dining_lights_dimmer_l
       guards:
       - condition: template
