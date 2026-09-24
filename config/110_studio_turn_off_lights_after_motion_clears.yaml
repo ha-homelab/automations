@@ -17,7 +17,7 @@
         for:
           minutes: 2
       target_entities:
-      - switch.studio_wall_lamp
+      - switch.studiowalllamp_studio_wall_lamp
       guards:
       - condition: template
         value_template: '{{ state_attr("sun.sun", "elevation") < 0.20 }}'
