@@ -73,3 +73,12 @@ Deploying these files does not require restarting the Home Assistant pod. Config
 5. Never commit tokens, passwords, `secrets.yaml`, `.storage`, or raw backups, even though this repository is private.
 
 See [KNOWN-BASELINE.md](KNOWN-BASELINE.md) for inherited behavior and the boundary of the initial migration.
+
+## Camera snapshot recovery
+
+Camera callers now delegate to the root `script.capture_camera_alert` helper,
+which validates a fresh JPEG before replacing the saved image and rotating
+history. Deploy the matching root package/helper with these callers. Existing
+notification guards, destinations and stable entity IDs are retained. See the
+[root runbook](https://github.com/ha-homelab/home-assistant/blob/main/docs/camera-snapshot-recovery.md)
+for bootstrap history, source migration, tests and rollback.

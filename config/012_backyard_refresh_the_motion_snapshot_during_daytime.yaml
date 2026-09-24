@@ -12,10 +12,9 @@
     before: '23:20:00'
     condition: time
   actions:
-  - data:
-      entity_id: camera.backyard_camera
-      filename: /config/www/backyard_camera_alert.jpg
-    service: camera.snapshot
+  - action: script.capture_camera_alert
+    data:
+      camera_key: backyard
   mode: single
   trace:
     stored_traces: 5
