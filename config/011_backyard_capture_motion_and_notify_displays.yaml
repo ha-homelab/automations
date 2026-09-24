@@ -12,11 +12,9 @@
     entity_id: input_boolean.notifications_off
     state: 'off'
   actions:
-  - service: shell_command.backyard_camera_alert_copy
-  - data:
-      entity_id: camera.backyard_camera
-      filename: /config/www/backyard_camera_alert.jpg
-    service: camera.snapshot
+  - action: script.capture_camera_alert
+    data:
+      camera_key: backyard
   - action: script.notify_optional
     data:
       notify_service: notify.roomba

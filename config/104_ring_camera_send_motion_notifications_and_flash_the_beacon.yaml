@@ -17,10 +17,9 @@
   - condition: template
     value_template: '{{ trigger.payload_json[''name''] == ''Ring'' }}'
   actions:
-  - data:
-      entity_id: camera.ring
-      filename: /config/www/ring_camera_alert.jpg
-    service: camera.snapshot
+  - action: script.capture_camera_alert
+    data:
+      camera_key: ring
   - action: script.notify_optional
     data:
       notify_service: html5.send_message
@@ -30,7 +29,7 @@
         icon: /local/ring_camera_alert.jpg?{{ as_timestamp(now()) }}
         image: /local/ring_camera_alert.jpg?{{ as_timestamp(now()) }}
         data:
-          url: /api/camera_proxy_stream/camera.ring?token={{ state_attr('camera.ring','access_token') }}
+          url: /local/ring_camera_alert.jpg?{{ as_timestamp(now()) }}
   mode: single
   trace:
     stored_traces: 5
