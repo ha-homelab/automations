@@ -12,11 +12,9 @@
     entity_id: input_boolean.notifications_off
     state: 'off'
   actions:
-  - service: shell_command.backdoor_camera_alert_copy
-  - data:
-      entity_id: camera.backdoor_camera
-      filename: /config/www/backdoor_camera_alert.jpg
-    service: camera.snapshot
+  - action: script.capture_camera_alert
+    data:
+      camera_key: backdoor
   - action: script.notify_optional
     data:
       notify_service: notify.roomba

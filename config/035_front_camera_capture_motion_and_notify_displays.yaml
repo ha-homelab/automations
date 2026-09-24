@@ -7,11 +7,9 @@
   - platform: mqtt
     topic: kios/front
   actions:
-  - service: shell_command.front_camera_alert_copy
-  - data:
-      entity_id: camera.front_camera
-      filename: /config/www/front_camera_alert.jpg
-    service: camera.snapshot
+  - action: script.capture_camera_alert
+    data:
+      camera_key: front
   - action: script.notify_optional
     data:
       notify_service: notify.roomba
