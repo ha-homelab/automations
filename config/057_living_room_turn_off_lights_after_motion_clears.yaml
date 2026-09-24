@@ -19,9 +19,6 @@
       target_entities:
       - light.arc_lamp
       guards:
-      - condition: state
-        entity_id: switch.tv_l
-        state: 'off'
       - condition: template
         value_template: '{{ state_attr("sun.sun", "elevation") < 0.20 }}'
       - condition: state
