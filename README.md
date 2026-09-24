@@ -6,10 +6,11 @@ The owner retired 11 obsolete rules on 2026-09-22: five guest-indicator rules,
 five legacy Tuya device/quiet-mode rules, and the unused battery-discharge capture.
 Their original identities and reasons remain in `retired_automations` in the
 migration manifest. The validator requires the complete original inventory to
-be accounted for and rejects undeclared deletion or identity reuse. Retained
-lighting rules preserve their TV-state guards using `switch.tv_l`, matched to
-the same physical Tuya device and channel. Four retired motion sensors are
-removed from the remaining bathroom and notification rules.
+be accounted for and rejects undeclared deletion or identity reuse. Four retired
+motion sensors are removed from the remaining bathroom and notification rules.
+On 2026-09-23 the owner also retired `switch.tv_l`: five lighting rules now run
+independently of TV power, retaining their motion triggers, timeouts, solar checks
+and manual overrides. Switch notifications no longer watch the retired TV.
 
 The initial migration preserves every trigger, condition, action, delay, template, target, execution limit, and configured initial state. Existing notification text is retained because it is part of the running behavior.
 

@@ -14,9 +14,6 @@
     entity_id: light.arc_lamp
     state: 'off'
   - condition: state
-    entity_id: switch.tv_l
-    state: 'on'
-  - condition: state
     entity_id: input_boolean.living_room_sticky
     state: 'off'
   actions:
