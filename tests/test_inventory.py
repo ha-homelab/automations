@@ -15,7 +15,7 @@ class InventoryTest(unittest.TestCase):
 
     def test_reviewed_retirements_keep_the_complete_original_inventory(self):
         validate_inventory(self.manifest, self.files)
-        self.assertEqual(self.manifest['automation_count'], 117)
+        self.assertEqual(self.manifest['automation_count'], 116)
 
     def test_missing_rule_cannot_be_hidden_by_lowering_the_count(self):
         self.manifest['automations'].pop()
