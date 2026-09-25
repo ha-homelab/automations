@@ -13,10 +13,6 @@
     - service: light.turn_off
       entity_id: light.hall_2_m
     - service: light.turn_off
-      entity_id: light.arc_lamp
-    - service: light.turn_off
-      entity_id: light.black_lamp
-    - service: light.turn_off
       entity_id: light.led_under_cabinet_2_l
     - service: light.turn_off
       entity_id: light.led_under_cabinet_l
@@ -46,8 +42,6 @@
       entity_id: light.garage_two
     - service: light.turn_off
       entity_id: light.garage_three
-    - service: light.turn_off
-      entity_id: light.arc_lamp2
     - service: light.turn_off
       entity_id: light.backdoor_porch
     - service: light.turn_off
