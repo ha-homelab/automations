@@ -1,6 +1,6 @@
 # Home Assistant automations
 
-The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **117 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
+The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **116 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
 
 The owner retired 11 obsolete rules on 2026-09-22: five guest-indicator rules,
 five legacy Tuya device/quiet-mode rules, and the unused battery-discharge capture.
@@ -17,6 +17,10 @@ The initial migration preserves every trigger, condition, action, delay, templat
 On 2026-09-24 the owner retired the unused Backyard camera. Its two motion
 snapshot/notification rules are removed; their identities and retirement reason
 remain in the migration inventory.
+
+On 2026-09-24 the owner also retired the Blink-based early curtain-closing
+exception. The ordinary evening solar thresholds, morning schedules, and
+`input_boolean.curtains_sticky` manual override remain unchanged.
 
 ## Layout
 
