@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_home_assistant_version": "2026.9.1",
-  "automation_count": 114,
+  "automation_count": 106,
   "preserved_existing_ids": 4,
   "automations": [
     {
@@ -624,41 +624,6 @@
       ]
     },
     {
-      "order": 30,
-      "file": "config/030_dining_room_dim_living_room_lights_after_motion_clears.yaml",
-      "source_file": "automations/dinning_motion_dim_living.yaml",
-      "source_index": 0,
-      "previous_alias": "Dinning Motion dim living",
-      "alias": "Dining room: Dim living-room lights after motion clears",
-      "entity_id": "automation.dinning_motion_dim_living",
-      "previous_id": null,
-      "id": "ha_homelab_dining_room_dim_living_room_lights_after_motion_clears",
-      "previous_metadata": {
-        "alias": "Dinning Motion dim living",
-        "description": "Dinning Motion dim living"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "71f4971cb56238e9a109ffb457e43013e1b75e3bce6d340c45e031c5921a5bd8",
-      "references": [
-        "binary_sensor.rf_dinner_motion",
-        "binary_sensor.rf_dinner_motion_two",
-        "binary_sensor.rf_lobby_motion",
-        "input_boolean.living_room_sticky",
-        "light.arc_lamp",
-        "light.dinning_wall_one",
-        "light.turn_on",
-        "sun.sun"
-      ],
-      "imported_behavior_sha256": "dc9f7f0f0af23c1b96fab346ecbeee103a9a8cfb59a8faefa9d7e3fb5658c9d5",
-      "behavior_change": "2026-09-22 runtime resilience audit"
-    },
-    {
       "order": 31,
       "file": "config/031_dining_room_turn_off_lights_after_motion_clears.yaml",
       "source_file": "automations/dinning_motion_off.yaml",
@@ -700,42 +665,6 @@
       }
     },
     {
-      "order": 32,
-      "file": "config/032_dining_room_turn_off_living_room_lights_after_motion_clears.yaml",
-      "source_file": "automations/dinning_motion_off_living.yaml",
-      "source_index": 0,
-      "previous_alias": "Dinning Motion off living",
-      "alias": "Dining room: Turn off living-room lights after motion clears",
-      "entity_id": "automation.dinning_motion_off_living",
-      "previous_id": null,
-      "id": "ha_homelab_dining_room_turn_off_living_room_lights_after_motion_clears",
-      "previous_metadata": {
-        "alias": "Dinning Motion off living",
-        "description": "Dinning Motion off living"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "321ed1071d82fbe7bfee19facc7067a31db4a8b54f549b83c2e099b4c70187b2",
-      "references": [
-        "binary_sensor.rf_dinner_motion",
-        "binary_sensor.rf_dinner_motion_two",
-        "binary_sensor.rf_lobby_motion",
-        "input_boolean.living_room_sticky",
-        "light.arc_lamp",
-        "light.black_lamp",
-        "light.dinning_wall_one",
-        "light.turn_off",
-        "sun.sun"
-      ],
-      "imported_behavior_sha256": "6ddc103b91a20751ec88ba6f0d71668f472fc8c082a7f4966dc36ff3d9d892fa",
-      "behavior_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
-    },
-    {
       "order": 33,
       "file": "config/033_dining_room_turn_on_lights_after_motion.yaml",
       "source_file": "automations/dinning_motion_triggered.yaml",
@@ -775,42 +704,6 @@
         "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
         "previous_change": "2026-09-22 runtime resilience audit"
       }
-    },
-    {
-      "order": 34,
-      "file": "config/034_dining_room_turn_on_living_room_lights_after_motion.yaml",
-      "source_file": "automations/dinning_motion_triggered_living.yaml",
-      "source_index": 0,
-      "previous_alias": "Dinning Motion triggered living",
-      "alias": "Dining room: Turn on living-room lights after motion",
-      "entity_id": "automation.dinning_motion_triggered_living",
-      "previous_id": null,
-      "id": "ha_homelab_dining_room_turn_on_living_room_lights_after_motion",
-      "previous_metadata": {
-        "alias": "Dinning Motion triggered living",
-        "description": "Dinning Motion triggered living"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "f1f07beed5300fb4eeb336f73de9f5672f8f486c9a04f43ee301a0894a31d9dc",
-      "references": [
-        "binary_sensor.rf_dinner_motion",
-        "binary_sensor.rf_dinner_two_motion",
-        "binary_sensor.rf_lobby_motion",
-        "input_boolean.living_room_sticky",
-        "light.arc_lamp",
-        "light.dinning_wall_one",
-        "light.turn_on",
-        "sun.sun",
-        "trigger.to_state"
-      ],
-      "imported_behavior_sha256": "abcf6dd191cf93361bb369fe63835123d23db394506f0cbe24673d787508f848",
-      "behavior_change": "2026-09-22 runtime resilience audit; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
     },
     {
       "order": 35,
@@ -1450,137 +1343,6 @@
       }
     },
     {
-      "order": 55,
-      "file": "config/055_living_room_dim_lights_after_motion_clears.yaml",
-      "source_file": "automations/living_motion_dim.yaml",
-      "source_index": 0,
-      "previous_alias": "Living Motion dim",
-      "alias": "Living room: Dim lights after motion clears",
-      "entity_id": "automation.living_motion_dim",
-      "previous_id": null,
-      "id": "ha_homelab_living_room_dim_lights_after_motion_clears",
-      "previous_metadata": {
-        "alias": "Living Motion dim",
-        "description": "Living Motion dim"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "fd4ea17fdb656770a80a4ba7ba65f30f7c8e09353a63895419d07321d51fe282",
-      "references": [
-        "binary_sensor.rf_living_one_motion",
-        "input_boolean.living_room_sticky",
-        "light.arc_lamp",
-        "light.purple_lamp",
-        "light.turn_on",
-        "sun.sun",
-        "trigger.to_state"
-      ],
-      "imported_behavior_sha256": "3ec1142cd6ae7938b4f2febb74dd2feec7a813e16102e0cd6a4e4481d5be7166",
-      "behavior_change": "; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
-    },
-    {
-      "order": 56,
-      "file": "config/056_living_room_apply_evening_lighting_after_motion.yaml",
-      "source_file": "automations/living_motion_evening.yaml",
-      "source_index": 0,
-      "previous_alias": "Living Motion evening",
-      "alias": "Living room: Apply evening lighting after motion",
-      "entity_id": "automation.living_motion_evening",
-      "previous_id": null,
-      "id": "ha_homelab_living_room_apply_evening_lighting_after_motion",
-      "previous_metadata": {
-        "alias": "Living Motion evening",
-        "description": "Living Motion evening"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "191aead166d25fcaab1d9ba2fa33755deed78e08f0c4be01be41d87e4ad44b4f",
-      "references": [
-        "input_boolean.living_room_sticky",
-        "light.arc_lamp",
-        "light.turn_on",
-        "sun.sun",
-        "trigger.to_state"
-      ],
-      "imported_behavior_sha256": "8dfcfc87ef881ecdef2a101121d61c170bf3d0c2c1d382103345133f55801bd6",
-      "behavior_change": "; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
-    },
-    {
-      "order": 57,
-      "file": "config/057_living_room_turn_off_lights_after_motion_clears.yaml",
-      "source_file": "automations/living_motion_off.yaml",
-      "source_index": 0,
-      "previous_alias": "Living Motion off",
-      "alias": "Living room: Turn off lights after motion clears",
-      "entity_id": "automation.living_motion_off",
-      "previous_id": null,
-      "id": "ha_homelab_living_room_turn_off_lights_after_motion_clears",
-      "previous_metadata": {
-        "alias": "Living Motion off",
-        "description": "Living Motion off"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "b147d8bf879532f0b82a7166687c782c19113765b8f4a3a3ee91ecb087869891",
-      "references": [
-        "binary_sensor.rf_living_one_motion",
-        "input_boolean.living_room_sticky",
-        "light.arc_lamp",
-        "motion_light_off.yaml",
-        "sun.sun"
-      ],
-      "imported_behavior_sha256": "df71bc56e8c2edd48c34d3586182cdb5b8880b13d69c39e0353d25d59a3f5a9d",
-      "behavior_change": "2026-09-22 motion-light availability recovery; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
-    },
-    {
-      "order": 60,
-      "file": "config/060_living_room_turn_on_lights_after_motion.yaml",
-      "source_file": "automations/living_motion_triggered.yaml",
-      "source_index": 0,
-      "previous_alias": "Living Motion triggered",
-      "alias": "Living room: Turn on lights after motion",
-      "entity_id": "automation.living_motion_triggered",
-      "previous_id": null,
-      "id": "ha_homelab_living_room_turn_on_lights_after_motion",
-      "previous_metadata": {
-        "alias": "Living Motion triggered",
-        "description": "Living Motion triggered"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "db09c9fb7a0fdea55e94a7566868976aa557124c016384f31f66dbdece653d2b",
-      "references": [
-        "binary_sensor.rf_living_one_motion",
-        "input_boolean.living_room_sticky",
-        "light.arc_lamp",
-        "light.turn_on",
-        "sun.sun",
-        "trigger.to_state"
-      ],
-      "imported_behavior_sha256": "00efd037a20124b2e0ab6a7d2dd961b1665556f846529afb012a41a8d86be97e",
-      "behavior_change": "; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
-    },
-    {
       "order": 63,
       "file": "config/063_lobby_turn_off_lights_after_motion_clears.yaml",
       "source_file": "automations/lobby_motion_off.yaml",
@@ -1877,11 +1639,9 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "00f84cad5de6a5090ddd8cf354935c00d332463778ec58692e60477b8b699594",
+      "behavior_sha256": "bcb39d560d0acb1ed169bf566d2e219953d92542e11e0769a74177a793ca919e",
       "references": [
         "light.50w_l",
-        "light.arc_lamp",
-        "light.arc_lamp2",
         "light.backdoor_porch",
         "light.balcony",
         "light.bathroom_mirror_light",
@@ -1892,7 +1652,6 @@
         "light.bedroom_one",
         "light.bedroom_three",
         "light.bedroom_two",
-        "light.black_lamp",
         "light.dining_lights_dimmer_l",
         "light.fireplace_led_ll",
         "light.garage_one",
@@ -1922,8 +1681,12 @@
       ],
       "imported_behavior_sha256": "27f40891a35eb2eeb33f2f8dda8ab96031468efae7af5b2d7d104f24b5f0eeb4",
       "behavior_change": {
-        "date": "2026-09-24",
-        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+        "date": "2026-09-25",
+        "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+        "previous_change": {
+          "date": "2026-09-24",
+          "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+        }
       }
     },
     {
@@ -1944,7 +1707,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "a9368dd48955fe78c7b44ba64ad16e156371ea6408759d654efe1480f878dd12",
+      "behavior_sha256": "da1cc85717d9420a268ab6076497c8238f607eb85a04ad8122f5167e4f0087a2",
       "references": [
         "light.50w_l",
         "light.backdoor_porch",
@@ -1956,7 +1719,6 @@
         "light.bedroom_one",
         "light.bedroom_three",
         "light.bedroom_two",
-        "light.black_lamp",
         "light.dining_lights_dimmer_l",
         "light.hall_1_m",
         "light.hall_2_m",
@@ -1974,8 +1736,12 @@
       ],
       "imported_behavior_sha256": "7fbd1558dcd423d768f0964ebfa72a3e4860bb4863b2d9116726933982601de1",
       "behavior_change": {
-        "date": "2026-09-24",
-        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+        "date": "2026-09-25",
+        "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+        "previous_change": {
+          "date": "2026-09-24",
+          "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+        }
       }
     },
     {
@@ -2024,13 +1790,20 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "fd90416b354769bb0e5d19aa76ffafc648e732bcaf30d1e2c0d98632f3e53ce1",
+      "behavior_sha256": "9a56750a81f368a566ee1b938211c5865a78c9490b2830e55e9697ca38e80573",
       "references": [
         "cover.living_curtains_l",
         "cover.living_light_curtains_l",
         "cover.open_cover",
-        "input_boolean.curtains_sticky"
-      ]
+        "input_boolean.curtains_sticky",
+        "switch.living_guard_1"
+      ],
+      "imported_behavior_sha256": "fd90416b354769bb0e5d19aa76ffafc648e732bcaf30d1e2c0d98632f3e53ce1",
+      "behavior_change": {
+        "date": "2026-09-25",
+        "reason": "Power Living guard 1 before the morning warm-up and independently wait for each motor; recheck manual override before opening.",
+        "previous_change": null
+      }
     },
     {
       "order": 78,
@@ -2983,36 +2756,6 @@
         "switch.heater_one",
         "switch.heater_two",
         "switch.turn_on"
-      ]
-    },
-    {
-      "order": 107,
-      "file": "config/107_fireplace_turn_off_devices_after_evening_inactivity.yaml",
-      "source_file": "automations/sonos_and_ghome_fireplace.yaml",
-      "source_index": 0,
-      "previous_alias": "Turn off fireplace when arc lamp is off and sun is below horizon",
-      "alias": "Fireplace: Turn off devices after evening inactivity",
-      "entity_id": "automation.turn_off_fireplace_when_arc_lamp_is_off_and_sun_is_below_horizon",
-      "previous_id": null,
-      "id": "ha_homelab_fireplace_turn_off_devices_after_evening_inactivity",
-      "previous_metadata": {
-        "alias": "Turn off fireplace when arc lamp is off and sun is below horizon"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "trigger",
-        "conditions",
-        "action"
-      ],
-      "behavior_sha256": "d31b493cdc372c96de22069471224436d1de347cbe3567403a42ac7dabd9773e",
-      "references": [
-        "input_boolean.living_room_sticky",
-        "light.arc_lamp",
-        "sun.sun",
-        "switch.dining_guard_2_dining_guard_2",
-        "switch.fireplace_switch",
-        "switch.living_guard2",
-        "switch.turn_off"
       ]
     },
     {
@@ -4037,6 +3780,235 @@
       }
     },
     {
+      "order": 30,
+      "file": "config/030_dining_room_dim_living_room_lights_after_motion_clears.yaml",
+      "source_file": "automations/dinning_motion_dim_living.yaml",
+      "source_index": 0,
+      "previous_alias": "Dinning Motion dim living",
+      "alias": "Dining room: Dim living-room lights after motion clears",
+      "entity_id": "automation.dinning_motion_dim_living",
+      "previous_id": null,
+      "id": "ha_homelab_dining_room_dim_living_room_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Dinning Motion dim living",
+        "description": "Dinning Motion dim living"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "71f4971cb56238e9a109ffb457e43013e1b75e3bce6d340c45e031c5921a5bd8",
+      "references": [
+        "binary_sensor.rf_dinner_motion",
+        "binary_sensor.rf_dinner_motion_two",
+        "binary_sensor.rf_lobby_motion",
+        "input_boolean.living_room_sticky",
+        "light.arc_lamp",
+        "light.dinning_wall_one",
+        "light.turn_on",
+        "sun.sun"
+      ],
+      "imported_behavior_sha256": "dc9f7f0f0af23c1b96fab346ecbeee103a9a8cfb59a8faefa9d7e3fb5658c9d5",
+      "behavior_change": "2026-09-22 runtime resilience audit",
+      "retirement": {
+        "date": "2026-09-25",
+        "reason": "Owner retired the listed lights. Remove this rule because its only targets or required trigger/guard depend on the retired arc/purple/black lamps; do not broaden an old conditional rule by dropping its guard."
+      }
+    },
+    {
+      "order": 32,
+      "file": "config/032_dining_room_turn_off_living_room_lights_after_motion_clears.yaml",
+      "source_file": "automations/dinning_motion_off_living.yaml",
+      "source_index": 0,
+      "previous_alias": "Dinning Motion off living",
+      "alias": "Dining room: Turn off living-room lights after motion clears",
+      "entity_id": "automation.dinning_motion_off_living",
+      "previous_id": null,
+      "id": "ha_homelab_dining_room_turn_off_living_room_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Dinning Motion off living",
+        "description": "Dinning Motion off living"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "321ed1071d82fbe7bfee19facc7067a31db4a8b54f549b83c2e099b4c70187b2",
+      "references": [
+        "binary_sensor.rf_dinner_motion",
+        "binary_sensor.rf_dinner_motion_two",
+        "binary_sensor.rf_lobby_motion",
+        "input_boolean.living_room_sticky",
+        "light.arc_lamp",
+        "light.black_lamp",
+        "light.dinning_wall_one",
+        "light.turn_off",
+        "sun.sun"
+      ],
+      "imported_behavior_sha256": "6ddc103b91a20751ec88ba6f0d71668f472fc8c082a7f4966dc36ff3d9d892fa",
+      "behavior_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit",
+      "retirement": {
+        "date": "2026-09-25",
+        "reason": "Owner retired the listed lights. Remove this rule because its only targets or required trigger/guard depend on the retired arc/purple/black lamps; do not broaden an old conditional rule by dropping its guard."
+      }
+    },
+    {
+      "order": 34,
+      "file": "config/034_dining_room_turn_on_living_room_lights_after_motion.yaml",
+      "source_file": "automations/dinning_motion_triggered_living.yaml",
+      "source_index": 0,
+      "previous_alias": "Dinning Motion triggered living",
+      "alias": "Dining room: Turn on living-room lights after motion",
+      "entity_id": "automation.dinning_motion_triggered_living",
+      "previous_id": null,
+      "id": "ha_homelab_dining_room_turn_on_living_room_lights_after_motion",
+      "previous_metadata": {
+        "alias": "Dinning Motion triggered living",
+        "description": "Dinning Motion triggered living"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "f1f07beed5300fb4eeb336f73de9f5672f8f486c9a04f43ee301a0894a31d9dc",
+      "references": [
+        "binary_sensor.rf_dinner_motion",
+        "binary_sensor.rf_dinner_two_motion",
+        "binary_sensor.rf_lobby_motion",
+        "input_boolean.living_room_sticky",
+        "light.arc_lamp",
+        "light.dinning_wall_one",
+        "light.turn_on",
+        "sun.sun",
+        "trigger.to_state"
+      ],
+      "imported_behavior_sha256": "abcf6dd191cf93361bb369fe63835123d23db394506f0cbe24673d787508f848",
+      "behavior_change": "2026-09-22 runtime resilience audit; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions.",
+      "retirement": {
+        "date": "2026-09-25",
+        "reason": "Owner retired the listed lights. Remove this rule because its only targets or required trigger/guard depend on the retired arc/purple/black lamps; do not broaden an old conditional rule by dropping its guard."
+      }
+    },
+    {
+      "order": 55,
+      "file": "config/055_living_room_dim_lights_after_motion_clears.yaml",
+      "source_file": "automations/living_motion_dim.yaml",
+      "source_index": 0,
+      "previous_alias": "Living Motion dim",
+      "alias": "Living room: Dim lights after motion clears",
+      "entity_id": "automation.living_motion_dim",
+      "previous_id": null,
+      "id": "ha_homelab_living_room_dim_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Living Motion dim",
+        "description": "Living Motion dim"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "fd4ea17fdb656770a80a4ba7ba65f30f7c8e09353a63895419d07321d51fe282",
+      "references": [
+        "binary_sensor.rf_living_one_motion",
+        "input_boolean.living_room_sticky",
+        "light.arc_lamp",
+        "light.purple_lamp",
+        "light.turn_on",
+        "sun.sun",
+        "trigger.to_state"
+      ],
+      "imported_behavior_sha256": "3ec1142cd6ae7938b4f2febb74dd2feec7a813e16102e0cd6a4e4481d5be7166",
+      "behavior_change": "; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions.",
+      "retirement": {
+        "date": "2026-09-25",
+        "reason": "Owner retired the listed lights. Remove this rule because its only targets or required trigger/guard depend on the retired arc/purple/black lamps; do not broaden an old conditional rule by dropping its guard."
+      }
+    },
+    {
+      "order": 56,
+      "file": "config/056_living_room_apply_evening_lighting_after_motion.yaml",
+      "source_file": "automations/living_motion_evening.yaml",
+      "source_index": 0,
+      "previous_alias": "Living Motion evening",
+      "alias": "Living room: Apply evening lighting after motion",
+      "entity_id": "automation.living_motion_evening",
+      "previous_id": null,
+      "id": "ha_homelab_living_room_apply_evening_lighting_after_motion",
+      "previous_metadata": {
+        "alias": "Living Motion evening",
+        "description": "Living Motion evening"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "191aead166d25fcaab1d9ba2fa33755deed78e08f0c4be01be41d87e4ad44b4f",
+      "references": [
+        "input_boolean.living_room_sticky",
+        "light.arc_lamp",
+        "light.turn_on",
+        "sun.sun",
+        "trigger.to_state"
+      ],
+      "imported_behavior_sha256": "8dfcfc87ef881ecdef2a101121d61c170bf3d0c2c1d382103345133f55801bd6",
+      "behavior_change": "; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions.",
+      "retirement": {
+        "date": "2026-09-25",
+        "reason": "Owner retired the listed lights. Remove this rule because its only targets or required trigger/guard depend on the retired arc/purple/black lamps; do not broaden an old conditional rule by dropping its guard."
+      }
+    },
+    {
+      "order": 57,
+      "file": "config/057_living_room_turn_off_lights_after_motion_clears.yaml",
+      "source_file": "automations/living_motion_off.yaml",
+      "source_index": 0,
+      "previous_alias": "Living Motion off",
+      "alias": "Living room: Turn off lights after motion clears",
+      "entity_id": "automation.living_motion_off",
+      "previous_id": null,
+      "id": "ha_homelab_living_room_turn_off_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Living Motion off",
+        "description": "Living Motion off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "b147d8bf879532f0b82a7166687c782c19113765b8f4a3a3ee91ecb087869891",
+      "references": [
+        "binary_sensor.rf_living_one_motion",
+        "input_boolean.living_room_sticky",
+        "light.arc_lamp",
+        "motion_light_off.yaml",
+        "sun.sun"
+      ],
+      "imported_behavior_sha256": "df71bc56e8c2edd48c34d3586182cdb5b8880b13d69c39e0353d25d59a3f5a9d",
+      "behavior_change": "2026-09-22 motion-light availability recovery; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions.",
+      "retirement": {
+        "date": "2026-09-25",
+        "reason": "Owner retired the listed lights. Remove this rule because its only targets or required trigger/guard depend on the retired arc/purple/black lamps; do not broaden an old conditional rule by dropping its guard."
+      }
+    },
+    {
       "order": 58,
       "file": "config/058_living_room_turn_off_devices_after_motion_clears.yaml",
       "source_file": "automations/living_motion_off_devices.yaml",
@@ -4107,6 +4079,43 @@
       "retirement": {
         "date": "2026-09-22",
         "reason": "Owner retired missing cloud Tuya targets; no retained device action remains."
+      }
+    },
+    {
+      "order": 60,
+      "file": "config/060_living_room_turn_on_lights_after_motion.yaml",
+      "source_file": "automations/living_motion_triggered.yaml",
+      "source_index": 0,
+      "previous_alias": "Living Motion triggered",
+      "alias": "Living room: Turn on lights after motion",
+      "entity_id": "automation.living_motion_triggered",
+      "previous_id": null,
+      "id": "ha_homelab_living_room_turn_on_lights_after_motion",
+      "previous_metadata": {
+        "alias": "Living Motion triggered",
+        "description": "Living Motion triggered"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "db09c9fb7a0fdea55e94a7566868976aa557124c016384f31f66dbdece653d2b",
+      "references": [
+        "binary_sensor.rf_living_one_motion",
+        "input_boolean.living_room_sticky",
+        "light.arc_lamp",
+        "light.turn_on",
+        "sun.sun",
+        "trigger.to_state"
+      ],
+      "imported_behavior_sha256": "00efd037a20124b2e0ab6a7d2dd961b1665556f846529afb012a41a8d86be97e",
+      "behavior_change": "; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions.",
+      "retirement": {
+        "date": "2026-09-25",
+        "reason": "Owner retired the listed lights. Remove this rule because its only targets or required trigger/guard depend on the retired arc/purple/black lamps; do not broaden an old conditional rule by dropping its guard."
       }
     },
     {
@@ -4277,6 +4286,40 @@
       "retirement": {
         "date": "2026-09-22",
         "reason": "Owner retired missing cloud Tuya targets; no retained device action remains."
+      }
+    },
+    {
+      "order": 107,
+      "file": "config/107_fireplace_turn_off_devices_after_evening_inactivity.yaml",
+      "source_file": "automations/sonos_and_ghome_fireplace.yaml",
+      "source_index": 0,
+      "previous_alias": "Turn off fireplace when arc lamp is off and sun is below horizon",
+      "alias": "Fireplace: Turn off devices after evening inactivity",
+      "entity_id": "automation.turn_off_fireplace_when_arc_lamp_is_off_and_sun_is_below_horizon",
+      "previous_id": null,
+      "id": "ha_homelab_fireplace_turn_off_devices_after_evening_inactivity",
+      "previous_metadata": {
+        "alias": "Turn off fireplace when arc lamp is off and sun is below horizon"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "conditions",
+        "action"
+      ],
+      "behavior_sha256": "d31b493cdc372c96de22069471224436d1de347cbe3567403a42ac7dabd9773e",
+      "references": [
+        "input_boolean.living_room_sticky",
+        "light.arc_lamp",
+        "sun.sun",
+        "switch.dining_guard_2_dining_guard_2",
+        "switch.fireplace_switch",
+        "switch.living_guard2",
+        "switch.turn_off"
+      ],
+      "retirement": {
+        "date": "2026-09-25",
+        "reason": "Owner retired the listed lights. Remove this rule because its only targets or required trigger/guard depend on the retired arc/purple/black lamps; do not broaden an old conditional rule by dropping its guard."
       }
     },
     {
