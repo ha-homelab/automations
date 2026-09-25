@@ -2,13 +2,10 @@
 # Stable entity: automation.table_lamp_motion_triggered.
 - id: ha_homelab_kitchen_turn_on_the_table_lamp_after_motion
   alias: 'Kitchen: Turn on the table lamp after motion'
-  description: Turn on the table lamp after motion. Responds to binary_sensor.presence_sensor_1_presence changing
-    to on; or binary_sensor.rf_tea_motion changing to on; or binary_sensor.rf_counter_motion changing to on. Runs
+  description: Turn on the table lamp after motion. Responds to binary_sensor.rf_tea_motion changing
+    to on; or binary_sensor.rf_counter_motion changing to on. Runs
     only when all configured guards pass.
   triggers:
-  - entity_id: binary_sensor.presence_sensor_1_presence
-    platform: state
-    to: 'on'
   - entity_id: binary_sensor.rf_tea_motion
     platform: state
     to: 'on'

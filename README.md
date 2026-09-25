@@ -1,6 +1,6 @@
 # Home Assistant automations
 
-The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **116 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
+The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **114 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
 
 The owner retired 11 obsolete rules on 2026-09-22: five guest-indicator rules,
 five legacy Tuya device/quiet-mode rules, and the unused battery-discharge capture.
@@ -21,6 +21,11 @@ remain in the migration inventory.
 On 2026-09-24 the owner also retired the Blink-based early curtain-closing
 exception. The ordinary evening solar thresholds, morning schedules, and
 `input_boolean.curtains_sticky` manual override remain unchanged.
+
+On 2026-09-24 the owner retired Postbox and Presence Sensor 1. The two mailbox
+notification/indicator rules are removed. Kitchen lighting keeps its RF motion
+triggers, 35/7/3-minute inactivity timers, availability retries, and existing
+guards. Motion notifications retain their destinations and one Chrome copy.
 
 ## Layout
 
