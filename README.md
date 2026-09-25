@@ -1,6 +1,6 @@
 # Home Assistant automations
 
-The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **114 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
+The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **106 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
 
 The owner retired 11 obsolete rules on 2026-09-22: five guest-indicator rules,
 five legacy Tuya device/quiet-mode rules, and the unused battery-discharge capture.
@@ -58,7 +58,7 @@ Validation rejects duplicate YAML keys, duplicate identities, missing files, cha
 
 ## Motion-light recovery
 
-Fourteen lighting shutdown rules use the shared `ha_homelab/motion_light_off.yaml`
+Twelve lighting shutdown rules use the shared `ha_homelab/motion_light_off.yaml`
 blueprint supplied by the root configuration repository. Original motion triggers
 are the single source of sensor IDs and timeouts. The blueprint retries after a
 light returns and once a minute, rechecks current motion and existing guards, and
@@ -95,3 +95,9 @@ history. Deploy the matching root package/helper with these callers. Existing
 notification guards, destinations and stable entity IDs are retained. See the
 [root runbook](https://github.com/ha-homelab/home-assistant/blob/main/docs/camera-snapshot-recovery.md)
 for bootstrap history, source migration, tests and rollback.
+
+On 2026-09-25 the owner retired 28 light entities. Eight dependent arc-lamp rules
+are retired without broadening their guards; shared morning shutdown rules only
+drop the retired targets. The living-room curtain schedule now enables Living
+guard 1 before its existing 90-second warm-up, then waits for and opens each
+motor independently while rechecking the manual override.
