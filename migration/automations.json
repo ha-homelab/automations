@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_home_assistant_version": "2026.9.1",
-  "automation_count": 117,
+  "automation_count": 116,
   "preserved_existing_ids": 4,
   "automations": [
     {
@@ -527,36 +527,6 @@
         "sun.sun",
         "switch.laser_l",
         "switch.turn_on"
-      ]
-    },
-    {
-      "order": 26,
-      "file": "config/026_curtains_close_in_the_evening_when_cloudy.yaml",
-      "source_file": "automations/close_curtains_in_the_evening.yaml",
-      "source_index": 2,
-      "previous_alias": "Close curtains in the evening if cloudy",
-      "alias": "Curtains: Close in the evening when cloudy",
-      "entity_id": "automation.close_curtains_in_the_evening_if_cloudy",
-      "previous_id": null,
-      "id": "ha_homelab_curtains_close_in_the_evening_when_cloudy",
-      "previous_metadata": {
-        "alias": "Close curtains in the evening if cloudy"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "e7ad0e43ee30e089e95ca208b23dbf55d923da4bc8daf862d3d55cd92e58105e",
-      "references": [
-        "cover.close_cover",
-        "cover.dining_curtains_l",
-        "cover.kitchen_curtains_l",
-        "cover.living_curtains_l",
-        "input_boolean.curtains_sticky",
-        "sensor.blink_porch_temperature",
-        "sun.sun"
       ]
     },
     {
@@ -4080,6 +4050,40 @@
       "retirement": {
         "date": "2026-09-24",
         "reason": "Owner retired the unused Backyard camera and its motion snapshot/notification rules."
+      }
+    },
+    {
+      "order": 26,
+      "file": "config/026_curtains_close_in_the_evening_when_cloudy.yaml",
+      "source_file": "automations/close_curtains_in_the_evening.yaml",
+      "source_index": 2,
+      "previous_alias": "Close curtains in the evening if cloudy",
+      "alias": "Curtains: Close in the evening when cloudy",
+      "entity_id": "automation.close_curtains_in_the_evening_if_cloudy",
+      "previous_id": null,
+      "id": "ha_homelab_curtains_close_in_the_evening_when_cloudy",
+      "previous_metadata": {
+        "alias": "Close curtains in the evening if cloudy"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "e7ad0e43ee30e089e95ca208b23dbf55d923da4bc8daf862d3d55cd92e58105e",
+      "references": [
+        "cover.close_cover",
+        "cover.dining_curtains_l",
+        "cover.kitchen_curtains_l",
+        "cover.living_curtains_l",
+        "input_boolean.curtains_sticky",
+        "sensor.blink_porch_temperature",
+        "sun.sun"
+      ],
+      "retirement": {
+        "date": "2026-09-24",
+        "reason": "Owner retired the Blink-based early curtain-closing exception. Keep the ordinary sun-based evening schedules and manual override."
       }
     },
     {
