@@ -11,11 +11,6 @@
     path: ha_homelab/motion_light_off.yaml
     input:
       motion_triggers:
-      - platform: state
-        entity_id: binary_sensor.presence_sensor_1_presence
-        to: 'off'
-        for:
-          minutes: 1
       - entity_id: group.kitchen_motion
         platform: state
         to: 'off'

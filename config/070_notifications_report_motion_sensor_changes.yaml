@@ -3,7 +3,7 @@
 - id: ha_homelab_notifications_report_motion_sensor_changes
   alias: 'Notifications: Report motion sensor changes'
   description: Report changes from the retained motion sensors while notifications are enabled; preserve the existing
-    destination and mailbox-copy rules.
+    destinations and one Chrome copy.
   triggers:
     platform: state
     to: 'on'
@@ -24,7 +24,6 @@
     - binary_sensor.rf_porch_one_motion
     - binary_sensor.rf_porch_two_motion
     - binary_sensor.rf_studio_motion
-    - binary_sensor.postbox
   conditions:
   - condition: state
     entity_id: input_boolean.notifications_off
@@ -38,7 +37,7 @@
   - action: script.notify_optional
     data:
       notify_service: notify.roomba
-      also_chrome: '{{ trigger.entity_id != ''binary_sensor.postbox'' }}'
+      also_chrome: true
       notify_data:
         title: Motion {{ trigger.to_state.attributes.friendly_name }} triggered:{{ trigger.to_state.state }}
         message: '{{ trigger.to_state.attributes.friendly_name }} turned {{ trigger.to_state.state }}'
