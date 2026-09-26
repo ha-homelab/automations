@@ -51,6 +51,7 @@
     data:
       notify_service: notify.roomba
       also_chrome: true
+      notification_category: light_switch_state
       notify_data:
         title: Switch {{ trigger.to_state.attributes.friendly_name }} triggered:{{ trigger.to_state.state }}
         message: '{{ trigger.to_state.attributes.friendly_name }} turned {{ trigger.to_state.state }}'
