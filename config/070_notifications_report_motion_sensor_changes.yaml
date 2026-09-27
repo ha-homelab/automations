@@ -2,8 +2,8 @@
 # Stable entity: automation.motion_trigger_notifications.
 - id: ha_homelab_notifications_report_motion_sensor_changes
   alias: 'Notifications: Report motion sensor changes'
-  description: Report changes from the retained motion sensors while notifications are enabled; preserve the existing
-    destinations and one Chrome copy.
+  description: Report motion using the sensor name without the RF prefix or state boilerplate.
+    Preserve MQTT and display destinations; explicitly classify RF events so browser and phone suppression survives label changes.
   triggers:
     platform: state
     to: 'on'
@@ -29,29 +29,36 @@
     entity_id: input_boolean.notifications_off
     state: 'off'
   actions:
+  - variables:
+      motion_name: >-
+        {{ trigger.to_state.name | replace('sonoff_rf_bridge', '') | trim
+           | regex_replace('(?i)^rf(?:[ _:-]+)', '') }}
+      motion_category: "{{ 'rf_motion' if trigger.entity_id.startswith('binary_sensor.rf_') else 'general' }}"
   - service: script.notify_mqtt
     data:
-      message: '{{ trigger.to_state.attributes.friendly_name | replace(''sonoff_rf_bridge'','''') }} turned {{ trigger.to_state.state
-        }}: {{ as_timestamp(now()) | timestamp_custom(''%H:%M'', true) }}'
+      message: '{{ motion_name }}'
     continue_on_error: true
   - action: script.notify_optional
     data:
       notify_service: notify.roomba
+      notification_category: '{{ motion_category }}'
       also_chrome: true
       notify_data:
-        title: Motion {{ trigger.to_state.attributes.friendly_name }} triggered:{{ trigger.to_state.state }}
-        message: '{{ trigger.to_state.attributes.friendly_name }} turned {{ trigger.to_state.state }}'
+        title: '{{ motion_name }}'
+        message: '{{ motion_name }}'
   - action: script.notify_optional
     data:
       notify_service: notify.inew
+      notification_category: '{{ motion_category }}'
       notify_data:
-        title: Motion {{ trigger.to_state.attributes.friendly_name }} triggered:{{ trigger.to_state.state }}
-        message: '{{ trigger.to_state.attributes.friendly_name }} turned {{ trigger.to_state.state }}'
+        title: '{{ motion_name }}'
+        message: '{{ motion_name }}'
   - action: script.notify_optional
     data:
       notify_service: notify.lg_webos_tv_oled77c5pua_dusqljr
+      notification_category: '{{ motion_category }}'
       notify_data:
-        message: '{{ trigger.to_state.attributes.friendly_name }} turned {{ trigger.to_state.state }}'
+        message: '{{ motion_name }}'
   mode: single
   trace:
     stored_traces: 5
