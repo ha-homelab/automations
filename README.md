@@ -101,3 +101,14 @@ are retired without broadening their guards; shared morning shutdown rules only
 drop the retired targets. The living-room curtain schedule now enables Living
 guard 1 before its existing 90-second warm-up, then waits for and opens each
 motor independently while rechecking the manual override.
+
+## Concise motion notifications
+
+Rule 070 sends the sensor name alone to MQTT and display destinations, for example
+`Counter Motion` instead of `RF Counter Motion turned on`. It removes the leading
+RF prefix and uses one shared label for every destination. Entity identities,
+triggers, mute and destination selection remain unchanged. The explicit
+`rf_motion` category identifies RF source entities independently of their display
+text; deploy the matching root notification router before reloading this rule so
+Chrome/phone suppression stays effective. Non-RF motion keeps its existing routing.
+The root HA runtime suite checks the actual rule and notification router together.

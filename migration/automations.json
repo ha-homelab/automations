@@ -1517,7 +1517,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "ce076681db32b5d5fcbe618a0da73ed333a299d16fe9c38a50014db940008e53",
+      "behavior_sha256": "35bbe00e79187c70a11fcb4635558cd195d3d7a3531a0e7086b79d43e49caff5",
       "references": [
         "binary_sensor.rf_bedroom_motion",
         "binary_sensor.rf_counter_motion",
