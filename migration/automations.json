@@ -2064,7 +2064,7 @@
         "action",
         "mode"
       ],
-      "behavior_sha256": "a00caaced72415aa025390acd606b3fd8bd00cc3802ba0fd9c823ff3ce1b4774",
+      "behavior_sha256": "5100b8878de017258467630c70dbb4019b23881a94142b97087e4caf3052780a",
       "references": [
         "input_boolean.modern_self_consuming",
         "light.dining_lights_dimmer_l",
@@ -2084,9 +2084,13 @@
       ],
       "imported_behavior_sha256": "6b299089446f3d173d6b76eb3ad5ca9be4119f3983c69f9af5ea3e8ee93010e2",
       "behavior_change": {
-        "date": "2026-09-24",
-        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
-        "previous_change": "2026-09-22 runtime resilience audit"
+        "date": "2026-09-29",
+        "reason": "Light shutdown omits the turn-on-only brightness field; independently selected light/switch actions continue after recoverable device errors. Selection, thresholds, action order, enable guard and timing are unchanged.",
+        "previous_change": {
+          "date": "2026-09-24",
+          "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+          "previous_change": "2026-09-22 runtime resilience audit"
+        }
       }
     },
     {
