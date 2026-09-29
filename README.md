@@ -123,3 +123,15 @@ triggers, mute and destination selection remain unchanged. The explicit
 text; deploy the matching root notification router before reloading this rule so
 Chrome/phone suppression stays effective. Non-RF motion keeps its existing routing.
 The root HA runtime suite checks the actual rule and notification router together.
+
+## Bounded water-valve recovery
+
+Rules 101/102/128/129 send their explicit Flo valve request to the root
+`script.water_valve_after_pump` helper using `script.turn_on`. The pump automation
+therefore remains available for new level crossings while Flo is offline. A
+request waits at most five minutes for Flo, rechecks its original water range and
+pump state, and makes at most one valve service call. A newer request supersedes
+an older one; completed requests never undo subsequent manual or safety closures.
+The helper sends no pump commands and adds no periodic state enforcement. Deploy
+the root helper before reloading these callers. High-power cutoffs, ten-second
+delays, notifications and stable identities remain unchanged.
