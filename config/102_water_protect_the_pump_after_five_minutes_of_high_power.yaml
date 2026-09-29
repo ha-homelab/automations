@@ -13,7 +13,7 @@
   conditions:
   - condition: numeric_state
     entity_id: sensor.water_cm
-    below: 23
+    below: &water_102_maximum 23
   actions:
   - service: switch.turn_off
     entity_id: switch.pump_switch
@@ -42,8 +42,15 @@
       message: Pump running for more than 5 minutes {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
   - delay:
       milliseconds: 10000
-  - service: switch.turn_on
-    entity_id: switch.shutoff_valve
+  # Dispatch asynchronously: an offline valve must not block the next pump event.
+  - action: script.turn_on
+    target:
+      entity_id: script.water_valve_after_pump
+    data:
+      variables:
+        pump_state: 'off'
+        valve_state: 'on'
+        max_cm: *water_102_maximum
   mode: single
   trace:
     stored_traces: 5
