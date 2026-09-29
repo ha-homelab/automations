@@ -3415,7 +3415,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "987f8729a512b511afbb8dc1bd4c11d25394e8b52a01ce724741bc31ecfd753e",
+      "behavior_sha256": "e3f17c7708ecbc9fe2bb789fecec41d433323671e17d0f26c6886c90b5fce855",
       "references": [
         "script.notifymax",
         "sensor.water_cm",
@@ -3425,7 +3425,7 @@
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "f7cfad516299bf4ad2cdc6ef6cf7873e443df875938043988728be9f873aa025",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit; 2026-09-28 owner-approved 26/27 cm water-level thresholds and matching notification text"
     },
     {
       "order": 129,
@@ -3448,7 +3448,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "6103f22d30d1a7d6f9f769dff84713ea206a6d52498cbbb24e8b7f3fe7932435",
+      "behavior_sha256": "9c6579dfc922cfbaa2de2c5a21e3e1644d7201589fd40513f6e11753bdca280e",
       "references": [
         "script.notifymax",
         "sensor.water_cm",
@@ -3458,7 +3458,7 @@
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "6591813646302a95ff021952d14e4d3288fefae1108dbe4421291201f6f89587",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit; 2026-09-28 owner-approved 26/27 cm water-level thresholds and matching notification text"
     },
     {
       "order": 130,
