@@ -50,14 +50,16 @@
               - service: switch.{{ md }}
                 data:
                   entity_id: '{{ repeat.item[0] }}'
+                continue_on_error: true
             - conditions:
               - condition: template
                 value_template: '{{ repeat.item[0].startswith(''light.'') }}'
               sequence:
               - service: light.{{ md }}
-                data:
-                  entity_id: '{{ repeat.item[0] }}'
-                  brightness: 100
+                data: >-
+                  {{ dict(entity_id=repeat.item[0], brightness=100)
+                     if md == 'turn_on' else dict(entity_id=repeat.item[0]) }}
+                continue_on_error: true
           - service: script.notify_mqtt
             data:
               message: '{{ md }}: {{ repeat.item[0] }} ({{ repeat.item[1] }} Вт)'
