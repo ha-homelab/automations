@@ -2,20 +2,38 @@
 # Stable entity: automation.solar_on.
 - id: ha_homelab_solar_keep_the_selected_solar_switches_enabled
   alias: 'Solar: Keep the selected solar switches enabled'
-  description: Keep the selected solar switches enabled. Responds to the repeating schedule (minutes=/1).
-    Runs only when all configured guards pass.
+  description: Keep the two solar switches enabled while man_at_work is on. Check each switch
+    independently, send commands only to available switches that are off, and retry after
+    three seconds off or on the existing one-minute schedule.
   triggers:
   - platform: time_pattern
     minutes: /1
+  - platform: state
+    entity_id: &solar_switches
+    - switch.heater_one
+    - switch.heater_two
+    to: 'off'
+    for:
+      seconds: 3
   conditions:
   - condition: state
     entity_id: input_boolean.man_at_work
     state: 'on'
   actions:
-  - service: switch.turn_on
-    entity_id: switch.heater_one
-  - service: switch.turn_on
-    entity_id: switch.heater_two
+  - repeat:
+      for_each: *solar_switches
+      sequence:
+      - if:
+        - condition: state
+          entity_id: input_boolean.man_at_work
+          state: 'on'
+        - condition: template
+          value_template: '{{ is_state(repeat.item, "off") }}'
+        then:
+        - service: switch.turn_on
+          target:
+            entity_id: '{{ repeat.item }}'
+          continue_on_error: true
   mode: single
   trace:
     stored_traces: 5

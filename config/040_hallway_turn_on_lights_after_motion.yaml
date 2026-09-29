@@ -3,7 +3,8 @@
 - id: ha_homelab_hallway_turn_on_lights_after_motion
   alias: 'Hallway: Turn on lights after motion'
   description: Turn on lights after motion. Responds to binary_sensor.rf_hallway_motion changing to on; or binary_sensor.rf_hallway_two_motion
-    changing to on. Runs only when all configured guards pass.
+    changing to on. Runs only when all configured guards pass. Independent lighting
+    commands continue if another device fails.
   triggers:
   - entity_id: binary_sensor.rf_hallway_motion
     platform: state
@@ -24,11 +25,13 @@
     continue_on_error: true
   - service: light.turn_on
     entity_id: light.hall_1_m
+    continue_on_error: true
     data_template:
       brightness: '{{ 185 if now().strftime("%H")|int < 16 or now().strftime("%H")|int > 22 else 255 }}'
       transition: '{{ 100 if trigger.to_state.state == "on" else 20 }}'
   - service: light.turn_on
     entity_id: light.hall_2_m
+    continue_on_error: true
     data_template:
       brightness: '{{ 185 if now().strftime("%H")|int < 16 or now().strftime("%H")|int > 22 else 255 }}'
       transition: '{{ 100 if trigger.to_state.state == "on" else 20 }}'
