@@ -3,7 +3,8 @@
 - id: ha_homelab_dining_room_turn_on_lights_after_motion
   alias: 'Dining room: Turn on lights after motion'
   description: Turn on lights after motion. Responds to binary_sensor.rf_dinner_motion changing to on; or binary_sensor.rf_dinner_two_motion
-    changing to on. Runs only when all configured guards pass.
+    changing to on. Runs only when all configured guards pass. Independent lighting
+    commands continue if another device fails.
   triggers:
   - entity_id: binary_sensor.rf_dinner_motion
     platform: state
@@ -24,10 +25,13 @@
     continue_on_error: true
   - service: switch.turn_on
     entity_id: switch.dining_wall_light_2
+    continue_on_error: true
   - service: light.turn_on
     entity_id: light.adining_lamp_m
+    continue_on_error: true
   - service: light.turn_on
     entity_id: light.arc_lamp_m
+    continue_on_error: true
   mode: single
   trace:
     stored_traces: 5
