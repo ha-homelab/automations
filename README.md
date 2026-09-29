@@ -135,3 +135,27 @@ an older one; completed requests never undo subsequent manual or safety closures
 The helper sends no pump commands and adds no periodic state enforcement. Deploy
 the root helper before reloading these callers. High-power cutoffs, ten-second
 delays, notifications and stable identities remain unchanged.
+
+## Independent device recovery
+
+Dining, hallway and porch motion-on rules attempt each existing lighting target
+even if another device reports a runtime service failure. Their action order,
+brightness, transitions, time and manual-override guards remain unchanged.
+Failures remain visible in Home Assistant logs.
+
+The solar keep-on rule retains `input_boolean.man_at_work` as its ownership
+guard and the one-minute fallback. It now sends `turn_on` only when an outlet's
+current state is explicitly `off`; `on`, `unknown` and `unavailable` are skipped.
+An outlet that stays `off` for three seconds is checked immediately, including
+when it returns from an outage. A failing outlet cannot block its sibling, and
+the ownership guard is checked again before each command. With both outlets
+already on, the previous two commands per minute become zero device commands.
+
+`tests/test_device_recovery.py` runs these rules in an isolated Home Assistant
+state machine with mocked services, covering failures, availability changes,
+the ownership guard changing mid-run, and repeated checks. It requires the
+deployed HA runtime and is skipped by the lightweight local contract suite when
+HA is absent. Run it before deployment with the repository available at
+`DEVICE_RECOVERY_TEST_ROOT`; it sends no requests to real devices.
+CI also requires these scenarios in the pinned deployed HA image with networking
+disabled and the repository mounted read-only; missing HA imports fail that job.

@@ -31,3 +31,21 @@ jobs:
         run: python tools/render_seed.py "$RUNNER_TEMP/automation-seed"
       - name: Scan tracked source and comments for secrets
         run: go run github.com/zricethezav/gitleaks/v8@v8.30.1 dir . --redact --no-banner
+
+  device-recovery-runtime:
+    name: Test device recovery in Home Assistant
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Execute isolated device recovery scenarios
+        # Home Assistant 2026.9.1, matching the deployed image and root CI.
+        run: >-
+          docker run --rm --network none --read-only --tmpfs /tmp:rw
+          --env REQUIRE_HA_RUNTIME=1
+          --mount "type=bind,src=$GITHUB_WORKSPACE,dst=/workspace,readonly"
+          --workdir /workspace --entrypoint python
+          ghcr.io/home-assistant/home-assistant@sha256:612d76760b544cb40b7ba01387fdac964c59a6a550a50a4d30b4773c822d2918
+          -m unittest discover -s tests -p test_device_recovery.py -v

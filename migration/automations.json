@@ -685,7 +685,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "b2f2f07df9a2517fb558447b90eb080bc91b2982bfed132f3e7452ecc2223635",
+      "behavior_sha256": "b6b67c970c0357dce855d4791c18109ca7024c12e6e8bb3822e54c2896326898",
       "references": [
         "binary_sensor.rf_dinner_motion",
         "binary_sensor.rf_dinner_motion_two",
@@ -700,9 +700,13 @@
       ],
       "imported_behavior_sha256": "614f8816247fd14abce3c770d2bfe5976616f0c654259492d58682a1ee7cbc93",
       "behavior_change": {
-        "date": "2026-09-24",
-        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
-        "previous_change": "2026-09-22 runtime resilience audit"
+        "date": "2026-09-28",
+        "reason": "Continue to independent room lighting targets after a device service failure; preserve action order, targets, payloads, triggers and guards.",
+        "previous_change": {
+          "date": "2026-09-24",
+          "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+          "previous_change": "2026-09-22 runtime resilience audit"
+        }
       }
     },
     {
@@ -886,7 +890,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "d34cf39f0aeb28fac28f6315825dc67b7ada08ba228f9c48c4ef420f943ae32e",
+      "behavior_sha256": "a677499ae107c85809623593c71fe60062ee66128809b4d9f25bbbe84596de38",
       "references": [
         "binary_sensor.rf_hallway_motion",
         "binary_sensor.rf_hallway_two_motion",
@@ -898,7 +902,11 @@
         "sun.sun"
       ],
       "imported_behavior_sha256": "2f3338d15465f0582db5a6d662498932477babdb2bbe25387ffa935395c7b19e",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": {
+        "date": "2026-09-28",
+        "reason": "Continue to independent room lighting targets after a device service failure; preserve action order, targets, payloads, triggers and guards.",
+        "previous_change": "2026-09-22 runtime resilience audit"
+      }
     },
     {
       "order": 41,
@@ -1992,7 +2000,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "59f7186bec14517502968fa1cd72a87acc2485dbf716cf192424ecd5a3c8e147",
+      "behavior_sha256": "fa83fdba645b4bd4cba6545eaba70d392ba5734567db090aa5f715faaf0b88db",
       "references": [
         "binary_sensor.rf_porch_one_motion",
         "binary_sensor.rf_porch_two_motion",
@@ -2001,7 +2009,12 @@
         "light.porch_two",
         "light.turn_on",
         "sun.sun"
-      ]
+      ],
+      "imported_behavior_sha256": "59f7186bec14517502968fa1cd72a87acc2485dbf716cf192424ecd5a3c8e147",
+      "behavior_change": {
+        "date": "2026-09-28",
+        "reason": "Continue to independent room lighting targets after a device service failure; preserve action order, targets, payloads, triggers and guards."
+      }
     },
     {
       "order": 84,
@@ -2754,13 +2767,18 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "22be242c6ad6d4b2beb6126c1c7e62a99282590893c334ca24b4e85aec051c4c",
+      "behavior_sha256": "076eb364753c9c3255053566ff8a5a8de8c38fd74273dadc3f1be57447c4cb07",
       "references": [
         "input_boolean.man_at_work",
         "switch.heater_one",
         "switch.heater_two",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "22be242c6ad6d4b2beb6126c1c7e62a99282590893c334ca24b4e85aec051c4c",
+      "behavior_change": {
+        "date": "2026-09-28",
+        "reason": "Check the solar outlets independently; command only explicit off states, retry after three seconds off, and preserve the one-minute fallback and man_at_work ownership guard."
+      }
     },
     {
       "order": 108,
