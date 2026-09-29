@@ -56,6 +56,17 @@ For independent comparison with the original private snapshot:
 
 Validation rejects duplicate YAML keys, duplicate identities, missing files, changed registration order, and unrecorded runtime behavior changes. CI runs these checks and a Gitleaks scan. Deliberate behavior changes update the fingerprint while retaining the imported fingerprint for independent baseline comparison.
 
+## Water pump level thresholds
+
+The water-level rules stop `switch.pump_switch` and turn on
+`switch.shutoff_valve` below **26 cm**, then start the pump and turn off the valve
+above **27 cm**. At exactly 26 or 27 cm, and between those values, neither
+threshold fires. This retains a 1 cm gap to avoid repeated switching.
+The existing lower-reading guard (`above: 1`), pump-state conditions, high-power
+protections and notification routing are preserved. Notification text uses the
+new thresholds. The historical automation entity IDs containing `18` and `19`
+remain stable; their names do not define the active thresholds.
+
 ## Motion-light recovery
 
 Twelve lighting shutdown rules use the shared `ha_homelab/motion_light_off.yaml`
