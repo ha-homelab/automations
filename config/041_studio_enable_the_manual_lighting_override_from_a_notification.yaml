@@ -8,8 +8,6 @@
     target:
       entity_id:
       - event.chrome
-      - event.retired_browser_one
-      - event.retired_browser_two
     options:
       event_type:
       - clicked
