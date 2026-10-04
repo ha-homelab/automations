@@ -615,13 +615,18 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "0e5a3fcefa0fc51afff1466207f8120968903e513bb6ca2fb11505a17d5a0c70",
+      "behavior_sha256": "c13132ddc4c5d7c28923c5ae9a867bc2c7b31ea863b3e5a1312a7d6d2cee3457",
       "references": [
         "cover.close_cover",
         "cover.living_light_curtains_l",
         "input_boolean.curtains_sticky",
         "sun.sun"
-      ]
+      ],
+      "imported_behavior_sha256": "0e5a3fcefa0fc51afff1466207f8120968903e513bb6ca2fb11505a17d5a0c70",
+      "behavior_change": {
+        "date": "2026-10-04",
+        "reason": "Require the sun to be descending before closing living-room sheer curtains at 0 to 0.6 degrees elevation; prevent the same range from closing them at sunrise while preserving the evening threshold, morning opening and manual override."
+      }
     },
     {
       "order": 31,
