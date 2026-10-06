@@ -2,12 +2,17 @@
 # Stable entity: automation.daily_at_0_01_am_set_charging_states_and_ensure_victron_off.
 - id: ha_homelab_victron_apply_overnight_charging_rules_at_00_01
   alias: 'Victron: Apply overnight charging rules at 00:01'
-  description: Apply overnight charging rules at 00:01. Responds to the daily schedule at 0:01:00.
+  description: Apply overnight charging rules at 00:01 only with fresh valid battery telemetry
+    and accepted AC input stable for two minutes. Skip all mode changes during island operation
+    or loss of telemetry, including winter mode.
   triggers:
   - platform: time
     at: 0:01:00
   conditions: []
   actions:
+  - condition: state
+    entity_id: input_boolean.victron_automatic_shutdown_enabled
+    state: 'on'
   - condition: and
     conditions:
     - condition: state
@@ -24,6 +29,20 @@
       - condition: state
         entity_id: input_boolean.winter
         state: 'on'
+  - condition: state
+    entity_id: binary_sensor.victron_grid_connected
+    state: 'on'
+    for:
+      minutes: 2
+  - condition: template
+    value_template: >-
+      {% set battery = states.sensor.battery_voltage %}
+      {% set grid = states.binary_sensor.victron_grid_connected %}
+      {% set v = states('sensor.battery_voltage') | float(none) %}
+      {{ v is not none and is_number(v) and 0 < v <= 70
+         and battery is defined and grid is defined
+         and 0 <= as_timestamp(now()) - as_timestamp(battery.last_reported, 0) < 90
+         and 0 <= as_timestamp(now()) - as_timestamp(grid.last_reported, 0) < 90 }}
   - service: switch.turn_off
     target:
       entity_id: switch.victron_quattro
