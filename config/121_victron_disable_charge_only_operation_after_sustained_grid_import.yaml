@@ -2,8 +2,9 @@
 # Stable entity: automation.using_from_grid_more_than_300w_for_15_minutes_in_charge_only_mode.
 - id: ha_homelab_victron_disable_charge_only_operation_after_sustained_grid_import
   alias: 'Victron: Disable charge-only operation after sustained grid import'
-  description: Disable charge-only operation after sustained grid import. Responds to sensor.home_123_1s above 300
-    for 15 minutes. Runs only when all configured guards pass.
+  description: Disable charge-only operation after fifteen minutes above 300 W import only
+    with fresh import and solar readings and accepted AC input stable for two minutes.
+    Missing grid telemetry and island operation never request inverter off.
   triggers:
   - platform: numeric_state
     entity_id: sensor.home_123_1s
@@ -23,11 +24,32 @@
     entity_id: sensor.current_solar_production
     below: 10
   actions:
+  - condition: state
+    entity_id: input_boolean.victron_automatic_shutdown_enabled
+    state: 'on'
+  - condition: state
+    entity_id: binary_sensor.victron_grid_connected
+    state: 'on'
+    for:
+      minutes: 2
+  - condition: template
+    value_template: >-
+      {% set grid = states.binary_sensor.victron_grid_connected %}
+      {% set importing = states.sensor.home_123_1s %}
+      {% set solar = states.sensor.current_solar_production %}
+      {% set watts = states('sensor.home_123_1s') | float(none) %}
+      {% set pv = states('sensor.current_solar_production') | float(none) %}
+      {{ watts is not none and is_number(watts) and watts > 300
+         and pv is not none and is_number(pv) and 0 <= pv < 10
+         and grid is defined and importing is defined and solar is defined
+         and 0 <= as_timestamp(now()) - as_timestamp(grid.last_reported, 0) < 90
+         and 0 <= as_timestamp(now()) - as_timestamp(importing.last_reported, 0) < 90
+         and 0 <= as_timestamp(now()) - as_timestamp(solar.last_reported, 0) < 90 }}
   - service: switch.turn_off
     entity_id: switch.victron_quattro
   - service: script.notify
     data:
-      message: Using from grid more than 300W for two minutes in charge-only mode
+      message: Using from grid more than 300W for fifteen minutes in charge-only mode
     continue_on_error: true
   mode: single
   trace:

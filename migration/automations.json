@@ -3214,8 +3214,10 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "113642d0c17747040997b56ba089afe06481b1b026aa317ba9b0c9e06f3dd9c1",
+      "behavior_sha256": "425678bab2c7c3795ac309d515f4183df1199b59558edfbcd109e67dbcdc8bf2",
       "references": [
+        "binary_sensor.victron_grid_connected",
+        "input_boolean.victron_automatic_shutdown_enabled",
         "script.notify",
         "sensor.current_solar_production",
         "sensor.home_123_1s",
@@ -3224,7 +3226,7 @@
         "switch.victron_quattro"
       ],
       "imported_behavior_sha256": "e1edc7f1e94094bcd2f4c001215da15b93c4f0e1c18e7902f457607e42ff6d9a",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit; 2026-10-06: default-off shutdown interlock plus stable accepted grid and current fresh values prevent automatic shutdown of AC-powered Cerbo."
     },
     {
       "order": 122,
@@ -3247,8 +3249,10 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "2b1d6da017c36ff3671bdcf0668800da19178eb940d31c58c9737584c4c9d8a0",
+      "behavior_sha256": "940e9db5253c65b225a626aa921690e461f563e1d00f820438b77e5d343d632e",
       "references": [
+        "binary_sensor.victron_grid_connected",
+        "input_boolean.victron_automatic_shutdown_enabled",
         "script.notify",
         "sensor.battery_voltage",
         "switch.inverter_only_charging",
@@ -3256,7 +3260,7 @@
         "switch.victron_quattro"
       ],
       "imported_behavior_sha256": "e6bf5c75691a35297b3a7186f7bcdd66c2f6acfa721ea17284c7717b52bb8653",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit; 2026-10-06: require stable accepted grid and fresh valid battery data before reserve or overnight shutdown; no policy shutdown during blackout.; 2026-10-06: default-off shutdown interlock plus stable accepted grid and current fresh values prevent automatic shutdown of AC-powered Cerbo."
     },
     {
       "order": 123,
@@ -3349,9 +3353,11 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "1f9e21462ce972cf185e9c6c5f66df68a19d4cd4b48d28797444596e915ed639",
+      "behavior_sha256": "f84aed7e6795172cd74c01205453ee64af4aeb9cd4457b991b243eb12a41c5e9",
       "references": [
+        "binary_sensor.victron_grid_connected",
         "input_boolean.summer",
+        "input_boolean.victron_automatic_shutdown_enabled",
         "input_boolean.winter",
         "sensor.battery_voltage",
         "switch.inverter_do_not_supply_ev",
@@ -3359,7 +3365,9 @@
         "switch.turn_off",
         "switch.turn_on",
         "switch.victron_quattro"
-      ]
+      ],
+      "imported_behavior_sha256": "1f9e21462ce972cf185e9c6c5f66df68a19d4cd4b48d28797444596e915ed639",
+      "behavior_change": "2026-10-06: require stable accepted grid and fresh valid battery data before reserve or overnight shutdown; no policy shutdown during blackout.; 2026-10-06: default-off shutdown interlock plus stable accepted grid and current fresh values prevent automatic shutdown of AC-powered Cerbo."
     },
     {
       "order": 126,
