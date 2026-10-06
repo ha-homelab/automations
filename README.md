@@ -29,6 +29,15 @@ guards. Motion notifications retain their destinations and one Chrome copy.
 
 ## Layout
 
+Victron shutdown rules 121, 122 and 125 now require fresh accepted-grid telemetry
+stable for two minutes immediately before mode changes. Reserve/schedule rules
+also require valid fresh battery voltage; the import rule rechecks fresh import
+and solar readings. These policies cannot turn off the inverter during a grid
+outage or missing telemetry. Deploy with the root configuration's new
+`binary_sensor.victron_grid_connected` and battery availability/expiry changes.
+Electrical BMS/inverter protection is unchanged. The isolated HA runtime tests
+in `tests/test_victron_black_start.py` exercise both blocked and permitted cases.
+
 - `config/` — one automation per YAML file. Numeric filename prefixes preserve the original include order.
 - `migration/automations.json` — original names, persistent entity IDs, new display names, and behavior fingerprints.
 - `archive/` — five definitions that were already inactive; `.yaml.disabled` files are excluded from Home Assistant's YAML loader.
