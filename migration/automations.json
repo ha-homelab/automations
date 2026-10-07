@@ -548,7 +548,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "84d51ba30817ea4d0555c50e97d00983718dd1447298eb41cdf6650c26360357",
+      "behavior_sha256": "ea9888988da067a60a3b3b7559b9e08ca1ba9ff840e7d0b8bb92c0630e7bb9a2",
       "references": [
         "cover.close_cover",
         "cover.dining_curtains_l",
@@ -562,7 +562,13 @@
         "switch.studio_guard_1",
         "switch.turn_off",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "84d51ba30817ea4d0555c50e97d00983718dd1447298eb41cdf6650c26360357",
+      "behavior_change": {
+        "date": "2026-10-06",
+        "reason": "Start living-room main/sheer movement by learned RF three seconds after shared socket power, then independently repeat the same target over Wi-Fi with a 180-second bound and manual-override rechecks. Preserve schedules, identities, unrelated rooms and their power-off timing.",
+        "previous_change": null
+      }
     },
     {
       "order": 28,
@@ -615,7 +621,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "c13132ddc4c5d7c28923c5ae9a867bc2c7b31ea863b3e5a1312a7d6d2cee3457",
+      "behavior_sha256": "d60ca8ca558a472632bcb3623550b7437fc885983320ca8ccd73a7ea3624dadf",
       "references": [
         "cover.close_cover",
         "cover.living_light_curtains_l",
@@ -624,8 +630,12 @@
       ],
       "imported_behavior_sha256": "0e5a3fcefa0fc51afff1466207f8120968903e513bb6ca2fb11505a17d5a0c70",
       "behavior_change": {
-        "date": "2026-10-04",
-        "reason": "Require the sun to be descending before closing living-room sheer curtains at 0 to 0.6 degrees elevation; prevent the same range from closing them at sunrise while preserving the evening threshold, morning opening and manual override."
+        "date": "2026-10-06",
+        "reason": "Start living-room main/sheer movement by learned RF three seconds after shared socket power, then independently repeat the same target over Wi-Fi with a 180-second bound and manual-override rechecks. Preserve schedules, identities, unrelated rooms and their power-off timing.",
+        "previous_change": {
+          "date": "2026-10-04",
+          "reason": "Require the sun to be descending before closing living-room sheer curtains at 0 to 0.6 degrees elevation; prevent the same range from closing them at sunrise while preserving the evening threshold, morning opening and manual override."
+        }
       }
     },
     {
@@ -1803,7 +1813,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "9a56750a81f368a566ee1b938211c5865a78c9490b2830e55e9697ca38e80573",
+      "behavior_sha256": "aae02ffbd76cce10efdcc665deb2554d10be3536ec4472d99d7357f3d2dcbd8b",
       "references": [
         "cover.living_curtains_l",
         "cover.living_light_curtains_l",
@@ -1813,9 +1823,13 @@
       ],
       "imported_behavior_sha256": "fd90416b354769bb0e5d19aa76ffafc648e732bcaf30d1e2c0d98632f3e53ce1",
       "behavior_change": {
-        "date": "2026-09-25",
-        "reason": "Power Living guard 1 before the morning warm-up and independently wait for each motor; recheck manual override before opening.",
-        "previous_change": null
+        "date": "2026-10-06",
+        "reason": "Start living-room main/sheer movement by learned RF three seconds after shared socket power, then independently repeat the same target over Wi-Fi with a 180-second bound and manual-override rechecks. Preserve schedules, identities, unrelated rooms and their power-off timing.",
+        "previous_change": {
+          "date": "2026-09-25",
+          "reason": "Power Living guard 1 before the morning warm-up and independently wait for each motor; recheck manual override before opening.",
+          "previous_change": null
+        }
       }
     },
     {

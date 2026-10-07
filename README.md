@@ -29,6 +29,15 @@ guards. Motion notifications retain their destinations and one Chrome copy.
 
 ## Layout
 
+Living-room curtain rules 027, 029, and 077 delegate to the root
+`script.living_curtains_move` helper: power the shared socket, begin learned RF
+commands after three seconds, then independently repeat the same target over
+Wi-Fi when each motor returns. Existing schedules and manual overrides remain;
+the evening kitchen/office/dining branch retains its delays and power-off order.
+Deploy the root `living_curtains_rf` package and its private secret values before
+reloading these callers. See the root
+[RF curtain runbook](https://github.com/ha-homelab/home-assistant/blob/main/docs/living-curtains-rf.md).
+
 Victron shutdown rules 121, 122 and 125 now require fresh accepted-grid telemetry
 stable for two minutes immediately before mode changes. Reserve/schedule rules
 also require valid fresh battery voltage; the import rule rechecks fresh import
