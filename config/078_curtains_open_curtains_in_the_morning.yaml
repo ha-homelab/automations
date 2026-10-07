@@ -2,15 +2,23 @@
 # Stable entity: automation.open_curtains_in_the_morning.
 - id: ha_homelab_curtains_open_curtains_in_the_morning
   alias: 'Curtains: Open curtains in the morning'
-  description: Open curtains in the morning. Responds to the daily schedule at 06:35:00. Runs only when
-    all configured guards pass.
+  description: Open kitchen and dining curtains at sunrise or 06:35, whichever is later.
+    Preserve the motor warm-up sequence and respect the manual override.
   triggers:
-    platform: time
+  - platform: time
     at: 06:35:00
+  - platform: sun
+    event: sunrise
   conditions:
   - condition: state
     entity_id: input_boolean.curtains_sticky
     state: 'off'
+  - condition: time
+    after: 06:35:00
+    before: '12:00:00'
+  - condition: sun
+    after: sunrise
+    before: sunset
   actions:
   - service: switch.turn_on
     entity_id: switch.studio_guard_1

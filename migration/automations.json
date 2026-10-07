@@ -1859,7 +1859,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "d4eb53793f125d569d4372ec385cdfe41f0ef3856d67434d92f5d60e53ccae16",
+      "behavior_sha256": "27c1858a1ae72af8f3df6e16f89432506eeae8831a5b2aa3382c28cd3a39102e",
       "references": [
         "cover.dining_curtains_l",
         "cover.kitchen_curtains_l",
@@ -1870,7 +1870,12 @@
         "switch.studio_guard_1",
         "switch.turn_off",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "d4eb53793f125d569d4372ec385cdfe41f0ef3856d67434d92f5d60e53ccae16",
+      "behavior_change": {
+        "date": "2026-10-07",
+        "reason": "Wait until sunrise or 06:35, whichever is later, for kitchen/dining morning curtains; retain the manual override, original power and Wi-Fi sequence, and add the same noon cutoff as the living-room schedule."
+      }
     },
     {
       "order": 79,
