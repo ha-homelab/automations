@@ -5,7 +5,8 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from config_contract import read_manifest, validate_inventory
+from config_contract import fingerprint, read_manifest, seed_value, validate_inventory
+from verify_runtime import expected_execution_mode
 
 
 class InventoryTest(unittest.TestCase):
@@ -33,3 +34,27 @@ class InventoryTest(unittest.TestCase):
         self.manifest['automations'][0]['id'] = self.manifest['retired_automations'][0]['id']
         with self.assertRaisesRegex(AssertionError, 'Duplicate original id'):
             validate_inventory(self.manifest, self.files)
+
+    def test_identity_seed_keeps_reviewed_queue_and_legacy_alias(self):
+        current = {'id': 'stable', 'alias': 'Readable name', 'mode': 'queued',
+                   'max': 2, 'triggers': [], 'actions': []}
+        entry = {'id': 'stable', 'previous_metadata': {'alias': 'Legacy name', 'mode': 'single'},
+                 'previous_top_level_keys': ['alias', 'trigger', 'action'],
+                 'behavior_change': 'Reviewed bounded connection bootstrap queue'}
+        seeded = seed_value(current, entry)
+        self.assertEqual(seeded['alias'], 'Legacy name')
+        self.assertEqual(fingerprint(seeded), fingerprint(current))
+
+    def test_identity_seed_does_not_accept_unreviewed_mode_change(self):
+        current = {'id': 'stable', 'mode': 'queued', 'max': 2, 'actions': []}
+        entry = {'id': 'stable', 'previous_metadata': {'alias': 'Legacy name'},
+                 'previous_top_level_keys': ['alias', 'action']}
+        self.assertNotEqual(fingerprint(seed_value(current, entry)), fingerprint(current))
+
+    def test_runtime_mode_uses_reviewed_rule_only_after_migration(self):
+        entry = next(e for e in self.manifest['automations'] if e['order'] == 118)
+        self.assertEqual(expected_execution_mode(entry, 'before'), 'single')
+        self.assertEqual(expected_execution_mode(entry, 'seed'), 'queued')
+        self.assertEqual(expected_execution_mode(entry, 'final'), 'queued')
+        del entry['behavior_change']
+        self.assertEqual(expected_execution_mode(entry, 'final'), 'single')

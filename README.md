@@ -60,6 +60,31 @@ automation: !include_dir_merge_list automations/
 
 ## Validate locally
 
+### Victron telemetry keepalive
+
+Rule 118 sends the legacy Serial read every five seconds with
+`{"keepalive-options":["suppress-republish"]}`. An unsuppressed payload (`{}` or empty) on that topic
+also requests the entire Venus item tree; repeating it can build up subscriber
+queues and delay MQTT keepalive responses. Suppression retains the streaming
+lease and exact Serial response without the periodic tree replay.
+
+The rule also reads `vebus/290/Ac/ActiveIn/Connected` and
+`system/0/Dc/Battery/Voltage` explicitly. These two Home Assistant inputs expire
+after 90 seconds and must receive real observations even when values stay
+constant. The enabled MQTT birth message, `homeassistant/status = online`,
+requests one complete tree when HA reconnects, bootstrapping the other sensors.
+A two-run queue lets this connection event wait for an in-flight heartbeat;
+overlapping periodic ticks are skipped to reserve that queue slot.
+The stable automation ID is unchanged; all publications use read (`R/`) topics.
+
+Deploy the corresponding root repository submodule pin, validate HA's complete
+configuration, and reload automations only when existing actions are idle.
+Verify the loaded rule, advancing sensor reports, and Venus MQTT stability.
+The source protocol is documented in
+[dbus-flashmq](https://github.com/victronenergy/dbus-flashmq#keep-alive).
+
+### Local commands
+
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt

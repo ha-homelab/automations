@@ -25,7 +25,7 @@ def main():
         seeded = seed_value(value, entry)
         destination = output / Path(entry['file']).relative_to('config')
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_text('# One-time identity seed: original behavior and alias with a stable ID.\n'
+        destination.write_text('# One-time identity seed: legacy alias and stable ID with reviewed current behavior.\n'
                                + yaml.safe_dump([seeded], allow_unicode=True, sort_keys=False, width=100))
     print(f'Rendered {manifest["automation_count"]} identity seed files to {output}')
 

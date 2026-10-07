@@ -73,11 +73,15 @@ def validate_inventory(manifest, files):
 
 
 def seed_value(value, entry):
-    """Add registry identities while retaining every original name and setting."""
+    """Use original aliases and stable identities with reviewed current behavior."""
     seeded = copy.deepcopy(value)
     for key in (*METADATA, 'mode'):
         seeded.pop(key, None)
     seeded.update(entry['previous_metadata'])
+    # The identity seed keeps legacy names, not superseded execution behavior.
+    # A reviewed mode change must survive just like its current actions do.
+    if entry.get('behavior_change'):
+        seeded['mode'] = value.get('mode', 'single')
     seeded['id'] = entry['id']
     for old, new in TOP_LEVEL_ALIASES.items():
         if old in entry['previous_top_level_keys'] and new in seeded:
