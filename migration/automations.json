@@ -1813,7 +1813,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "aae02ffbd76cce10efdcc665deb2554d10be3536ec4472d99d7357f3d2dcbd8b",
+      "behavior_sha256": "6a6519ec2925e7d0f6a0971c3d9ae71df8ed4d2b5b4a33da0b3ebe0a5da68d25",
       "references": [
         "cover.living_curtains_l",
         "cover.living_light_curtains_l",
@@ -1823,12 +1823,16 @@
       ],
       "imported_behavior_sha256": "fd90416b354769bb0e5d19aa76ffafc648e732bcaf30d1e2c0d98632f3e53ce1",
       "behavior_change": {
-        "date": "2026-10-06",
-        "reason": "Start living-room main/sheer movement by learned RF three seconds after shared socket power, then independently repeat the same target over Wi-Fi with a 180-second bound and manual-override rechecks. Preserve schedules, identities, unrelated rooms and their power-off timing.",
+        "date": "2026-10-07",
+        "reason": "Open living-room main and sheer curtains at sunrise or 06:30 local time, whichever is later. Preserve the manual override, RF-first helper, independent Wi-Fi fallback, stable identity and other schedules.",
         "previous_change": {
-          "date": "2026-09-25",
-          "reason": "Power Living guard 1 before the morning warm-up and independently wait for each motor; recheck manual override before opening.",
-          "previous_change": null
+          "date": "2026-10-06",
+          "reason": "Start living-room main/sheer movement by learned RF three seconds after shared socket power, then independently repeat the same target over Wi-Fi with a 180-second bound and manual-override rechecks. Preserve schedules, identities, unrelated rooms and their power-off timing.",
+          "previous_change": {
+            "date": "2026-09-25",
+            "reason": "Power Living guard 1 before the morning warm-up and independently wait for each motor; recheck manual override before opening.",
+            "previous_change": null
+          }
         }
       }
     },

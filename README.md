@@ -202,3 +202,18 @@ HA is absent. Run it before deployment with the repository available at
 `DEVICE_RECOVERY_TEST_ROOT`; it sends no requests to real devices.
 CI also requires these scenarios in the pinned deployed HA image with networking
 disabled and the repository mounted read-only; missing HA imports fail that job.
+
+## Daylight-aware living-room curtains
+
+Rule 077 opens the main and sheer living-room curtains at **sunrise or 06:30,
+whichever is later**, using Home Assistant's configured location and local time.
+Both events are triggers; the conditions require daylight, the 06:30–12:00 morning
+window, and the existing manual override to be off. An early summer sunrise
+therefore waits until 06:30, while a dark winter morning waits for sunrise.
+The sun condition uses calculated event times so it does not race the update of
+`sun.sun` at sunrise. Reloading the automation does not itself open the curtains.
+
+The RF start three seconds after power-on and independent Wi-Fi fallbacks remain
+in the existing root helper. Other rooms and evening schedules are unchanged.
+The isolated runtime tests in `tests/test_living_curtain_daylight.py` simulate
+both seasonal event orders and the manual override without commanding devices.
