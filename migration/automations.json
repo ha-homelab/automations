@@ -1251,7 +1251,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "385595fcd5ef369193b2bd6f7fc590c4d8b86713613c53f92e2429c03fd40cca",
+      "behavior_sha256": "62a3680294434903152db99a65ab330eae4cbac12399df934ba6ae386a0c6f27",
       "references": [
         "binary_sensor.rf_counter_motion",
         "light.led_under_cabinet_l",
@@ -1259,9 +1259,13 @@
       ],
       "imported_behavior_sha256": "f2ba968120c1a7c336c6c4d821ee51fe433ac06f3e964f26aef85b3cf550a206",
       "behavior_change": {
-        "date": "2026-09-24",
-        "reason": "Retire Postbox and Presence Sensor 1 dependencies. Keep all remaining RF motion triggers, inactivity durations, targets, guards and notifications.",
-        "previous_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
+        "date": "2026-10-07",
+        "reason": "Restrict quick recovery to unknown/unavailable-to-on. Keep ordinary manual off/on states until a new motion cycle, preserve authorized failed-command retries, and respect Kitchen sticky. Deploy with the optional recovery_from_states blueprint input.",
+        "previous_change": {
+          "date": "2026-09-24",
+          "reason": "Retire Postbox and Presence Sensor 1 dependencies. Keep all remaining RF motion triggers, inactivity durations, targets, guards and notifications.",
+          "previous_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
+        }
       }
     },
     {
