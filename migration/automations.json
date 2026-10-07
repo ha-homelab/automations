@@ -1666,7 +1666,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "bcb39d560d0acb1ed169bf566d2e219953d92542e11e0769a74177a793ca919e",
+      "behavior_sha256": "78faadbc7468427404b072e9d9ac33dd53895f5808f1ba94b7c5881c239d693e",
       "references": [
         "light.50w_l",
         "light.backdoor_porch",
@@ -1674,13 +1674,14 @@
         "light.bathroom_mirror_light",
         "light.bathroom_two_light_l",
         "light.bedroom_five",
-        "light.bedroom_four",
         "light.bedroom_light_dimmer_l",
-        "light.bedroom_one",
-        "light.bedroom_three",
-        "light.bedroom_two",
         "light.dining_lights_dimmer_l",
         "light.fireplace_led_ll",
+        "light.garage_bulb_five",
+        "light.garage_bulb_four",
+        "light.garage_bulb_one",
+        "light.garage_bulb_three",
+        "light.garage_bulb_two",
         "light.garage_one",
         "light.garage_three",
         "light.garage_two",
@@ -1708,11 +1709,15 @@
       ],
       "imported_behavior_sha256": "27f40891a35eb2eeb33f2f8dda8ab96031468efae7af5b2d7d104f24b5f0eeb4",
       "behavior_change": {
-        "date": "2026-09-25",
-        "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+        "date": "2026-10-07",
+        "reason": "Owner renamed all five ZHA garage light entities and added the previously omitted fifth bulb to scheduled shutdown. Preserve all other targets, parallel actions and trigger times.",
         "previous_change": {
-          "date": "2026-09-24",
-          "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+          "date": "2026-09-25",
+          "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+          "previous_change": {
+            "date": "2026-09-24",
+            "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+          }
         }
       }
     },
@@ -1734,7 +1739,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "da1cc85717d9420a268ab6076497c8238f607eb85a04ad8122f5167e4f0087a2",
+      "behavior_sha256": "928af26e9609677e9888e5eced7aff40389ed4576b0c33854c0151043481c302",
       "references": [
         "light.50w_l",
         "light.backdoor_porch",
@@ -1742,11 +1747,12 @@
         "light.bathroom_mirror_light",
         "light.bathroom_two_light_l",
         "light.bedroom_five",
-        "light.bedroom_four",
-        "light.bedroom_one",
-        "light.bedroom_three",
-        "light.bedroom_two",
         "light.dining_lights_dimmer_l",
+        "light.garage_bulb_five",
+        "light.garage_bulb_four",
+        "light.garage_bulb_one",
+        "light.garage_bulb_three",
+        "light.garage_bulb_two",
         "light.hall_1_m",
         "light.hall_2_m",
         "light.kitchen_lamp_m",
@@ -1763,11 +1769,15 @@
       ],
       "imported_behavior_sha256": "7fbd1558dcd423d768f0964ebfa72a3e4860bb4863b2d9116726933982601de1",
       "behavior_change": {
-        "date": "2026-09-25",
-        "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+        "date": "2026-10-07",
+        "reason": "Owner renamed all five ZHA garage light entities and added the previously omitted fifth bulb to scheduled shutdown. Preserve all other targets, parallel actions and trigger times.",
         "previous_change": {
-          "date": "2026-09-24",
-          "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+          "date": "2026-09-25",
+          "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+          "previous_change": {
+            "date": "2026-09-24",
+            "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+          }
         }
       }
     },

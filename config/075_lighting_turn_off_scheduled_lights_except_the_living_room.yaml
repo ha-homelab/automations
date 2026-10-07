@@ -35,13 +35,15 @@
     - service: light.turn_off
       entity_id: light.backdoor_porch
     - service: light.turn_off
-      entity_id: light.bedroom_one
+      entity_id: light.garage_bulb_one
     - service: light.turn_off
-      entity_id: light.bedroom_two
+      entity_id: light.garage_bulb_two
     - service: light.turn_off
-      entity_id: light.bedroom_three
+      entity_id: light.garage_bulb_three
     - service: light.turn_off
-      entity_id: light.bedroom_four
+      entity_id: light.garage_bulb_four
+    - service: light.turn_off
+      entity_id: light.garage_bulb_five
     - service: light.turn_off
       entity_id: light.bedroom_five
     - service: switch.turn_off
