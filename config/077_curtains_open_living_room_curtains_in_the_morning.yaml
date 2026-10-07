@@ -2,8 +2,8 @@
 # Stable entity: automation.open_living_curtains_in_the_morning.
 - id: ha_homelab_curtains_open_living_room_curtains_in_the_morning
   alias: 'Curtains: Open living-room curtains in the morning'
-  description: At 06:30 power both living-room curtain motors through Living guard 1, keep the
-    90-second warm-up, then open each available motor independently. Preserve the manual override.
+  description: At 06:30 power both living-room motors, start learned RF commands after three seconds,
+    then independently repeat Open over Wi-Fi when each motor returns. Preserve the manual override.
   triggers:
     platform: time
     at: 06:30:00
@@ -12,36 +12,10 @@
     entity_id: input_boolean.curtains_sticky
     state: 'off'
   actions:
-  - action: switch.turn_on
-    target:
-      entity_id: switch.living_guard_1
-    continue_on_error: true
-  - delay: 00:01:30
-  - parallel:
-    - sequence:
-      - wait_template: >-
-          {{ has_value('cover.living_curtains_l') or is_state('input_boolean.curtains_sticky', 'on') }}
-        timeout: 00:03:00
-        continue_on_timeout: false
-      - condition: state
-        entity_id: input_boolean.curtains_sticky
-        state: 'off'
-      - action: cover.open_cover
-        target:
-          entity_id: cover.living_curtains_l
-        continue_on_error: true
-    - sequence:
-      - wait_template: >-
-          {{ has_value('cover.living_light_curtains_l') or is_state('input_boolean.curtains_sticky', 'on') }}
-        timeout: 00:03:00
-        continue_on_timeout: false
-      - condition: state
-        entity_id: input_boolean.curtains_sticky
-        state: 'off'
-      - action: cover.open_cover
-        target:
-          entity_id: cover.living_light_curtains_l
-        continue_on_error: true
+  - action: script.living_curtains_move
+    data:
+      curtain: both
+      command: open
   mode: single
   trace:
     stored_traces: 5
