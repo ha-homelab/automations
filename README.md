@@ -167,6 +167,22 @@ text; deploy the matching root notification router before reloading this rule so
 Chrome/phone suppression stays effective. Non-RF motion keeps its existing routing.
 The root HA runtime suite checks the actual rule and notification router together.
 
+## Cabinet LED 1 manual use and recovery
+
+Rule 051 treats only `unknown`/`unavailable` to `on` as quick availability
+recovery. An ordinary `off` to `on` leaves Cabinet LED 1 on until another motion
+cycle or a manual turn-off. There is no new seven-minute timer just because the
+light was turned on. The existing seven-minute motion timer starts when the new
+motion clears. `input_boolean.kitchen_sticky` blocks every shutdown attempt.
+
+Minute/startup/reload checks also respect manual use: an old motion-clear time
+cannot authorize shutting down a newer light-on state. An off attempt already
+authorized by genuine recovery or a newer motion cycle can still retry after a
+device failure. A new off/on cycle cancels that older intent. The shared blueprint
+accepts an optional `recovery_from_states` filter; its default retains other
+instances' existing behavior. Deploy the matching root blueprint before this
+instance.
+
 ## Bounded water-valve recovery
 
 Rules 101/102/128/129 send their explicit Flo valve request to the root

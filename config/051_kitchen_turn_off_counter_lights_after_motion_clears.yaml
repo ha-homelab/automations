@@ -2,8 +2,10 @@
 # Stable entity: automation.counter_motion_off.
 - id: ha_homelab_kitchen_turn_off_counter_lights_after_motion_clears
   alias: 'Kitchen: Turn off counter lights after motion clears'
-  description: Turn off lights after the configured inactivity timeout; retry after availability recovery and every
-    minute. Recheck current motion, manual overrides and all existing guards before each device.
+  description: Turn off Cabinet LED 1 seven minutes after a new motion cycle.
+    Check unknown/unavailable-to-on recovery after three seconds, without treating
+    ordinary off-to-on transitions as recovery. Preserve manual use until new
+    motion and respect Kitchen sticky on every attempt.
   mode: single
   trace:
     stored_traces: 5
@@ -18,7 +20,24 @@
           minutes: 7
       target_entities:
       - light.led_under_cabinet_l
-      guards: []
+      recovery_from_states:
+      - unknown
+      - unavailable
+      guards:
+      - condition: state
+        entity_id: input_boolean.kitchen_sticky
+        state: 'off'
+      - condition: template
+        value_template: >-
+          {% set light = states['light.led_under_cabinet_l'] %}
+          {% set motion = states['binary_sensor.rf_counter_motion'] %}
+          {% set last_attempt = as_timestamp(this.attributes.last_triggered, 0)
+             if this is defined else 0 %}
+          {{ (trigger is defined and trigger.id | default('') == 'available_on')
+             or (light is not none and light.state == 'on'
+                 and ((motion is not none and motion.state == 'off'
+                       and motion.last_changed >= light.last_changed)
+                      or last_attempt >= as_timestamp(light.last_changed))) }}
       after_actions:
       - service: script.notify_mqtt_log
         data:
