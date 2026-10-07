@@ -32,8 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ZONE = ZoneInfo('America/Los_Angeles')
 
 
-@unittest.skipUnless(HA_AVAILABLE, 'Requires the deployed Home Assistant runtime')
-class LivingCurtainDaylightTest(unittest.IsolatedAsyncioTestCase):
+class MorningDaylightCases:
     async def asyncSetUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.hass = HomeAssistant(self.temp.name)
@@ -47,13 +46,16 @@ class LivingCurtainDaylightTest(unittest.IsolatedAsyncioTestCase):
         # The scheduled event can run before the sun entity's state update.
         self.hass.states.async_set('sun.sun', 'below_horizon')
         self.calls = []
-        self.hass.services.async_register('script', 'living_curtains_move', self.record)
-        rule = yaml.safe_load(next((ROOT / 'config').glob('077_*.yaml')).read_text())[0]
+        for domain, service in self.services:
+            self.hass.services.async_register(domain, service, self.record)
+        rule = yaml.safe_load(next((ROOT / 'config').glob(self.file_pattern)).read_text())[0]
         self.assertEqual(rule['triggers'], [
-            {'platform': 'time', 'at': '06:30:00'},
+            {'platform': 'time', 'at': self.earliest},
             {'platform': 'sun', 'event': 'sunrise'},
         ])
-        config = await async_validate_config_item(self.hass, 'automation', deepcopy(rule))
+        runtime_rule = deepcopy(rule)
+        self.prepare_actions(runtime_rule)
+        config = await async_validate_config_item(self.hass, 'automation', runtime_rule)
         condition = await _async_process_if(self.hass, config['alias'], config)
         self.assertIsNotNone(condition)
         script = Script(self.hass, config['actions'], config['alias'], 'automation',
@@ -63,7 +65,7 @@ class LivingCurtainDaylightTest(unittest.IsolatedAsyncioTestCase):
             # Deliver the time and solar events below instead of live timers.
             False, None, None, rule, None, config['trace'],
         )
-        self.automation.entity_id = 'automation.open_living_curtains_in_the_morning'
+        self.automation.entity_id = self.entity_id
         component = EntityComponent(logging.getLogger(__name__), 'automation', self.hass)
         await component.async_add_entities([self.automation])
 
@@ -72,7 +74,10 @@ class LivingCurtainDaylightTest(unittest.IsolatedAsyncioTestCase):
         self.temp.cleanup()
 
     async def record(self, call):
-        self.calls.append(dict(call.data))
+        self.calls.append((call.domain, call.service, dict(call.data)))
+
+    def prepare_actions(self, rule):
+        pass
 
     async def event(self, date, time, sunrise, platform):
         local = datetime.fromisoformat(f'{date}T{time}').replace(tzinfo=ZONE)
@@ -86,32 +91,32 @@ class LivingCurtainDaylightTest(unittest.IsolatedAsyncioTestCase):
              patch('homeassistant.components.sun.condition.get_astral_event_date', side_effect=sun_event):
             await self.automation.async_trigger({'trigger': {'platform': platform}}, Context())
 
-    async def test_late_sunrise_blocks_0630_then_opens_both_at_sunrise(self):
-        await self.event('2026-10-07', '06:30:00', '07:10:00', 'time')
+    async def test_late_sunrise_blocks_fixed_time_then_opens_at_sunrise(self):
+        await self.event('2026-10-07', self.earliest, '07:10:00', 'time')
         self.assertEqual(self.calls, [])
         await self.event('2026-10-07', '07:10:00', '07:10:00', 'sun')
-        self.assertEqual(self.calls, [{'curtain': 'both', 'command': 'open'}])
+        self.assertEqual(self.calls, self.expected_calls)
 
-    async def test_early_sunrise_waits_until_0630(self):
+    async def test_early_sunrise_waits_until_fixed_time(self):
         await self.event('2026-06-21', '05:45:00', '05:45:00', 'sun')
         self.assertEqual(self.calls, [])
-        await self.event('2026-06-21', '06:30:00', '05:45:00', 'time')
-        self.assertEqual(self.calls, [{'curtain': 'both', 'command': 'open'}])
+        await self.event('2026-06-21', self.earliest, '05:45:00', 'time')
+        self.assertEqual(self.calls, self.expected_calls)
 
     async def test_winter_standard_time_waits_for_sunrise(self):
-        await self.event('2026-12-21', '06:30:00', '07:20:00', 'time')
+        await self.event('2026-12-21', self.earliest, '07:20:00', 'time')
         self.assertEqual(self.calls, [])
         await self.event('2026-12-21', '07:20:00', '07:20:00', 'sun')
-        self.assertEqual(self.calls, [{'curtain': 'both', 'command': 'open'}])
+        self.assertEqual(self.calls, self.expected_calls)
 
     async def test_manual_override_blocks_both_events(self):
         self.hass.states.async_set('input_boolean.curtains_sticky', 'on')
-        await self.event('2026-10-07', '06:30:00', '07:10:00', 'time')
+        await self.event('2026-10-07', self.earliest, '07:10:00', 'time')
         await self.event('2026-10-07', '07:10:00', '07:10:00', 'sun')
         self.assertEqual(self.calls, [])
 
     async def test_manual_override_enabled_while_waiting_blocks_sunrise(self):
-        await self.event('2026-10-07', '06:30:00', '07:10:00', 'time')
+        await self.event('2026-10-07', self.earliest, '07:10:00', 'time')
         self.hass.states.async_set('input_boolean.curtains_sticky', 'on')
         await self.event('2026-10-07', '07:10:00', '07:10:00', 'sun')
         self.assertEqual(self.calls, [])
@@ -120,6 +125,51 @@ class LivingCurtainDaylightTest(unittest.IsolatedAsyncioTestCase):
         await self.event('2026-10-07', '12:00:00', '07:10:00', 'time')
         await self.event('2026-10-07', '22:00:00', '07:10:00', 'time')
         self.assertEqual(self.calls, [])
+
+    async def test_sunrise_between_room_schedules_respects_earliest_time(self):
+        await self.event('2026-08-01', '06:32:00', '06:32:00', 'sun')
+        self.assertEqual(self.calls, self.expected_calls if self.earliest < '06:32:00' else [])
+
+
+@unittest.skipUnless(HA_AVAILABLE, 'Requires the deployed Home Assistant runtime')
+class LivingCurtainDaylightTest(MorningDaylightCases, unittest.IsolatedAsyncioTestCase):
+    file_pattern = '077_*.yaml'
+    earliest = '06:30:00'
+    entity_id = 'automation.open_living_curtains_in_the_morning'
+    services = [('script', 'living_curtains_move')]
+    expected_calls = [('script', 'living_curtains_move', {'curtain': 'both', 'command': 'open'})]
+
+
+@unittest.skipUnless(HA_AVAILABLE, 'Requires the deployed Home Assistant runtime')
+class KitchenDiningCurtainDaylightTest(MorningDaylightCases, unittest.IsolatedAsyncioTestCase):
+    file_pattern = '078_*.yaml'
+    earliest = '06:35:00'
+    entity_id = 'automation.open_curtains_in_the_morning'
+    services = [('switch', 'turn_on'), ('cover', 'open_cover'), ('switch', 'turn_off')]
+    expected_calls = [
+        ('switch', 'turn_on', {'entity_id': ['switch.studio_guard_1']}),
+        ('switch', 'turn_on', {'entity_id': ['switch.dining_guard_3']}),
+        ('switch', 'turn_on', {'entity_id': ['switch.kitchen_guard_1']}),
+        ('cover', 'open_cover', {'entity_id': ['cover.kitchen_curtains_l']}),
+        ('cover', 'open_cover', {'entity_id': ['cover.dining_curtains_l']}),
+        ('switch', 'turn_off', {'entity_id': ['switch.dining_guard_3']}),
+    ]
+
+    def prepare_actions(self, rule):
+        # Preserve the production timing; only the private test copy skips waiting.
+        self.assertEqual(rule['actions'], [
+            {'service': 'switch.turn_on', 'entity_id': 'switch.studio_guard_1'},
+            {'service': 'switch.turn_on', 'entity_id': 'switch.dining_guard_3'},
+            {'service': 'switch.turn_on', 'entity_id': 'switch.kitchen_guard_1'},
+            {'delay': '00:01:30'},
+            {'service': 'cover.open_cover', 'entity_id': 'cover.kitchen_curtains_l'},
+            {'service': 'cover.open_cover', 'entity_id': 'cover.dining_curtains_l'},
+            {'delay': '00:01:00'},
+            {'service': 'switch.turn_off', 'entity_id': 'switch.dining_guard_3'},
+        ])
+        for step in rule['actions']:
+            if 'delay' in step:
+                step['delay'] = 0
 
 
 if __name__ == '__main__':

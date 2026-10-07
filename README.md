@@ -219,7 +219,7 @@ HA is absent. Run it before deployment with the repository available at
 CI also requires these scenarios in the pinned deployed HA image with networking
 disabled and the repository mounted read-only; missing HA imports fail that job.
 
-## Daylight-aware living-room curtains
+## Daylight-aware morning curtains
 
 Rule 077 opens the main and sheer living-room curtains at **sunrise or 06:30,
 whichever is later**, using Home Assistant's configured location and local time.
@@ -230,6 +230,15 @@ The sun condition uses calculated event times so it does not race the update of
 `sun.sun` at sunrise. Reloading the automation does not itself open the curtains.
 
 The RF start three seconds after power-on and independent Wi-Fi fallbacks remain
-in the existing root helper. Other rooms and evening schedules are unchanged.
+in the existing root helper.
+
+Rule 078 applies the same daylight rule to kitchen and dining curtains, keeping
+its earliest start at **06:35**. It starts at sunrise or 06:35, whichever is later,
+with the same manual override and noon cutoff. When sunrise is later than 06:35,
+both room schedules start at sunrise. Kitchen/dining retain their existing
+90-second motor warm-up before the Wi-Fi open commands, followed by the original
+60-second delay and dining socket power-off. Their actual movement need not be
+simultaneous with the living-room RF commands. Bedroom and evening schedules are
+unchanged.
 The isolated runtime tests in `tests/test_living_curtain_daylight.py` simulate
 both seasonal event orders and the manual override without commanding devices.
