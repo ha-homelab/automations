@@ -2,8 +2,9 @@
 # Stable entity: automation.close_light_curtains_in_the_evening.
 - id: ha_homelab_curtains_close_sheer_curtains_in_the_evening
   alias: 'Curtains: Close sheer curtains in the evening'
-  description: Close sheer curtains when the sun enters the 0 to 0.6 degree elevation range while
-    descending in the evening. Skip sunrise and respect the manual curtain override.
+  description: Close sheer curtains while the evening sun descends through 0 to 0.6 degrees. Power the
+    living-room socket, start RF after three seconds, and retain a bounded Wi-Fi fallback. Respect the
+    manual override.
   triggers:
   - platform: numeric_state
     entity_id: sun.sun
@@ -19,8 +20,10 @@
     entity_id: input_boolean.curtains_sticky
     state: 'off'
   actions:
-  - service: cover.close_cover
-    entity_id: cover.living_light_curtains_l
+  - action: script.living_curtains_move
+    data:
+      curtain: sheer
+      command: close
   mode: single
   trace:
     stored_traces: 5
