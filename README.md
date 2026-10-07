@@ -242,3 +242,12 @@ simultaneous with the living-room RF commands. Bedroom and evening schedules are
 unchanged.
 The isolated runtime tests in `tests/test_living_curtain_daylight.py` simulate
 both seasonal event orders and the manual override without commanding devices.
+
+## Garage lighting identities
+
+The 05:35 and 05:45 shutdown automations explicitly include all five local ZHA
+lights, `light.garage_bulb_one` through `light.garage_bulb_five`. This replaces
+the four migrated `light.bedroom_*` references and adds the previously omitted
+fifth garage bulb. Schedules, unrelated targets and parallel actions remain
+unchanged. Deploy with the parent configuration's coordinated registry rename,
+Garage group and household script update; see the [garage lighting runbook](https://github.com/ha-homelab/home-assistant/blob/main/docs/garage-lighting.md).
