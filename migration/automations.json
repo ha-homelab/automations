@@ -3139,8 +3139,10 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "4b78141fbb0b0866a7fb023e6519a4e6f248c960d87c9d0606a052f67a752fe6",
-      "references": []
+      "behavior_sha256": "5ae0196c6dc698c780f77f3a70d8abf1d0863e9897ef180061f213b67703ca93",
+      "references": [],
+      "imported_behavior_sha256": "4b78141fbb0b0866a7fb023e6519a4e6f248c960d87c9d0606a052f67a752fe6",
+      "behavior_change": "2026-10-06: suppress periodic Venus full-tree republishing, refresh the two expiring safety inputs with exact reads, and bootstrap on Home Assistant MQTT birth; skip overlapping periodic ticks to reserve a bounded queue slot for connection bootstrap."
     },
     {
       "order": 119,

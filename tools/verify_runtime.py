@@ -5,7 +5,14 @@ import argparse
 import json
 from pathlib import Path
 
-from config_contract import read_manifest
+from config_contract import ROOT, read_manifest, read_yaml
+
+
+def expected_execution_mode(entry, phase):
+    """Keep the historical before check; validate reviewed modes after migration."""
+    if phase != 'before' and entry.get('behavior_change'):
+        return read_yaml(ROOT / entry['file'])[0].get('mode', 'single')
+    return entry['previous_metadata'].get('mode', 'single')
 
 
 def main():
@@ -36,7 +43,7 @@ def main():
         assert attributes.get('friendly_name') == expected_alias, f'{entity_id}: unexpected display name'
         expected_id = entry['previous_id'] if args.phase == 'before' else entry['id']
         assert attributes.get('id') == expected_id, f'{entity_id}: unexpected registry identity'
-        expected_mode = entry['previous_metadata'].get('mode', 'single')
+        expected_mode = expected_execution_mode(entry, args.phase)
         assert attributes.get('mode') == expected_mode, f'{entity_id}: execution mode changed'
         if args.phase == 'before':
             assert attributes.get('current', 0) == 0, f'{entity_id}: action is running; recheck before reload'
