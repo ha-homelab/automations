@@ -70,6 +70,14 @@ jobs:
           --workdir /workspace --entrypoint python
           ghcr.io/home-assistant/home-assistant@sha256:612d76760b544cb40b7ba01387fdac964c59a6a550a50a4d30b4773c822d2918
           -m unittest discover -s tests -p test_victron_black_start.py -v
+      - name: Verify Victron low-battery trigger recovery
+        run: >-
+          docker run --rm --network none --read-only --tmpfs /tmp:rw
+          --env REQUIRE_HA_RUNTIME=1
+          --mount "type=bind,src=$GITHUB_WORKSPACE,dst=/workspace,readonly"
+          --workdir /workspace --entrypoint python
+          ghcr.io/home-assistant/home-assistant@sha256:612d76760b544cb40b7ba01387fdac964c59a6a550a50a4d30b4773c822d2918
+          -m unittest discover -s tests -p test_victron_low_battery_triggers.py -v
       - name: Execute isolated device recovery scenarios
         # Home Assistant 2026.9.1, matching the deployed image and root CI.
         run: >-
