@@ -4,7 +4,7 @@
   alias: 'Victron: Disable charge-only operation after sustained grid import'
   description: Disable charge-only operation after fifteen minutes above 300 W import only
     with fresh import and solar readings and accepted AC input stable for two minutes.
-    Missing grid telemetry and island operation never request inverter off.
+    Off-grid mode blocks this economic shutdown. Missing grid telemetry also blocks it.
   triggers:
   - platform: numeric_state
     entity_id: sensor.home_123_1s
@@ -25,8 +25,8 @@
     below: 10
   actions:
   - condition: state
-    entity_id: input_boolean.victron_automatic_shutdown_enabled
-    state: 'on'
+    entity_id: input_boolean.off_grid_mode
+    state: 'off'
   - condition: state
     entity_id: binary_sensor.victron_grid_connected
     state: 'on'
@@ -34,15 +34,13 @@
       minutes: 2
   - condition: template
     value_template: >-
-      {% set grid = states.binary_sensor.victron_grid_connected %}
       {% set importing = states.sensor.home_123_1s %}
       {% set solar = states.sensor.current_solar_production %}
       {% set watts = states('sensor.home_123_1s') | float(none) %}
       {% set pv = states('sensor.current_solar_production') | float(none) %}
       {{ watts is not none and is_number(watts) and watts > 300
          and pv is not none and is_number(pv) and 0 <= pv < 10
-         and grid is defined and importing is defined and solar is defined
-         and 0 <= as_timestamp(now()) - as_timestamp(grid.last_reported, 0) < 90
+         and importing is defined and solar is defined
          and 0 <= as_timestamp(now()) - as_timestamp(importing.last_reported, 0) < 90
          and 0 <= as_timestamp(now()) - as_timestamp(solar.last_reported, 0) < 90 }}
   - service: switch.turn_off

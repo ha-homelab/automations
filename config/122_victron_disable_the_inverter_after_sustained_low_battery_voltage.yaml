@@ -2,9 +2,9 @@
 # Stable entity: automation.battery_voltage_below_50v_for_five_minutes.
 - id: ha_homelab_victron_disable_the_inverter_after_sustained_low_battery_voltage
   alias: 'Victron: Disable the inverter after sustained low battery voltage'
-  description: Preserve the battery reserve after five minutes below 50 V only with fresh valid
-    telemetry and accepted AC input stable for two minutes. Missing telemetry and island operation
-    never request inverter off. Hardware BMS and inverter protections remain authoritative.
+  description: Shut down after five minutes below 50 V with valid available battery
+    telemetry, including Off-grid mode. Off-grid permits this low-battery exception
+    even if the charge-only flag is still set. Unknown readings never mean zero volts.
   triggers:
   - platform: numeric_state
     entity_id: sensor.battery_voltage
@@ -13,29 +13,21 @@
       minutes: 5
   conditions:
   - condition: state
-    entity_id: switch.inverter_only_charging
-    state: 'off'
-  - condition: state
     entity_id: switch.victron_quattro
     state: 'on'
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: input_boolean.off_grid_mode
+      state: 'on'
+    - condition: state
+      entity_id: switch.inverter_only_charging
+      state: 'off'
   actions:
-  - condition: state
-    entity_id: input_boolean.victron_automatic_shutdown_enabled
-    state: 'on'
-  - condition: state
-    entity_id: binary_sensor.victron_grid_connected
-    state: 'on'
-    for:
-      minutes: 2
   - condition: template
     value_template: >-
-      {% set battery = states.sensor.battery_voltage %}
-      {% set grid = states.binary_sensor.victron_grid_connected %}
       {% set v = states('sensor.battery_voltage') | float(none) %}
-      {{ v is not none and is_number(v) and 0 < v < 50
-         and battery is defined and grid is defined
-         and 0 <= as_timestamp(now()) - as_timestamp(battery.last_reported, 0) < 90
-         and 0 <= as_timestamp(now()) - as_timestamp(grid.last_reported, 0) < 90 }}
+      {{ v is not none and is_number(v) and 0 < v < 50 }}
   - service: switch.turn_off
     entity_id: switch.victron_quattro
   - service: script.notify
