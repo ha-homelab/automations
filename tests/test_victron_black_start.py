@@ -36,15 +36,17 @@ class VictronBlackStartTest(unittest.IsolatedAsyncioTestCase):
         self.hass.config.skip_pip = True
         self.assertTrue(await async_load_base_functionality(self.hass))
         self.calls = []
-        for domain, services in {'switch': ['turn_off', 'turn_on'], 'script': ['notify']}.items():
+        self.decisions = []
+        for domain, services in {'switch': ['turn_off', 'turn_on'], 'script': ['notify'], 'input_text': ['set_value']}.items():
             for service in services:
                 self.hass.services.async_register(domain, service, self.record)
         self.set('switch.victron_quattro', 'on')
         self.set('switch.inverter_only_charging', 'off')
         self.set('input_boolean.summer', 'off')
         self.set('input_boolean.winter', 'on')
-        self.set('input_boolean.victron_automatic_shutdown_enabled', 'on')
+        self.set('input_boolean.off_grid_mode', 'off')
         self.set('sensor.battery_voltage', '49')
+        self.set('binary_sensor.victron_battery_low', 'on', changed_age=600)
         self.set('binary_sensor.victron_grid_connected', 'on', changed_age=180)
 
     async def asyncTearDown(self):
@@ -60,6 +62,9 @@ class VictronBlackStartTest(unittest.IsolatedAsyncioTestCase):
             last_reported=now - timedelta(seconds=report_age))
 
     async def record(self, call):
+        if call.domain == 'input_text':
+            self.decisions.append(call.data['value'])
+            self.assertLessEqual(len(call.data['value']), 255)
         if call.domain == 'switch':
             self.calls.append((call.service, dict(call.data)))
 
@@ -73,75 +78,61 @@ class VictronBlackStartTest(unittest.IsolatedAsyncioTestCase):
         script = Script(self.hass, cv.SCRIPT_SCHEMA(sequence), f'rule-{number}', 'automation')
         await script.async_run({}, context=Context())
 
-    async def test_shutdown_requires_explicit_opt_in_even_with_replayed_grid(self):
-        # A replay may refresh last_reported without changing a longstanding ON.
-        self.set('binary_sensor.victron_grid_connected', 'on', changed_age=3600)
-        for state in ('off', 'unknown', 'unavailable'):
-            self.set('input_boolean.victron_automatic_shutdown_enabled', state)
-            for number in (121, 122, 125):
-                if number == 121:
-                    self.import_scenario()
-                else:
-                    self.set('switch.inverter_only_charging', 'off')
+    async def test_off_grid_blocks_all_overnight_actions_and_import_shutdown(self):
+        for mode in ('on', 'unknown', 'unavailable'):
+            for number in (121, 125):
+                self.import_scenario()
+                self.set('input_boolean.off_grid_mode', mode)
                 await self.run_rule(number)
-                self.assertEqual(self.calls, [], (state, number))
-        self.hass.states.async_remove('input_boolean.victron_automatic_shutdown_enabled')
+                self.assertEqual(self.calls, [], (mode, number))
+        self.hass.states.async_remove('input_boolean.off_grid_mode')
         await self.run_rule(125)
         self.assertEqual(self.calls, [])
 
-    async def test_blackout_blocks_reserve_and_winter_schedule(self):
-        for state in ('off', 'unknown', 'unavailable'):
-            self.set('binary_sensor.victron_grid_connected', state, changed_age=600)
-            for number in (122, 125):
-                await self.run_rule(number)
-                self.assertEqual(self.calls, [], (state, number))
+    async def test_winter_shutdown_needs_no_grid_or_battery_telemetry(self):
+        for grid in ('off', 'unknown', 'unavailable', 'on'):
+            self.calls.clear()
+            self.set('binary_sensor.victron_grid_connected', grid, changed_age=3600, report_age=3600)
+            self.set('sensor.battery_voltage', 'unavailable')
+            await self.run_rule(125)
+            self.assertEqual([c[0] for c in self.calls], ['turn_off', 'turn_on', 'turn_on'])
+            self.assertIn('switch.victron_quattro', self.calls[0][1]['entity_id'])
+            self.assertIn('switch.inverter_do_not_supply_ev', self.calls[1][1]['entity_id'])
+            self.assertIn('switch.inverter_only_charging', self.calls[2][1]['entity_id'])
 
-    async def test_missing_zero_and_invalid_voltage_never_switch_off(self):
-        for value in ('unknown', 'unavailable', '0', '-1', 'nan', 'inf', '71'):
-            self.set('sensor.battery_voltage', value)
-            for number in (122, 125):
-                await self.run_rule(number)
-                self.assertEqual(self.calls, [], (value, number))
-
-    async def test_stale_battery_or_grid_never_switches_off(self):
-        for entity, value in (('sensor.battery_voltage', '49'), ('binary_sensor.victron_grid_connected', 'on')):
-            self.set(entity, value, changed_age=600, report_age=91)
-            for number in (122, 125):
-                await self.run_rule(number)
-                self.assertEqual(self.calls, [], (entity, number))
-            self.set(entity, value, changed_age=180)
-
-    async def test_new_grid_sample_cannot_arm_shutdown(self):
-        self.set('binary_sensor.victron_grid_connected', 'on', changed_age=30)
-        for number in (122, 125):
-            await self.run_rule(number)
-            self.assertEqual(self.calls, [])
-
-    async def test_valid_grid_and_low_voltage_preserve_reserve_policy(self):
-        await self.run_rule(122)
-        self.assertEqual(len(self.calls), 1)
-        self.assertEqual(self.calls[0][0], 'turn_off')
-        self.assertIn('switch.victron_quattro', self.calls[0][1]['entity_id'])
-
-    async def test_valid_grid_preserves_winter_schedule(self):
-        self.set('sensor.battery_voltage', '54')
-        await self.run_rule(125)
-        self.assertEqual([call[0] for call in self.calls], ['turn_off', 'turn_on', 'turn_on'])
-
-    async def test_voltage_recovered_while_timer_pending_does_not_switch_off(self):
-        self.set('sensor.battery_voltage', '52')
-        await self.run_rule(122)
-        self.assertEqual(self.calls, [])
-
-    async def test_existing_opt_out_and_summer_guards_remain(self):
-        self.set('switch.inverter_only_charging', 'on')
-        await self.run_rule(122)
+    async def test_winter_takes_precedence_over_summer(self):
         self.set('input_boolean.summer', 'on')
         await self.run_rule(125)
+        self.assertEqual(len(self.calls), 3)
+
+    async def test_non_winter_voltage_policy_and_summer_opt_out(self):
+        self.set('input_boolean.winter', 'off')
+        for summer, voltage, expected in (
+            ('off', '51.9', 3), ('off', '52', 0), ('off', '54', 0),
+            ('on', '49', 0), ('off', '0', 0), ('off', 'nan', 0),
+            ('off', 'unavailable', 0), ('off', '-1', 0), ('off', 'inf', 0),
+        ):
+            self.calls.clear()
+            self.set('input_boolean.summer', summer)
+            self.set('sensor.battery_voltage', voltage)
+            await self.run_rule(125)
+            self.assertEqual(len(self.calls), expected, (summer, voltage))
+
+    async def test_unchanged_live_voltage_is_not_treated_as_stale(self):
+        # MQTT expire_after handles silence. Unchanged receipts do not advance
+        # last_reported, even while the entity remains available.
+        self.set('input_boolean.winter', 'off')
+        self.set('sensor.battery_voltage', '51', changed_age=3600, report_age=3600)
+        await self.run_rule(125)
+        self.assertEqual(len(self.calls), 3)
+
+    async def test_already_off_does_not_change_charging_flags(self):
+        self.set('switch.victron_quattro', 'off')
+        await self.run_rule(125)
         self.assertEqual(self.calls, [])
 
-    async def test_low_voltage_still_requires_five_minutes(self):
-        self.assertEqual(self.rule(122)['triggers'][0]['for'], {'minutes': 5})
+    async def test_daily_trigger_is_only_00_01(self):
+        self.assertEqual(self.rule(125)['triggers'], [{'platform': 'time', 'at': '00:01:00'}])
 
     def import_scenario(self):
         self.set('switch.inverter_only_charging', 'on')
@@ -149,14 +140,23 @@ class VictronBlackStartTest(unittest.IsolatedAsyncioTestCase):
         self.set('sensor.home_123_1s', '400')
         self.set('sensor.current_solar_production', '0')
 
-    async def test_import_policy_cannot_bypass_blackout_guard(self):
+    async def test_import_policy_requires_confirmed_grid(self):
         self.import_scenario()
         for grid in ('off', 'unknown', 'unavailable'):
             self.set('binary_sensor.victron_grid_connected', grid, changed_age=600)
             await self.run_rule(121)
             self.assertEqual(self.calls, [], grid)
+        self.set('binary_sensor.victron_grid_connected', 'on', changed_age=30)
+        await self.run_rule(121)
+        self.assertEqual(self.calls, [])
 
-    async def test_import_policy_requires_fresh_current_values(self):
+    async def test_import_allows_unchanged_live_grid(self):
+        self.import_scenario()
+        self.set('binary_sensor.victron_grid_connected', 'on', changed_age=3600, report_age=3600)
+        await self.run_rule(121)
+        self.assertEqual(len(self.calls), 1)
+
+    async def test_import_policy_requires_current_import_and_solar(self):
         for entity, value in (('sensor.home_123_1s', '400'), ('sensor.current_solar_production', '0')):
             self.import_scenario()
             self.set(entity, value, changed_age=600, report_age=91)
@@ -168,12 +168,87 @@ class VictronBlackStartTest(unittest.IsolatedAsyncioTestCase):
             await self.run_rule(121)
             self.assertEqual(self.calls, [], entity)
 
-    async def test_valid_import_policy_retains_fifteen_minute_threshold(self):
-        self.import_scenario()
-        self.assertEqual(self.rule(121)['triggers'][0]['for'], {'minutes': 15})
-        await self.run_rule(121)
+    async def test_low_battery_exception_in_both_modes_without_grid(self):
+        for off_grid in ('off', 'on'):
+            for grid in ('off', 'unavailable'):
+                self.calls.clear()
+                self.set('input_boolean.off_grid_mode', off_grid)
+                self.set('binary_sensor.victron_grid_connected', grid)
+                self.set('sensor.battery_voltage', '49', changed_age=600, report_age=600)
+                await self.run_rule(122)
+                self.assertEqual(len(self.calls), 1, (off_grid, grid))
+                self.assertEqual(self.calls[0][0], 'turn_off')
+
+    async def test_off_grid_low_battery_overrides_a_leftover_charge_only_flag(self):
+        self.set('input_boolean.off_grid_mode', 'on')
+        self.set('switch.inverter_only_charging', 'on')
+        await self.run_rule(122)
         self.assertEqual(len(self.calls), 1)
-        self.assertEqual(self.calls[0][0], 'turn_off')
+
+    async def test_grid_mode_retains_charge_only_reserve_exemption(self):
+        self.set('switch.inverter_only_charging', 'on')
+        await self.run_rule(122)
+        self.assertEqual(self.calls, [])
+
+    async def test_missing_invalid_or_recovered_voltage_cannot_turn_off(self):
+        for value in ('unknown', 'unavailable', '0', '-1', 'nan', 'inf', '71', '50', '52'):
+            self.set('input_boolean.off_grid_mode', 'on')
+            self.set('sensor.battery_voltage', value)
+            await self.run_rule(122)
+            self.assertEqual(self.calls, [], value)
+
+    async def test_low_voltage_still_requires_five_minutes(self):
+        self.assertEqual(self.rule(122)['triggers'][0]['for'], {'minutes': 5})
+        for state, age in (('on', 299), ('off', 600), ('unknown', 600), ('unavailable', 600)):
+            self.set('binary_sensor.victron_battery_low', state, changed_age=age)
+            await self.run_rule(122)
+            self.assertEqual(self.calls, [], (state, age))
+        self.set('binary_sensor.victron_battery_low', 'on', changed_age=301)
+        await self.run_rule(122)
+        self.assertEqual(len(self.calls), 1)
+
+    async def test_skipped_midnight_records_reason_and_operator_context(self):
+        self.set('input_boolean.off_grid_mode', 'on')
+        await self.run_rule(125)
+        self.assertEqual(self.calls, [])
+        self.assertEqual(len(self.decisions), 1)
+        self.assertIn('skipped: Off-grid mode on', self.decisions[0])
+        self.assertIn('off_grid=on', self.decisions[0])
+        self.assertIn('winter=on', self.decisions[0])
+
+    async def test_midnight_records_requested_not_confirmed(self):
+        await self.run_rule(125)
+        self.assertEqual(len(self.decisions), 2)
+        self.assertIn('attempting: Winter shutdown', self.decisions[0])
+        self.assertIn('requested: Winter shutdown', self.decisions[1])
+        self.assertNotIn('confirmed', self.decisions[1])
+
+    async def test_missing_diagnostic_helper_does_not_block_shutdown(self):
+        from homeassistant.exceptions import HomeAssistantError
+        async def failed_record(call):
+            raise HomeAssistantError('Diagnostic helper unavailable')
+        self.hass.services.async_register('input_text', 'set_value', failed_record)
+        await self.run_rule(125)
+        self.assertEqual(len(self.calls), 3)
+
+    async def test_mode_change_during_logging_cannot_turn_a_skip_into_shutdown(self):
+        self.set('input_boolean.off_grid_mode', 'on')
+        async def changed_mode(call):
+            await self.record(call)
+            self.set('input_boolean.off_grid_mode', 'off')
+        self.hass.services.async_register('input_text', 'set_value', changed_mode)
+        await self.run_rule(125)
+        self.assertEqual(self.calls, [])
+        self.assertIn('skipped: Off-grid mode on', self.decisions[0])
+
+    async def test_off_grid_is_rechecked_after_logging(self):
+        async def changed_mode(call):
+            await self.record(call)
+            self.set('input_boolean.off_grid_mode', 'on')
+        self.hass.services.async_register('input_text', 'set_value', changed_mode)
+        await self.run_rule(125)
+        self.assertEqual(self.calls, [])
+        self.assertNotIn('requested:', self.decisions[-1])
 
 
 if __name__ == '__main__':

@@ -38,14 +38,22 @@ Deploy the root `living_curtains_rf` package and its private secret values befor
 reloading these callers. See the root
 [RF curtain runbook](https://github.com/ha-homelab/home-assistant/blob/main/docs/living-curtains-rf.md).
 
-Victron shutdown rules 121, 122 and 125 now require fresh accepted-grid telemetry
-stable for two minutes immediately before mode changes. Reserve/schedule rules
-also require valid fresh battery voltage; the import rule rechecks fresh import
-and solar readings. These policies cannot turn off the inverter during a grid
-outage or missing telemetry. Deploy with the root configuration's new
-`binary_sensor.victron_grid_connected` and battery availability/expiry changes.
-Electrical BMS/inverter protection is unchanged. The isolated HA runtime tests
-in `tests/test_victron_black_start.py` exercise both blocked and permitted cases.
+Victron rules use the persistent `input_boolean.off_grid_mode`. When it is ON,
+rule 121's economic shutdown and every action in rule 125's midnight sequence
+are blocked. When it is OFF, Winter turns off the inverter at 00:01 independently
+of grid/battery telemetry (and takes precedence over Summer). Without Winter,
+the non-Summer below-52-V condition remains. Rule 122 retains the 50 V / five-minute
+low-battery exception in both modes, including Off-grid with a leftover charge-only
+flag. Missing/invalid voltage never qualifies as low battery. The root-provided
+`binary_sensor.victron_battery_low` must stay ON for five minutes; startup,
+mode/inverter changes and minute rechecks recover an already-low battery after
+reload without bypassing that duration. The midnight rule also records its
+skipped/attempting/requested decision in a persistent root-provided text helper;
+these best-effort diagnostics are not physical acknowledgements. Battery/grid MQTT
+expiry, not `last_reported`, detects their missing messages; identical valid
+messages can refresh expiry without changing that timestamp. The economic rule
+retains its stable-grid and current import/solar guards. Deploy with the companion
+root helper replacement. Tests execute real HA conditions with mocked device I/O.
 
 - `config/` — one automation per YAML file. Numeric filename prefixes preserve the original include order.
 - `migration/automations.json` — original names, persistent entity IDs, new display names, and behavior fingerprints.
