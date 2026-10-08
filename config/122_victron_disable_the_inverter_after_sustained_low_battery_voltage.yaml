@@ -2,16 +2,36 @@
 # Stable entity: automation.battery_voltage_below_50v_for_five_minutes.
 - id: ha_homelab_victron_disable_the_inverter_after_sustained_low_battery_voltage
   alias: 'Victron: Disable the inverter after sustained low battery voltage'
-  description: Shut down after five minutes below 50 V with valid available battery
-    telemetry, including Off-grid mode. Off-grid permits this low-battery exception
-    even if the charge-only flag is still set. Unknown readings never mean zero volts.
+  description: Shut down only after the valid-low battery sensor has remained on
+    continuously for five minutes and voltage is still below 50 V. Missing telemetry
+    resets the confirmation period. Recheck after startup, mode changes, inverter
+    start, and once a minute so a missed threshold crossing cannot disable protection.
+    Off-grid permits this low-battery exception even if the charge-only flag is set.
   triggers:
-  - platform: numeric_state
-    entity_id: sensor.battery_voltage
-    below: 50
+  - platform: state
+    entity_id: binary_sensor.victron_battery_low
+    to: 'on'
     for:
       minutes: 5
+  - platform: homeassistant
+    event: start
+  - platform: state
+    entity_id: input_boolean.off_grid_mode
+    to: 'on'
+  - platform: state
+    entity_id: switch.victron_quattro
+    to: 'on'
+  - platform: state
+    entity_id: switch.inverter_only_charging
+    to: 'off'
+  - platform: time_pattern
+    minutes: /1
   conditions:
+  - condition: state
+    entity_id: binary_sensor.victron_battery_low
+    state: 'on'
+    for:
+      minutes: 5
   - condition: state
     entity_id: switch.victron_quattro
     state: 'on'

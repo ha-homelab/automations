@@ -3288,8 +3288,9 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "dbe35ca0c39f90a725fbe901a192625ce30d869f16fe8e3fbe6cb3ac02389e3f",
+      "behavior_sha256": "9398bf77c63c77fb7e144c00cad9b6dc1f7af692ee84ef3441ab346a83db4e55",
       "references": [
+        "binary_sensor.victron_battery_low",
         "input_boolean.off_grid_mode",
         "script.notify",
         "sensor.battery_voltage",
@@ -3298,7 +3299,7 @@
         "switch.victron_quattro"
       ],
       "imported_behavior_sha256": "e6bf5c75691a35297b3a7186f7bcdd66c2f6acfa721ea17284c7717b52bb8653",
-      "behavior_change": "2026-09-22 runtime resilience audit; 2026-10-06: require stable accepted grid and fresh valid battery data before reserve or overnight shutdown; no policy shutdown during blackout.; 2026-10-06: default-off shutdown interlock plus stable accepted grid and current fresh values prevent automatic shutdown of AC-powered Cerbo.; 2026-10-08: persistent Off-grid mode blocks economic and midnight shutdown; retain 50 V/5 min exception in island mode; Winter is independent of grid telemetry; MQTT expiry replaces grid/battery last_reported checks."
+      "behavior_change": "2026-09-22 runtime resilience audit; 2026-10-06: require stable accepted grid and fresh valid battery data before reserve or overnight shutdown; no policy shutdown during blackout.; 2026-10-06: default-off shutdown interlock plus stable accepted grid and current fresh values prevent automatic shutdown of AC-powered Cerbo.; 2026-10-08: persistent Off-grid mode blocks economic and midnight shutdown; retain 50 V/5 min exception in island mode; Winter is independent of grid telemetry; MQTT expiry replaces grid/battery last_reported checks.; 2026-10-08: recover low-battery confirmation after restart, telemetry loss and eligibility changes; persist truthful midnight decision diagnostics."
     },
     {
       "order": 123,
@@ -3391,11 +3392,13 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "d49a9b7a831a083c6b9a4b377cd3ef3872bd3e9227f60174754ff27d3ea488d6",
+      "behavior_sha256": "64e202185de7c07d994bcbc1cb074b27f55ce4cb661f9a6e3a70e4c1e4d75bdf",
       "references": [
         "input_boolean.off_grid_mode",
         "input_boolean.summer",
         "input_boolean.winter",
+        "input_text.set_value",
+        "input_text.victron_last_overnight_decision",
         "sensor.battery_voltage",
         "switch.inverter_do_not_supply_ev",
         "switch.inverter_only_charging",
@@ -3404,7 +3407,7 @@
         "switch.victron_quattro"
       ],
       "imported_behavior_sha256": "1f9e21462ce972cf185e9c6c5f66df68a19d4cd4b48d28797444596e915ed639",
-      "behavior_change": "2026-10-06: require stable accepted grid and fresh valid battery data before reserve or overnight shutdown; no policy shutdown during blackout.; 2026-10-06: default-off shutdown interlock plus stable accepted grid and current fresh values prevent automatic shutdown of AC-powered Cerbo.; 2026-10-08: persistent Off-grid mode blocks economic and midnight shutdown; retain 50 V/5 min exception in island mode; Winter is independent of grid telemetry; MQTT expiry replaces grid/battery last_reported checks."
+      "behavior_change": "2026-10-06: require stable accepted grid and fresh valid battery data before reserve or overnight shutdown; no policy shutdown during blackout.; 2026-10-06: default-off shutdown interlock plus stable accepted grid and current fresh values prevent automatic shutdown of AC-powered Cerbo.; 2026-10-08: persistent Off-grid mode blocks economic and midnight shutdown; retain 50 V/5 min exception in island mode; Winter is independent of grid telemetry; MQTT expiry replaces grid/battery last_reported checks.; 2026-10-08: recover low-battery confirmation after restart, telemetry loss and eligibility changes; persist truthful midnight decision diagnostics."
     },
     {
       "order": 126,

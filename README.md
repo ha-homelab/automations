@@ -44,7 +44,12 @@ are blocked. When it is OFF, Winter turns off the inverter at 00:01 independentl
 of grid/battery telemetry (and takes precedence over Summer). Without Winter,
 the non-Summer below-52-V condition remains. Rule 122 retains the 50 V / five-minute
 low-battery exception in both modes, including Off-grid with a leftover charge-only
-flag. Missing/invalid voltage never qualifies as low battery. Battery/grid MQTT
+flag. Missing/invalid voltage never qualifies as low battery. The root-provided
+`binary_sensor.victron_battery_low` must stay ON for five minutes; startup,
+mode/inverter changes and minute rechecks recover an already-low battery after
+reload without bypassing that duration. The midnight rule also records its
+skipped/attempting/requested decision in a persistent root-provided text helper;
+these best-effort diagnostics are not physical acknowledgements. Battery/grid MQTT
 expiry, not `last_reported`, detects their missing messages; identical valid
 messages can refresh expiry without changing that timestamp. The economic rule
 retains its stable-grid and current import/solar guards. Deploy with the companion

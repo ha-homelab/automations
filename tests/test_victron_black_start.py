@@ -36,7 +36,8 @@ class VictronBlackStartTest(unittest.IsolatedAsyncioTestCase):
         self.hass.config.skip_pip = True
         self.assertTrue(await async_load_base_functionality(self.hass))
         self.calls = []
-        for domain, services in {'switch': ['turn_off', 'turn_on'], 'script': ['notify']}.items():
+        self.decisions = []
+        for domain, services in {'switch': ['turn_off', 'turn_on'], 'script': ['notify'], 'input_text': ['set_value']}.items():
             for service in services:
                 self.hass.services.async_register(domain, service, self.record)
         self.set('switch.victron_quattro', 'on')
@@ -45,6 +46,7 @@ class VictronBlackStartTest(unittest.IsolatedAsyncioTestCase):
         self.set('input_boolean.winter', 'on')
         self.set('input_boolean.off_grid_mode', 'off')
         self.set('sensor.battery_voltage', '49')
+        self.set('binary_sensor.victron_battery_low', 'on', changed_age=600)
         self.set('binary_sensor.victron_grid_connected', 'on', changed_age=180)
 
     async def asyncTearDown(self):
@@ -60,6 +62,9 @@ class VictronBlackStartTest(unittest.IsolatedAsyncioTestCase):
             last_reported=now - timedelta(seconds=report_age))
 
     async def record(self, call):
+        if call.domain == 'input_text':
+            self.decisions.append(call.data['value'])
+            self.assertLessEqual(len(call.data['value']), 255)
         if call.domain == 'switch':
             self.calls.append((call.service, dict(call.data)))
 
@@ -194,6 +199,56 @@ class VictronBlackStartTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_low_voltage_still_requires_five_minutes(self):
         self.assertEqual(self.rule(122)['triggers'][0]['for'], {'minutes': 5})
+        for state, age in (('on', 299), ('off', 600), ('unknown', 600), ('unavailable', 600)):
+            self.set('binary_sensor.victron_battery_low', state, changed_age=age)
+            await self.run_rule(122)
+            self.assertEqual(self.calls, [], (state, age))
+        self.set('binary_sensor.victron_battery_low', 'on', changed_age=301)
+        await self.run_rule(122)
+        self.assertEqual(len(self.calls), 1)
+
+    async def test_skipped_midnight_records_reason_and_operator_context(self):
+        self.set('input_boolean.off_grid_mode', 'on')
+        await self.run_rule(125)
+        self.assertEqual(self.calls, [])
+        self.assertEqual(len(self.decisions), 1)
+        self.assertIn('skipped: Off-grid mode on', self.decisions[0])
+        self.assertIn('off_grid=on', self.decisions[0])
+        self.assertIn('winter=on', self.decisions[0])
+
+    async def test_midnight_records_requested_not_confirmed(self):
+        await self.run_rule(125)
+        self.assertEqual(len(self.decisions), 2)
+        self.assertIn('attempting: Winter shutdown', self.decisions[0])
+        self.assertIn('requested: Winter shutdown', self.decisions[1])
+        self.assertNotIn('confirmed', self.decisions[1])
+
+    async def test_missing_diagnostic_helper_does_not_block_shutdown(self):
+        from homeassistant.exceptions import HomeAssistantError
+        async def failed_record(call):
+            raise HomeAssistantError('Diagnostic helper unavailable')
+        self.hass.services.async_register('input_text', 'set_value', failed_record)
+        await self.run_rule(125)
+        self.assertEqual(len(self.calls), 3)
+
+    async def test_mode_change_during_logging_cannot_turn_a_skip_into_shutdown(self):
+        self.set('input_boolean.off_grid_mode', 'on')
+        async def changed_mode(call):
+            await self.record(call)
+            self.set('input_boolean.off_grid_mode', 'off')
+        self.hass.services.async_register('input_text', 'set_value', changed_mode)
+        await self.run_rule(125)
+        self.assertEqual(self.calls, [])
+        self.assertIn('skipped: Off-grid mode on', self.decisions[0])
+
+    async def test_off_grid_is_rechecked_after_logging(self):
+        async def changed_mode(call):
+            await self.record(call)
+            self.set('input_boolean.off_grid_mode', 'on')
+        self.hass.services.async_register('input_text', 'set_value', changed_mode)
+        await self.run_rule(125)
+        self.assertEqual(self.calls, [])
+        self.assertNotIn('requested:', self.decisions[-1])
 
 
 if __name__ == '__main__':
