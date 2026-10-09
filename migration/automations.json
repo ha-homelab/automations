@@ -442,11 +442,11 @@
         "action",
         "mode"
       ],
-      "behavior_sha256": "fb8afbe13279f229b3bf647c1c2f8162a6e0510499059aff21bc611d748542ef",
-      "references": [
-        "light.garage",
-        "light.toggle"
-      ]
+      "behavior_sha256": "f5b1f0eba55fe3e340d69b3182e63a1faeb1c8313870da331a5273c59238d544",
+      "references": [],
+      "imported_behavior_sha256": "fb8afbe13279f229b3bf647c1c2f8162a6e0510499059aff21bc611d748542ef",
+      "behavior_change": "2026-10-09 retire stock button trigger after direct Zigbee firmware conversion; retain an empty disabled identity",
+      "expected_state": "off"
     },
     {
       "order": 23,
