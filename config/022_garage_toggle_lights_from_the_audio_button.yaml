@@ -2,19 +2,12 @@
 # Stable entity: automation.audio_button_toggle_audio_switch.
 - id: ha_homelab_garage_toggle_lights_from_the_audio_button
   alias: 'Garage: Toggle lights from the audio button'
-  description: Toggle lights from the audio button. Responds to the configured zha device button event.
-  triggers:
-  - device_id: 4222ed4aa4097577a090ad79d8be3b68
-    domain: zha
-    platform: device
-    type: remote_button_short_press
-    subtype: button_1
+  description: Superseded by the converted TS0041-TB button's direct Zigbee group binding. Kept disabled
+    and empty to preserve its registered entity ID without obsolete stock-firmware triggers or duplicate light commands.
+  triggers: []
   conditions: []
-  actions:
-  - service: light.toggle
-    target:
-      entity_id: light.garage
-    data: {}
+  actions: []
   mode: single
   trace:
     stored_traces: 5
+  initial_state: false
