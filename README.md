@@ -29,6 +29,13 @@ guards. Motion notifications retain their destinations and one Chrome copy.
 
 ## Layout
 
+The garage button rule 022 is a disabled, empty compatibility entry after the
+TS0041-TB firmware conversion. Its stable entity ID is preserved, but it no
+longer attaches the stock `remote_button_short_press` / `button_1` trigger or
+sends `light.toggle`. The button controls its native Zigbee group directly.
+This prevents trigger setup errors after HA reloads and duplicate light commands
+if the legacy automation is accidentally enabled or manually triggered.
+
 Living-room curtain rules 027, 029, and 077 delegate to the root
 `script.living_curtains_move` helper: power the shared socket, begin learned RF
 commands after three seconds, then independently repeat the same target over
