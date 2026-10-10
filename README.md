@@ -1,6 +1,6 @@
 # Home Assistant automations
 
-The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **106 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
+The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **102 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
 
 The owner retired 11 obsolete rules on 2026-09-22: five guest-indicator rules,
 five legacy Tuya device/quiet-mode rules, and the unused battery-discharge capture.
@@ -278,3 +278,13 @@ Dining guard consolidation replaces the three retired LocalTuya outlets with
 schedules, conditions, delays and cover commands. The mixed dining-motion rule
 keeps its fireplace and Living guard 2 actions; its retired Dining guard 2 action
 is removed rather than redirected to curtain power.
+
+## Retired Playpen heater
+
+On 2026-10-10 the owner repurposed the former Playpen / Heat500w outlet as
+Bath2 on ESPHome. The four small-heater rules 090, 092, 097, and 099 are retired,
+with their identities retained in the migration inventory. Rule 090 also stopped
+its source loads when transferring surplus to that heater, so the whole transfer
+is retired. Rule 085 drops only the 450 W heater candidate; rule 098 drops only
+its obsolete heater-off condition. All other load controls are preserved.
+The new bathroom outlet is deliberately absent from these energy rules.
