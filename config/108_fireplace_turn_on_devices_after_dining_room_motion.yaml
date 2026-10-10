@@ -21,8 +21,6 @@
     entity_id: switch.fireplace_switch
   - service: switch.turn_on
     entity_id: switch.living_guard2
-  - service: switch.turn_on
-    entity_id: switch.dining_guard_2_dining_guard_2
   mode: single
   trace:
     stored_traces: 5

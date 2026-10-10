@@ -6,10 +6,12 @@ three-second recovery timer is shortened, after checking its production value.
 """
 import asyncio
 from copy import deepcopy
+from datetime import timedelta
 import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 try:
     import yaml
@@ -158,11 +160,21 @@ class IndependentDeviceRecoveryTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.calls, [])
 
     async def test_brief_off_state_is_not_commanded_after_it_disappears(self):
-        self.set('switch.heater_one', 'off')
-        await asyncio.sleep(0.005)
-        self.set('switch.heater_one', 'unavailable')
-        await asyncio.sleep(0.08)
-        self.assertEqual(self.calls, [])
+        # Control the deadline, not the state listener: a throttled runner can
+        # resume a 5 ms sleep after the real 30 ms recovery timer has expired.
+        with patch('homeassistant.helpers.event.async_call_later') as schedule:
+            self.set('switch.heater_one', 'off')
+            await self.hass.async_block_till_done()
+            schedule.assert_called_once()
+            self.assertIs(schedule.call_args.args[0], self.hass)
+            self.assertEqual(schedule.call_args.args[1], timedelta(milliseconds=30))
+            schedule.return_value.assert_not_called()
+            self.assertEqual(self.calls, [])
+
+            self.set('switch.heater_one', 'unavailable')
+            await self.hass.async_block_till_done()
+            schedule.return_value.assert_called_once_with()
+            self.assertEqual(self.calls, [])
 
     async def test_independent_motion_lights_continue_after_each_device_failure(self):
         rooms = {

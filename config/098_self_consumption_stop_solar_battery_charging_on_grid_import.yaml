@@ -28,11 +28,6 @@
     for:
       seconds: 10
   - condition: state
-    entity_id: switch.playpen
-    state: 'off'
-    for:
-      seconds: 10
-  - condition: state
     entity_id: switch.workdesk
     state: 'off'
     for:
