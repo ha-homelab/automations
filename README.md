@@ -293,3 +293,7 @@ Mishka guard and Kitchen guard use the canonical ESPHome entities
 `switch.mishka_guard` and `switch.kitchen_guard`. Rules 024, 025, 076, and 112
 replace the old Laser target; rules 027 and 078 replace Kitchen guard 1.
 The existing schedules, overrides, action order, and delays are retained.
+
+Bedroom guard uses `switch.bedroom_guard` (ESPHome). Rules 028 and 076 retain
+their existing evening/morning triggers, sticky override, delays and all other
+targets; only the retired Bedroom guard 3 entity reference changes.

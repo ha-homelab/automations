@@ -17,7 +17,7 @@
   - service: cover.close_cover
     entity_id: cover.mishka_curtains_one_l
   - service: switch.turn_on
-    entity_id: switch.bedroom_guard_3_bedroom_guard_3
+    entity_id: switch.bedroom_guard
   - delay: 00:01:30
   - service: cover.close_cover
     entity_id: cover.mishka_curtains_two_l
@@ -25,7 +25,7 @@
     entity_id: cover.bedroom_curtains_l
   - delay: 01:00:00
   - service: switch.turn_off
-    entity_id: switch.bedroom_guard_3_bedroom_guard_3
+    entity_id: switch.bedroom_guard
   mode: single
   trace:
     stored_traces: 5
