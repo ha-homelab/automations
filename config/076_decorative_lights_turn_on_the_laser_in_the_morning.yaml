@@ -15,7 +15,7 @@
   - service: switch.turn_on
     entity_id: switch.mishka_guard
   - service: switch.turn_on
-    entity_id: switch.bedroom_guard_3_bedroom_guard_3
+    entity_id: switch.bedroom_guard
   mode: single
   trace:
     stored_traces: 5

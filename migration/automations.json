@@ -618,7 +618,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "f2222f72bfd0b570b8ba9437501827e8596c1db5593b6bf498360948aaf9e41e",
+      "behavior_sha256": "6bf52b7f572abd394631976dfbd176bbe3a4664755750a65802960e73eca1138",
       "references": [
         "cover.bedroom_curtains_l",
         "cover.close_cover",
@@ -626,10 +626,16 @@
         "cover.mishka_curtains_two_l",
         "input_boolean.curtains_sticky",
         "sun.sun",
-        "switch.bedroom_guard_3_bedroom_guard_3",
+        "switch.bedroom_guard",
         "switch.turn_off",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "f2222f72bfd0b570b8ba9437501827e8596c1db5593b6bf498360948aaf9e41e",
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Replace only the old Bedroom guard 3 outlet with canonical ESPHome Bedroom guard. Preserve schedules, overrides, delays, action order and unrelated loads.",
+        "previous_change": null
+      }
     },
     {
       "order": 29,
@@ -1837,18 +1843,22 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "c6abdd51fa5fe786c8b775cf853ec9076f639782e238684d69f6164ab6b0fe0e",
+      "behavior_sha256": "b1d8686a6272712d6219433b0d76edf8589d609c5c253bcf101b48d2fc36c226",
       "references": [
         "input_boolean.curtains_sticky",
-        "switch.bedroom_guard_3_bedroom_guard_3",
+        "switch.bedroom_guard",
         "switch.mishka_guard",
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "e431dc3994363876c148da1fb03577d070dae660a47beeedfe142cd403f82d4c",
       "behavior_change": {
         "date": "2026-10-10",
-        "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Mishka guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
-        "previous_change": null
+        "reason": "Replace only the old Bedroom guard 3 outlet with canonical ESPHome Bedroom guard. Preserve schedules, overrides, delays, action order and unrelated loads.",
+        "previous_change": {
+          "date": "2026-10-10",
+          "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Mishka guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
+          "previous_change": null
+        }
       }
     },
     {
