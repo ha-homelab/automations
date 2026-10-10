@@ -25,7 +25,7 @@
   - service: switch.turn_on
     entity_id: switch.dining_guard
   - service: switch.turn_on
-    entity_id: switch.kitchen_guard_1
+    entity_id: switch.kitchen_guard
   - delay: 00:01:30
   - service: cover.open_cover
     entity_id: cover.kitchen_curtains_l

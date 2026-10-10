@@ -149,7 +149,7 @@ class KitchenDiningCurtainDaylightTest(MorningDaylightCases, unittest.IsolatedAs
     expected_calls = [
         ('switch', 'turn_on', {'entity_id': ['switch.studio_guard_1']}),
         ('switch', 'turn_on', {'entity_id': ['switch.dining_guard']}),
-        ('switch', 'turn_on', {'entity_id': ['switch.kitchen_guard_1']}),
+        ('switch', 'turn_on', {'entity_id': ['switch.kitchen_guard']}),
         ('cover', 'open_cover', {'entity_id': ['cover.kitchen_curtains_l']}),
         ('cover', 'open_cover', {'entity_id': ['cover.dining_curtains_l']}),
         ('switch', 'turn_off', {'entity_id': ['switch.dining_guard']}),
@@ -160,7 +160,7 @@ class KitchenDiningCurtainDaylightTest(MorningDaylightCases, unittest.IsolatedAs
         self.assertEqual(rule['actions'], [
             {'service': 'switch.turn_on', 'entity_id': 'switch.studio_guard_1'},
             {'service': 'switch.turn_on', 'entity_id': 'switch.dining_guard'},
-            {'service': 'switch.turn_on', 'entity_id': 'switch.kitchen_guard_1'},
+            {'service': 'switch.turn_on', 'entity_id': 'switch.kitchen_guard'},
             {'delay': '00:01:30'},
             {'service': 'cover.open_cover', 'entity_id': 'cover.kitchen_curtains_l'},
             {'service': 'cover.open_cover', 'entity_id': 'cover.dining_curtains_l'},
