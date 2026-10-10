@@ -18,11 +18,11 @@
   - parallel:
     - sequence:
       - service: switch.turn_on
-        entity_id: switch.kitchen_guard_1
+        entity_id: switch.kitchen_guard
       - service: switch.turn_on
         entity_id: switch.studio_guard_1
       - service: switch.turn_on
-        entity_id: switch.dining_guard_3
+        entity_id: switch.dining_guard
       - delay: 00:01:30
       - service: cover.close_cover
         entity_id: cover.kitchen_curtains_l
@@ -32,9 +32,9 @@
         entity_id: cover.dining_curtains_l
       - delay: 01:00:00
       - service: switch.turn_off
-        entity_id: switch.dining_guard_3
+        entity_id: switch.dining_guard
       - service: switch.turn_off
-        entity_id: switch.kitchen_guard_1
+        entity_id: switch.kitchen_guard
       - service: switch.turn_off
         entity_id: switch.studio_guard_1
     - sequence:

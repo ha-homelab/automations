@@ -15,7 +15,7 @@
     state: 'off'
   actions:
   - service: switch.turn_off
-    entity_id: switch.laser_l
+    entity_id: switch.mishka_guard
   mode: single
   trace:
     stored_traces: 5

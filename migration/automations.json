@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_home_assistant_version": "2026.9.1",
-  "automation_count": 106,
+  "automation_count": 102,
   "preserved_existing_ids": 4,
   "automations": [
     {
@@ -503,13 +503,19 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "19d34356f008eed50c52aa02ee867ccea49ff3f5e7bcd98dfc2df8602ed6ccae",
+      "behavior_sha256": "202d27fdb353ff1d74e2dcd49a693426e87262be239e2c81a6be2ef62d2e3de0",
       "references": [
         "input_boolean.curtains_sticky",
         "sun.sun",
-        "switch.laser_l",
+        "switch.mishka_guard",
         "switch.turn_off"
-      ]
+      ],
+      "imported_behavior_sha256": "19d34356f008eed50c52aa02ee867ccea49ff3f5e7bcd98dfc2df8602ed6ccae",
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Mishka guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
+        "previous_change": null
+      }
     },
     {
       "order": 25,
@@ -530,13 +536,19 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "ffea72ea539e1f799397ccfe4bbcfb8a9797e72f94da03306441230d3c415149",
+      "behavior_sha256": "13d395ecedf720de06169aaf70edc18046d6abf6b5180301b56957cdb96a9bbf",
       "references": [
         "input_boolean.curtains_sticky",
         "sun.sun",
-        "switch.laser_l",
+        "switch.mishka_guard",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "ffea72ea539e1f799397ccfe4bbcfb8a9797e72f94da03306441230d3c415149",
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Mishka guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
+        "previous_change": null
+      }
     },
     {
       "order": 27,
@@ -557,7 +569,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "ea9888988da067a60a3b3b7559b9e08ca1ba9ff840e7d0b8bb92c0630e7bb9a2",
+      "behavior_sha256": "b0a382f04d7918b8603a4d30db7cf4a6362d9e7409ce59feb1826329c936bf2a",
       "references": [
         "cover.close_cover",
         "cover.dining_curtains_l",
@@ -566,17 +578,25 @@
         "cover.office_curtains_r",
         "input_boolean.curtains_sticky",
         "sun.sun",
-        "switch.dining_guard_3",
-        "switch.kitchen_guard_1",
+        "switch.dining_guard",
+        "switch.kitchen_guard",
         "switch.studio_guard_1",
         "switch.turn_off",
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "84d51ba30817ea4d0555c50e97d00983718dd1447298eb41cdf6650c26360357",
       "behavior_change": {
-        "date": "2026-10-06",
-        "reason": "Start living-room main/sheer movement by learned RF three seconds after shared socket power, then independently repeat the same target over Wi-Fi with a 180-second bound and manual-override rechecks. Preserve schedules, identities, unrelated rooms and their power-off timing.",
-        "previous_change": null
+        "date": "2026-10-10",
+        "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Mishka guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
+        "previous_change": {
+          "date": "2026-10-10",
+          "reason": "Replace the retired Dining guard 3 with the verified ESPHome Dining guard for curtain power. Preserve schedules, conditions, delays and all other actions.",
+          "previous_change": {
+            "date": "2026-10-06",
+            "reason": "Start living-room main/sheer movement by learned RF three seconds after shared socket power, then independently repeat the same target over Wi-Fi with a 180-second bound and manual-override rechecks. Preserve schedules, identities, unrelated rooms and their power-off timing.",
+            "previous_change": null
+          }
+        }
       }
     },
     {
@@ -1817,13 +1837,19 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "e431dc3994363876c148da1fb03577d070dae660a47beeedfe142cd403f82d4c",
+      "behavior_sha256": "c6abdd51fa5fe786c8b775cf853ec9076f639782e238684d69f6164ab6b0fe0e",
       "references": [
         "input_boolean.curtains_sticky",
         "switch.bedroom_guard_3_bedroom_guard_3",
-        "switch.laser_l",
+        "switch.mishka_guard",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "e431dc3994363876c148da1fb03577d070dae660a47beeedfe142cd403f82d4c",
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Mishka guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
+        "previous_change": null
+      }
     },
     {
       "order": 77,
@@ -1886,22 +1912,30 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "27c1858a1ae72af8f3df6e16f89432506eeae8831a5b2aa3382c28cd3a39102e",
+      "behavior_sha256": "c6be244f5b9393c81e5988ddcccbec3a972802024b101b891faed5c28643ee37",
       "references": [
         "cover.dining_curtains_l",
         "cover.kitchen_curtains_l",
         "cover.open_cover",
         "input_boolean.curtains_sticky",
-        "switch.dining_guard_3",
-        "switch.kitchen_guard_1",
+        "switch.dining_guard",
+        "switch.kitchen_guard",
         "switch.studio_guard_1",
         "switch.turn_off",
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "d4eb53793f125d569d4372ec385cdfe41f0ef3856d67434d92f5d60e53ccae16",
       "behavior_change": {
-        "date": "2026-10-07",
-        "reason": "Wait until sunrise or 06:35, whichever is later, for kitchen/dining morning curtains; retain the manual override, original power and Wi-Fi sequence, and add the same noon cutoff as the living-room schedule."
+        "date": "2026-10-10",
+        "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Mishka guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
+        "previous_change": {
+          "date": "2026-10-10",
+          "reason": "Replace the retired Dining guard 3 with the verified ESPHome Dining guard for curtain power. Preserve schedules, conditions, delays and all other actions.",
+          "previous_change": {
+            "date": "2026-10-07",
+            "reason": "Wait until sunrise or 06:35, whichever is later, for kitchen/dining morning curtains; retain the manual override, original power and Wi-Fi sequence, and add the same noon cutoff as the living-room schedule."
+          }
+        }
       }
     },
     {
@@ -2136,7 +2170,7 @@
         "action",
         "mode"
       ],
-      "behavior_sha256": "5100b8878de017258467630c70dbb4019b23881a94142b97087e4caf3052780a",
+      "behavior_sha256": "23ca7b51626dc50fbc0ae713ede051f3e6abd1f60a56186356642d27f234269f",
       "references": [
         "input_boolean.modern_self_consuming",
         "light.dining_lights_dimmer_l",
@@ -2150,18 +2184,21 @@
         "switch.dining_wall_light_2",
         "switch.inewswitch",
         "switch.living_room_light_l",
-        "switch.playpen",
         "switch.studiowalllamp_studio_wall_lamp",
         "switch.workdesk"
       ],
       "imported_behavior_sha256": "6b299089446f3d173d6b76eb3ad5ca9be4119f3983c69f9af5ea3e8ee93010e2",
       "behavior_change": {
-        "date": "2026-09-29",
-        "reason": "Light shutdown omits the turn-on-only brightness field; independently selected light/switch actions continue after recoverable device errors. Selection, thresholds, action order, enable guard and timing are unchanged.",
+        "date": "2026-10-10",
+        "reason": "Remove the retired Playpen small-heater outlet from the shared load selector or charger guard; preserve all remaining targets, thresholds, delays, and actions. Bath2 is not a replacement heater.",
         "previous_change": {
-          "date": "2026-09-24",
-          "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
-          "previous_change": "2026-09-22 runtime resilience audit"
+          "date": "2026-09-29",
+          "reason": "Light shutdown omits the turn-on-only brightness field; independently selected light/switch actions continue after recoverable device errors. Selection, thresholds, action order, enable guard and timing are unchanged.",
+          "previous_change": {
+            "date": "2026-09-24",
+            "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+            "previous_change": "2026-09-22 runtime resilience audit"
+          }
         }
       }
     },
@@ -2299,41 +2336,6 @@
       "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
-      "order": 90,
-      "file": "config/090_self_consumption_transfer_surplus_power_to_the_small_heater.yaml",
-      "source_file": "automations/power_less_than.yaml",
-      "source_index": 4,
-      "previous_alias": "Power below 200 Heater",
-      "alias": "Self-consumption: Transfer surplus power to the small heater",
-      "entity_id": "automation.power_below_200_heater",
-      "previous_id": null,
-      "id": "ha_homelab_self_consumption_transfer_surplus_power_to_the_small_heater",
-      "previous_metadata": {
-        "alias": "Power below 200 Heater",
-        "description": "Power below 200 Heater"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "13343661b896a6f8a7d63a8569b233aaad8ad3eab9b90d9703539003bb5e31d7",
-      "references": [
-        "input_boolean.self_consuming",
-        "script.notify",
-        "sensor.home_123_1s",
-        "switch.bath_fan_1st_floor",
-        "switch.playpen",
-        "switch.turn_off",
-        "switch.turn_on",
-        "switch.workdesk"
-      ],
-      "imported_behavior_sha256": "be5d2f92872b326c100ab96c1f1e9ef4389c98de4c57cad460d1f2d4e058c794",
-      "behavior_change": "2026-09-22 runtime resilience audit"
-    },
-    {
       "order": 91,
       "file": "config/091_self_consumption_start_decorative_lights_on_low_surplus_power.yaml",
       "source_file": "automations/power_less_than.yaml",
@@ -2368,38 +2370,6 @@
         "switch.workdesk"
       ],
       "imported_behavior_sha256": "91185ae33c5ef71ba5a606e5fce80558bea4efe5b343e44e1bcfb0751867ee24",
-      "behavior_change": "2026-09-22 runtime resilience audit"
-    },
-    {
-      "order": 92,
-      "file": "config/092_self_consumption_start_the_small_heater_on_high_surplus_power.yaml",
-      "source_file": "automations/power_less_than.yaml",
-      "source_index": 6,
-      "previous_alias": "Power below 475 heater hard start",
-      "alias": "Self-consumption: Start the small heater on high surplus power",
-      "entity_id": "automation.power_below_475_heater_hard_start",
-      "previous_id": null,
-      "id": "ha_homelab_self_consumption_start_the_small_heater_on_high_surplus_power",
-      "previous_metadata": {
-        "alias": "Power below 475 heater hard start",
-        "description": "Power below 475 heater hard start"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "e9749373d8f45669d61802f7f21be34bda714d1d110356b1a075d410ee408d21",
-      "references": [
-        "input_boolean.self_consuming",
-        "script.notify",
-        "sensor.home_123_1s",
-        "switch.playpen",
-        "switch.turn_on"
-      ],
-      "imported_behavior_sha256": "ac8e203b498a482afbd3c4a478adec77829cab265602b1f1dac1e36c0f2ab8b8",
       "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
@@ -2532,38 +2502,6 @@
       "behavior_change": "2026-09-22 runtime resilience audit"
     },
     {
-      "order": 97,
-      "file": "config/097_self_consumption_stop_the_small_heater_on_grid_import.yaml",
-      "source_file": "automations/power_more_than.yaml",
-      "source_index": 3,
-      "previous_alias": "Power above five hundreds",
-      "alias": "Self-consumption: Stop the small heater on grid import",
-      "entity_id": "automation.power_above_five_hundreds",
-      "previous_id": null,
-      "id": "ha_homelab_self_consumption_stop_the_small_heater_on_grid_import",
-      "previous_metadata": {
-        "alias": "Power above five hundreds",
-        "description": "Power above five hundreds"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "f896c14f42f89dc1439c7b8406da81b60f061c7e02131a6797c12e1ad4076571",
-      "references": [
-        "input_boolean.self_consuming",
-        "script.notify",
-        "sensor.home_123_1s",
-        "switch.playpen",
-        "switch.turn_off"
-      ],
-      "imported_behavior_sha256": "5b3d006bba07e457c68fbb77156c738b8853262271ce52ba7ef2d34bd6fb3695",
-      "behavior_change": "2026-09-22 runtime resilience audit"
-    },
-    {
       "order": 98,
       "file": "config/098_self_consumption_stop_solar_battery_charging_on_grid_import.yaml",
       "source_file": "automations/power_more_than.yaml",
@@ -2584,52 +2522,23 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "6efcd112de1761c4672757d111ba01583f1266781784a62b2cf0cd7c3212c41a",
+      "behavior_sha256": "3a4de8f372d1c72c097c639472a90c7638ab17dac50c94fe3552c426d60b019b",
       "references": [
         "input_boolean.man_at_work",
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
         "switch.bath_fan_1st_floor",
-        "switch.playpen",
         "switch.solar_s2000_switch",
         "switch.turn_off",
         "switch.workdesk"
       ],
       "imported_behavior_sha256": "fefefb2dfaa36c03c6bfe9838c46ed02587c86b0027a40225d5d5e56226ea6cd",
-      "behavior_change": "2026-09-22 runtime resilience audit"
-    },
-    {
-      "order": 99,
-      "file": "config/099_self_consumption_stop_the_small_heater_at_the_upper_threshold.yaml",
-      "source_file": "automations/power_more_than.yaml",
-      "source_index": 5,
-      "previous_alias": "Power above 475 heater hard stop",
-      "alias": "Self-consumption: Stop the small heater at the upper threshold",
-      "entity_id": "automation.power_above_475_heater_hard_stop",
-      "previous_id": null,
-      "id": "ha_homelab_self_consumption_stop_the_small_heater_at_the_upper_threshold",
-      "previous_metadata": {
-        "alias": "Power above 475 heater hard stop",
-        "description": "Power above 475 heater hard stop"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "c467e4844303341da2bd32ac731b1bb978182939b2e68b37a14d5d8c0db777c2",
-      "references": [
-        "input_boolean.self_consuming",
-        "script.notify",
-        "sensor.home_123_1s",
-        "switch.playpen",
-        "switch.turn_off"
-      ],
-      "imported_behavior_sha256": "e9f6a703af366d99617427635c5f15cdc009e48feee960cdb639a7240e717a68",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Remove the retired Playpen small-heater outlet from the shared load selector or charger guard; preserve all remaining targets, thresholds, delays, and actions. Bath2 is not a replacement heater.",
+        "previous_change": "2026-09-22 runtime resilience audit"
+      }
     },
     {
       "order": 100,
@@ -2858,16 +2767,21 @@
         "conditions",
         "action"
       ],
-      "behavior_sha256": "28b6ba6f4e969ff4cffefa729802298ad40f68d8d8eded1689207a9aa7eeeb64",
+      "behavior_sha256": "0ab2ca484e6c18fd907a64670da52316cdfeed8683eb11580279444c5af9cb4f",
       "references": [
         "binary_sensor.rf_dinner_motion",
         "binary_sensor.rf_dinner_two_motion",
         "input_boolean.living_room_sticky",
-        "switch.dining_guard_2_dining_guard_2",
         "switch.fireplace_switch",
         "switch.living_guard2",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "28b6ba6f4e969ff4cffefa729802298ad40f68d8d8eded1689207a9aa7eeeb64",
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Remove only the retired Dining guard 2 action from the mixed motion automation. Preserve fireplace and Living guard 2 actions and do not turn on the new curtain supply from motion.",
+        "previous_change": null
+      }
     },
     {
       "order": 109,
@@ -2979,7 +2893,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "bea5e5aafddcb9628b83c71ce3a14697e2939323b529fe035a5d498dbe0a66c6",
+      "behavior_sha256": "fd0556b7f555654129c77693ced177e0a6550de7b20d52aff7720449b869d89b",
       "references": [
         "light.50w_l",
         "switch.bath2",
@@ -3007,7 +2921,7 @@
         "switch.hall_sockets_behind_tv_3_l",
         "switch.heater_l",
         "switch.ice_maker_l",
-        "switch.laser_l",
+        "switch.mishka_guard",
         "switch.mishka_bedroom_desk_lamp_l",
         "switch.range_hood_l",
         "switch.sockets_behind_fireplace_3_l",
@@ -3017,14 +2931,18 @@
       "imported_behavior_sha256": "3f605d602119655411ec1c9ab9f03f55a2ab98f1bb022df0113d7311c984a2c8",
       "behavior_change": {
         "date": "2026-10-10",
-        "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
+        "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Mishka guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
         "previous_change": {
-          "date": "2026-09-26",
-          "reason": "Label routine light/switch state reports for browser delivery without the Vitaly iPhone copy. Preserve triggers and other destinations.",
+          "date": "2026-10-10",
+          "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
           "previous_change": {
-            "date": "2026-09-24",
-            "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
-            "previous_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
+            "date": "2026-09-26",
+            "reason": "Label routine light/switch state reports for browser delivery without the Vitaly iPhone copy. Preserve triggers and other destinations.",
+            "previous_change": {
+              "date": "2026-09-24",
+              "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+              "previous_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
+            }
           }
         }
       }
@@ -4355,6 +4273,153 @@
       "retirement": {
         "date": "2026-09-24",
         "reason": "Owner retired the unused Postbox sensor and its mailbox notifications and indicator actions."
+      }
+    },
+    {
+      "order": 90,
+      "file": "config/090_self_consumption_transfer_surplus_power_to_the_small_heater.yaml",
+      "source_file": "automations/power_less_than.yaml",
+      "source_index": 4,
+      "previous_alias": "Power below 200 Heater",
+      "alias": "Self-consumption: Transfer surplus power to the small heater",
+      "entity_id": "automation.power_below_200_heater",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_transfer_surplus_power_to_the_small_heater",
+      "previous_metadata": {
+        "alias": "Power below 200 Heater",
+        "description": "Power below 200 Heater"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "13343661b896a6f8a7d63a8569b233aaad8ad3eab9b90d9703539003bb5e31d7",
+      "references": [
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.bath_fan_1st_floor",
+        "switch.playpen",
+        "switch.turn_off",
+        "switch.turn_on",
+        "switch.workdesk"
+      ],
+      "imported_behavior_sha256": "be5d2f92872b326c100ab96c1f1e9ef4389c98de4c57cad460d1f2d4e058c794",
+      "behavior_change": "2026-09-22 runtime resilience audit",
+      "retirement": {
+        "date": "2026-10-10",
+        "reason": "Owner repurposed this physical Playpen/Heat500w outlet as Bath2 on ESPHome. Retire the former small-heater rule; do not transfer heater control or its source-load shutdown to bathroom power."
+      }
+    },
+    {
+      "order": 92,
+      "file": "config/092_self_consumption_start_the_small_heater_on_high_surplus_power.yaml",
+      "source_file": "automations/power_less_than.yaml",
+      "source_index": 6,
+      "previous_alias": "Power below 475 heater hard start",
+      "alias": "Self-consumption: Start the small heater on high surplus power",
+      "entity_id": "automation.power_below_475_heater_hard_start",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_start_the_small_heater_on_high_surplus_power",
+      "previous_metadata": {
+        "alias": "Power below 475 heater hard start",
+        "description": "Power below 475 heater hard start"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "e9749373d8f45669d61802f7f21be34bda714d1d110356b1a075d410ee408d21",
+      "references": [
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.playpen",
+        "switch.turn_on"
+      ],
+      "imported_behavior_sha256": "ac8e203b498a482afbd3c4a478adec77829cab265602b1f1dac1e36c0f2ab8b8",
+      "behavior_change": "2026-09-22 runtime resilience audit",
+      "retirement": {
+        "date": "2026-10-10",
+        "reason": "Owner repurposed this physical Playpen/Heat500w outlet as Bath2 on ESPHome. Retire the former small-heater rule; do not transfer heater control or its source-load shutdown to bathroom power."
+      }
+    },
+    {
+      "order": 97,
+      "file": "config/097_self_consumption_stop_the_small_heater_on_grid_import.yaml",
+      "source_file": "automations/power_more_than.yaml",
+      "source_index": 3,
+      "previous_alias": "Power above five hundreds",
+      "alias": "Self-consumption: Stop the small heater on grid import",
+      "entity_id": "automation.power_above_five_hundreds",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_stop_the_small_heater_on_grid_import",
+      "previous_metadata": {
+        "alias": "Power above five hundreds",
+        "description": "Power above five hundreds"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "f896c14f42f89dc1439c7b8406da81b60f061c7e02131a6797c12e1ad4076571",
+      "references": [
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.playpen",
+        "switch.turn_off"
+      ],
+      "imported_behavior_sha256": "5b3d006bba07e457c68fbb77156c738b8853262271ce52ba7ef2d34bd6fb3695",
+      "behavior_change": "2026-09-22 runtime resilience audit",
+      "retirement": {
+        "date": "2026-10-10",
+        "reason": "Owner repurposed this physical Playpen/Heat500w outlet as Bath2 on ESPHome. Retire the former small-heater rule; do not transfer heater control or its source-load shutdown to bathroom power."
+      }
+    },
+    {
+      "order": 99,
+      "file": "config/099_self_consumption_stop_the_small_heater_at_the_upper_threshold.yaml",
+      "source_file": "automations/power_more_than.yaml",
+      "source_index": 5,
+      "previous_alias": "Power above 475 heater hard stop",
+      "alias": "Self-consumption: Stop the small heater at the upper threshold",
+      "entity_id": "automation.power_above_475_heater_hard_stop",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_stop_the_small_heater_at_the_upper_threshold",
+      "previous_metadata": {
+        "alias": "Power above 475 heater hard stop",
+        "description": "Power above 475 heater hard stop"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "c467e4844303341da2bd32ac731b1bb978182939b2e68b37a14d5d8c0db777c2",
+      "references": [
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.playpen",
+        "switch.turn_off"
+      ],
+      "imported_behavior_sha256": "e9f6a703af366d99617427635c5f15cdc009e48feee960cdb639a7240e717a68",
+      "behavior_change": "2026-09-22 runtime resilience audit",
+      "retirement": {
+        "date": "2026-10-10",
+        "reason": "Owner repurposed this physical Playpen/Heat500w outlet as Bath2 on ESPHome. Retire the former small-heater rule; do not transfer heater control or its source-load shutdown to bathroom power."
       }
     },
     {
