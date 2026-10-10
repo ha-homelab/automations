@@ -17,7 +17,7 @@
         for:
           minutes: 20
       target_entities:
-      - light.bathroom_two_light_l
+      - switch.bath2
       guards:
       - condition: state
         entity_id: input_boolean.bathroom_sticky

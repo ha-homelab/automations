@@ -148,6 +148,12 @@ Deploying these files does not require restarting the Home Assistant pod. Config
 
 ## Editing rules
 
+Bath2 now uses the ESPHome relay `switch.bath2`. Its motion rules, scheduled
+shutdowns, and state notifications target that relay with switch services.
+The original Tuya light remains available as `light.bath2_old` for explicit
+manual use. Motion timing, the bathroom manual override, and automation
+identities are unchanged.
+
 1. Keep the `id` stable for the lifetime of an automation. Never regenerate it when changing a name or moving a file.
 2. Keep existing `automation.*` entity IDs stable. Dashboard and integration references use those identifiers.
 3. Explain the purpose and relevant timing in English. Treat thresholds, service targets, templates, and trigger IDs as runtime behavior.

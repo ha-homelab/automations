@@ -3,7 +3,7 @@
 - id: ha_homelab_notifications_report_switch_state_changes
   alias: 'Notifications: Report switch state changes'
   description: Report switch state changes. Responds to light.led_under_cabinet_2_l, light.led_under_cabinet_l,
-    light.bathroom_two_light_l, light.50w_l, light.fireplace_led_ll, light.tiny_garland_ll, switch.tv_backlight_l,
+    switch.bath2, light.50w_l, light.fireplace_led_ll, light.tiny_garland_ll, switch.tv_backlight_l,
     switch.audio_system_hall, sensor.inewswitch_signal, switch.laser_l, switch.range_hood_l, switch.audiosystem_l,
     switch.sockets_behind_fireplace_3_l, switch.fireplace_l, switch.stage_led_l, switch.fireplace_led_ll, switch.50w_ll, switch.tv_backlight_l, switch.hall_sockets_behind_tv_3_l, switch.hall_sockets_behind_tv_2_l,
     switch.heater_l, switch.clock_l, switch.garage_opener_l, switch.mishka_bedroom_desk_lamp_l, switch.bathroom_warmer_l,
@@ -15,7 +15,7 @@
     entity_id:
     - light.led_under_cabinet_2_l
     - light.led_under_cabinet_l
-    - light.bathroom_two_light_l
+    - switch.bath2
     - light.50w_l
     - light.fireplace_led_ll
     - light.tiny_garland_ll
