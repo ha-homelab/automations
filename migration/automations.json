@@ -557,7 +557,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "ea9888988da067a60a3b3b7559b9e08ca1ba9ff840e7d0b8bb92c0630e7bb9a2",
+      "behavior_sha256": "a0d67d530b9b5211fcc9383e7dd3b6ddcd29f37450d6296c70f9e1fd52036d69",
       "references": [
         "cover.close_cover",
         "cover.dining_curtains_l",
@@ -566,7 +566,7 @@
         "cover.office_curtains_r",
         "input_boolean.curtains_sticky",
         "sun.sun",
-        "switch.dining_guard_3",
+        "switch.dining_guard",
         "switch.kitchen_guard_1",
         "switch.studio_guard_1",
         "switch.turn_off",
@@ -574,9 +574,13 @@
       ],
       "imported_behavior_sha256": "84d51ba30817ea4d0555c50e97d00983718dd1447298eb41cdf6650c26360357",
       "behavior_change": {
-        "date": "2026-10-06",
-        "reason": "Start living-room main/sheer movement by learned RF three seconds after shared socket power, then independently repeat the same target over Wi-Fi with a 180-second bound and manual-override rechecks. Preserve schedules, identities, unrelated rooms and their power-off timing.",
-        "previous_change": null
+        "date": "2026-10-10",
+        "reason": "Replace the retired Dining guard 3 with the verified ESPHome Dining guard for curtain power. Preserve schedules, conditions, delays and all other actions.",
+        "previous_change": {
+          "date": "2026-10-06",
+          "reason": "Start living-room main/sheer movement by learned RF three seconds after shared socket power, then independently repeat the same target over Wi-Fi with a 180-second bound and manual-override rechecks. Preserve schedules, identities, unrelated rooms and their power-off timing.",
+          "previous_change": null
+        }
       }
     },
     {
@@ -1886,13 +1890,13 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "27c1858a1ae72af8f3df6e16f89432506eeae8831a5b2aa3382c28cd3a39102e",
+      "behavior_sha256": "1ebdc3cdfb6e8ca5b4116136283cb91628e2107d288cbd4511d8f643bf9f80e9",
       "references": [
         "cover.dining_curtains_l",
         "cover.kitchen_curtains_l",
         "cover.open_cover",
         "input_boolean.curtains_sticky",
-        "switch.dining_guard_3",
+        "switch.dining_guard",
         "switch.kitchen_guard_1",
         "switch.studio_guard_1",
         "switch.turn_off",
@@ -1900,8 +1904,12 @@
       ],
       "imported_behavior_sha256": "d4eb53793f125d569d4372ec385cdfe41f0ef3856d67434d92f5d60e53ccae16",
       "behavior_change": {
-        "date": "2026-10-07",
-        "reason": "Wait until sunrise or 06:35, whichever is later, for kitchen/dining morning curtains; retain the manual override, original power and Wi-Fi sequence, and add the same noon cutoff as the living-room schedule."
+        "date": "2026-10-10",
+        "reason": "Replace the retired Dining guard 3 with the verified ESPHome Dining guard for curtain power. Preserve schedules, conditions, delays and all other actions.",
+        "previous_change": {
+          "date": "2026-10-07",
+          "reason": "Wait until sunrise or 06:35, whichever is later, for kitchen/dining morning curtains; retain the manual override, original power and Wi-Fi sequence, and add the same noon cutoff as the living-room schedule."
+        }
       }
     },
     {
@@ -2858,16 +2866,21 @@
         "conditions",
         "action"
       ],
-      "behavior_sha256": "28b6ba6f4e969ff4cffefa729802298ad40f68d8d8eded1689207a9aa7eeeb64",
+      "behavior_sha256": "0ab2ca484e6c18fd907a64670da52316cdfeed8683eb11580279444c5af9cb4f",
       "references": [
         "binary_sensor.rf_dinner_motion",
         "binary_sensor.rf_dinner_two_motion",
         "input_boolean.living_room_sticky",
-        "switch.dining_guard_2_dining_guard_2",
         "switch.fireplace_switch",
         "switch.living_guard2",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "28b6ba6f4e969ff4cffefa729802298ad40f68d8d8eded1689207a9aa7eeeb64",
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Remove only the retired Dining guard 2 action from the mixed motion automation. Preserve fireplace and Living guard 2 actions and do not turn on the new curtain supply from motion.",
+        "previous_change": null
+      }
     },
     {
       "order": 109,

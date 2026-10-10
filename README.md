@@ -272,3 +272,9 @@ the four migrated `light.bedroom_*` references and adds the previously omitted
 fifth garage bulb. Schedules, unrelated targets and parallel actions remain
 unchanged. Deploy with the parent configuration's coordinated registry rename,
 Garage group and household script update; see the [garage lighting runbook](https://github.com/ha-homelab/home-assistant/blob/main/docs/garage-lighting.md).
+
+Dining guard consolidation replaces the three retired LocalTuya outlets with
+`switch.dining_guard`. Morning and evening curtain rules keep their existing
+schedules, conditions, delays and cover commands. The mixed dining-motion rule
+keeps its fireplace and Living guard 2 actions; its retired Dining guard 2 action
+is removed rather than redirected to curtain power.
