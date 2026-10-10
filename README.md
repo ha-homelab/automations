@@ -1,6 +1,6 @@
 # Home Assistant automations
 
-The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **102 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
+The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **100 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
 
 The owner retired 11 obsolete rules on 2026-09-22: five guest-indicator rules,
 five legacy Tuya device/quiet-mode rules, and the unused battery-discharge capture.
@@ -297,3 +297,10 @@ The existing schedules, overrides, action order, and delays are retained.
 Bedroom guard uses `switch.bedroom_guard` (ESPHome). Rules 028 and 076 retain
 their existing evening/morning triggers, sticky override, delays and all other
 targets; only the retired Bedroom guard 3 entity reference changes.
+
+### Living lamp
+
+The former bedroom lamp outlet is now the ESPHome relay `switch.living_lamp`.
+Rules 020 and 021 are retired because they controlled only this lamp and it no
+longer belongs to bedroom motion control. Rules 074 and 112 keep their existing
+global shutdown schedule and notification behavior with the new relay target.

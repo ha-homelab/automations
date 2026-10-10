@@ -7,7 +7,7 @@
     switch.audio_system_hall, sensor.inewswitch_signal, switch.room_two_guard, switch.range_hood_l, switch.audiosystem_l,
     switch.sockets_behind_fireplace_3_l, switch.fireplace_l, switch.stage_led_l, switch.fireplace_led_ll, switch.50w_ll, switch.tv_backlight_l, switch.hall_sockets_behind_tv_3_l, switch.hall_sockets_behind_tv_2_l,
     switch.heater_l, switch.clock_l, switch.garage_opener_l, switch.room_two_bedroom_desk_lamp_l, switch.bathroom_warmer_l,
-    switch.attic_dehumidifier_l, switch.ice_maker_l, switch.bedroom_lamp_l changing to on.
+    switch.attic_dehumidifier_l, switch.ice_maker_l, switch.living_lamp changing to on.
   triggers:
     platform: state
     from: 'off'
@@ -40,7 +40,7 @@
     - switch.bathroom_warmer_l
     - switch.attic_dehumidifier_l
     - switch.ice_maker_l
-    - switch.bedroom_lamp_l
+    - switch.living_lamp
   actions:
   - action: script.notify_optional
     data:

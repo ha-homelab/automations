@@ -75,7 +75,7 @@
     - service: switch.turn_off
       entity_id: switch.room_two_bedroom_desk_lamp_l
     - service: switch.turn_off
-      entity_id: switch.bedroom_lamp_l
+      entity_id: switch.living_lamp
     - service: switch.turn_off
       entity_id: switch.dining_wall_light_2
     - service: switch.turn_off
