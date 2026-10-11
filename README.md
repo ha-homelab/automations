@@ -1,8 +1,8 @@
 # Home Assistant automations
 
-The existing iNewSwitch outlet is now **s6** after its ESPHome 2026.9.1 update.
-Rules 085/087/091/093/095/100 use `switch.s6`, and rule 112 uses
-`sensor.s6_signal`. Only entity references changed; the 750 W estimate,
+The existing iNewSwitch outlet is now **Switch06** after its ESPHome 2026.9.1 update.
+Rules 085/087/091/093/095/100 use `switch.switch06`, and rule 112 uses
+`sensor.switch06_signal`. Only entity references changed; the 750 W estimate,
 schedules, guards, delays, actions and stable automation IDs are preserved.
 
 The second KMC strip's first physical output now has the logical Recliner role.
