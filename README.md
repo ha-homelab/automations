@@ -2,8 +2,12 @@
 
 The second KMC strip's first physical output now has the logical Recliner role.
 Rule 112 follows `switch.recliner` instead of the old third-datapoint/Tablet
-alias. It also records the already deployed Flare alias from the first KMC
-migration. Existing Living lamp and Studio Guard rules keep their logical IDs
+alias. The first KMC now supplies **Moen Flo Water Monitor Power**, **Pump
+Power Enable** and **Laundry**. Rule 112 follows their new entity IDs for
+notifications only. Rules 074 and 091 omit that strip's former Fireplace and
+Stage LED targets, so lighting and surplus-power routines cannot control the
+new loads. Other targets, schedules and conditions are preserved.
+Existing Living lamp and Studio Guard rules keep their logical IDs
 and therefore follow their replacement outlets. The retained standalone plugs
 Switch01–03 do not inherit those automation roles.
 
