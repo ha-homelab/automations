@@ -28,11 +28,11 @@
     for:
       seconds: 5
   - condition: state
-    entity_id: switch.workdesk
+    entity_id: switch.air_purifier_living
     state: 'on'
   actions:
   - service: switch.turn_off
-    entity_id: switch.workdesk
+    entity_id: switch.air_purifier_living
   - service: script.notify
     data:
       message: Power above hundred off dehumidifier

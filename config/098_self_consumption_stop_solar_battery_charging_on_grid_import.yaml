@@ -28,7 +28,7 @@
     for:
       seconds: 10
   - condition: state
-    entity_id: switch.workdesk
+    entity_id: switch.air_purifier_living
     state: 'off'
     for:
       seconds: 10

@@ -30,7 +30,7 @@
   - condition: not
     conditions:
     - condition: state
-      entity_id: switch.workdesk
+      entity_id: switch.air_purifier_living
       state: 'off'
   - condition: state
     entity_id: switch.bath_fan_1st_floor

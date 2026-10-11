@@ -2,9 +2,9 @@
 # Stable entity: automation.tea_motion_off.
 - id: ha_homelab_kitchen_turn_off_tea_area_lights_after_motion_clears
   alias: 'Kitchen: Turn off tea-area lights after motion clears'
-  description: Turn off lights after the configured inactivity timeout; retry after availability recovery and every
-    minute. Recheck current motion, manual overrides and all existing guards before each device.
-  mode: single
+  description: Turn off after a new motion cycle or genuine unknown/unavailable recovery. Preserve later manual
+    ON states; recheck all original timeout, presence and override guards for each device and retry.
+  mode: parallel
   trace:
     stored_traces: 5
   use_blueprint:
@@ -17,7 +17,7 @@
         for:
           minutes: 3
       target_entities:
-      - light.led_under_cabinet_2_l
+      - switch.tea_table
       guards:
       - condition: template
         value_template: '{{ state_attr("sun.sun", "elevation") < 0.60 }}'

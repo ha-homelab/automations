@@ -178,7 +178,7 @@ class IndependentDeviceRecoveryTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_independent_motion_lights_continue_after_each_device_failure(self):
         rooms = {
-            33: ['switch.dining_wall_light_2', 'light.adining_lamp_m', 'light.arc_lamp_m'],
+            33: ['switch.dining_wall_light_2', 'switch.dining_arc_lamp', 'light.adining_lamp_m'],
             40: ['light.hall_1_m', 'light.hall_2_m'],
             83: ['light.porch_one', 'light.porch_two'],
         }
