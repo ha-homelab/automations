@@ -112,10 +112,10 @@ class SelfConsumptionRuntimeTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.calls, [('switch.turn_off', {'entity_id': ['switch.garage_floodlight']})])
 
     async def test_failed_switch_does_not_skip_later_selected_light(self):
-        self.failures.add('switch.inewswitch')
-        await self.run_actions(840, {'switch.inewswitch': 'on', 'light.dining_lights_dimmer_l': 'on'})
+        self.failures.add('switch.switch06')
+        await self.run_actions(840, {'switch.switch06': 'on', 'light.dining_lights_dimmer_l': 'on'})
         self.assertEqual(self.calls, [
-            ('switch.turn_off', {'entity_id': ['switch.inewswitch']}),
+            ('switch.turn_off', {'entity_id': ['switch.switch06']}),
             ('light.turn_off', {'entity_id': ['light.dining_lights_dimmer_l']})])
 
     async def test_failed_light_does_not_skip_later_selected_switch(self):
@@ -126,7 +126,7 @@ class SelfConsumptionRuntimeTest(unittest.IsolatedAsyncioTestCase):
             ('switch.turn_off', {'entity_id': ['switch.living_room_light_l']})])
 
     async def test_actual_selector_still_skips_missing_unknown_and_unavailable(self):
-        await self.run_actions(1000, {'switch.inewswitch': 'unavailable', 'switch.air_purifier_living': 'unknown',
+        await self.run_actions(1000, {'switch.switch06': 'unavailable', 'switch.air_purifier_living': 'unknown',
                                       'switch.tea_table': 'on'})
         self.assertEqual(self.calls, [('switch.turn_off', {'entity_id': ['switch.tea_table']})])
 
