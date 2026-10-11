@@ -2,11 +2,13 @@
 # Stable entity: automation.pump_running_for_more_than_5_minutes.
 - id: ha_homelab_water_protect_the_pump_after_five_minutes_of_high_power
   alias: 'Water: Protect the pump after five minutes of high power'
-  description: Protect the pump after five minutes of high power. Responds to sensor.pump_power above 700 for 5
-    minutes. Runs only when all configured guards pass.
+  description: >-
+    Disable pump power after shared total KMC power stays above 700 W for 5 minutes,
+    subject to the existing water-level guards. sensor.kmc_water_and_laundry_power sums
+    all three outputs and is not yet calibrated; it is not an individual pump meter.
   triggers:
   - platform: numeric_state
-    entity_id: sensor.pump_power
+    entity_id: sensor.kmc_water_and_laundry_power
     above: 700
     for:
       minutes: 5
@@ -16,7 +18,7 @@
     below: &water_102_maximum 23
   actions:
   - service: switch.turn_off
-    entity_id: switch.pump_switch
+    entity_id: switch.pump_power_enable
   - action: script.notify_optional
     data:
       notify_service: notify.roomba

@@ -10,11 +10,11 @@
     above: &water_129_minimum 27
   conditions:
   - condition: state
-    entity_id: switch.pump_switch
+    entity_id: switch.pump_power_enable
     state: 'off'
   actions:
   - service: switch.turn_on
-    entity_id: switch.pump_switch
+    entity_id: switch.pump_power_enable
   # Dispatch asynchronously: an offline valve must not block the next pump event.
   - action: script.turn_on
     target:
