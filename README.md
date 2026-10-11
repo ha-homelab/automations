@@ -1,5 +1,12 @@
 # Home Assistant automations
 
+The second KMC strip's first physical output now has the logical Recliner role.
+Rule 112 follows `switch.recliner` instead of the old third-datapoint/Tablet
+alias. It also records the already deployed Flare alias from the first KMC
+migration. Existing Living lamp and Studio Guard rules keep their logical IDs
+and therefore follow their replacement outlets. The retained standalone plugs
+Switch01–03 do not inherit those automation roles.
+
 The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **100 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
 
 The owner retired 11 obsolete rules on 2026-09-22: five guest-indicator rules,
