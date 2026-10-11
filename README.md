@@ -1,5 +1,10 @@
 # Home Assistant automations
 
+The existing iNewSwitch outlet is now **s6** after its ESPHome 2026.9.1 update.
+Rules 085/087/091/093/095/100 use `switch.s6`, and rule 112 uses
+`sensor.s6_signal`. Only entity references changed; the 750 W estimate,
+schedules, guards, delays, actions and stable automation IDs are preserved.
+
 The second KMC strip's first physical output now has the logical Recliner role.
 Rule 112 follows `switch.recliner` instead of the old third-datapoint/Tablet
 alias. The first KMC now supplies **Moen Flo Water Monitor Power**, **Pump

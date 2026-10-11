@@ -4,7 +4,7 @@
   alias: 'Notifications: Report switch state changes'
   description: Report switch state changes. Responds to switch.tea_table, switch.led_under_cabinet,
     switch.bath2, light.50w_l, light.fireplace_led_ll, light.tiny_garland_ll, switch.tv_backlight_l,
-    switch.audio_system_hall, sensor.inewswitch_signal, switch.mishka_guard, switch.range_hood_l, switch.audiosystem_l,
+    switch.audio_system_hall, sensor.s6_signal, switch.mishka_guard, switch.range_hood_l, switch.audiosystem_l,
     switch.moen_flo_water_monitor_power, switch.pump_power_enable, switch.laundry, switch.fireplace_led_ll, switch.50w_ll, switch.tv_backlight_l, switch.recliner, switch.hall_sockets_behind_tv_2_l,
     switch.heater_l, switch.clock_l, switch.garage_door_power, switch.mishka_bedroom_desk_lamp_l, switch.bathroom_warmer,
     switch.attic_dehumidifier_l, switch.ice_maker_l, switch.living_lamp changing to on.
@@ -21,7 +21,7 @@
     - light.tiny_garland_ll
     - switch.tv_backlight_l
     - switch.audio_system_hall
-    - sensor.inewswitch_signal
+    - sensor.s6_signal
     - switch.mishka_guard
     - switch.range_hood_l
     - switch.audiosystem_l

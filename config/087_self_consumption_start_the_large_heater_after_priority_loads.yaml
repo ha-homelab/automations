@@ -38,11 +38,11 @@
   - condition: not
     conditions:
     - condition: state
-      entity_id: switch.inewswitch
+      entity_id: switch.s6
       state: 'on'
   actions:
   - service: switch.turn_on
-    entity_id: switch.inewswitch
+    entity_id: switch.s6
   - service: script.notify
     data:
       message: Power below 725 heater 725

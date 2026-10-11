@@ -28,7 +28,7 @@
     for:
       seconds: 10
   - condition: state
-    entity_id: switch.inewswitch
+    entity_id: switch.s6
     state: 'on'
     for:
       seconds: 10
