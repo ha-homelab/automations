@@ -12,10 +12,10 @@
       entity_id: light.hall_1_m
     - service: light.turn_off
       entity_id: light.hall_2_m
-    - service: light.turn_off
-      entity_id: light.led_under_cabinet_2_l
-    - service: light.turn_off
-      entity_id: light.led_under_cabinet_l
+    - service: switch.turn_off
+      entity_id: switch.tea_table
+    - service: switch.turn_off
+      entity_id: switch.led_under_cabinet
     - service: light.turn_off
       entity_id: light.kitchen_lamp_m
     - service: switch.turn_off
@@ -61,8 +61,6 @@
     - service: light.turn_off
       entity_id: light.bedroom_five
     - service: switch.turn_off
-      entity_id: switch.studiowalllamp_studio_wall_lamp
-    - service: switch.turn_off
       entity_id: switch.fireplace_l
     - service: switch.turn_off
       entity_id: switch.stage_led_l
@@ -80,6 +78,8 @@
       entity_id: switch.dining_wall_light_2
     - service: switch.turn_off
       entity_id: switch.living_room_light_l
+    - service: light.turn_off
+      entity_id: light.bedroom_lamp
   mode: single
   trace:
     stored_traces: 5

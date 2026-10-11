@@ -88,19 +88,31 @@ class SelfConsumptionRuntimeTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.hass.states.get('input_boolean.modern_self_consuming').state, 'off')
 
     async def test_turn_off_payload_passes_actual_light_schema(self):
-        await self.run_actions(35, {'light.led_under_cabinet_2_l': 'on'})
-        self.assertEqual(self.calls, [('light.turn_off', {'entity_id': ['light.led_under_cabinet_2_l']})])
+        await self.run_actions(90, {'light.dining_lights_dimmer_l': 'on'})
+        self.assertEqual(self.calls, [('light.turn_off', {'entity_id': ['light.dining_lights_dimmer_l']})])
 
     async def test_turn_on_retains_brightness(self):
-        await self.run_actions(-300, {'light.led_under_cabinet_2_l': 'off'})
-        self.assertEqual(self.calls, [('light.turn_on', {'entity_id': ['light.led_under_cabinet_2_l'], 'brightness': 100})])
+        await self.run_actions(-300, {'light.dining_lights_dimmer_l': 'off'})
+        self.assertEqual(self.calls, [('light.turn_on', {'entity_id': ['light.dining_lights_dimmer_l'], 'brightness': 100})])
+
+    async def test_tea_table_uses_switch_schema_without_brightness(self):
+        await self.run_actions(-300, {'switch.tea_table': 'off'})
+        self.assertEqual(self.calls, [('switch.turn_on', {'entity_id': ['switch.tea_table']})])
+
+    async def test_garage_floodlight_keeps_108w_and_excludes_door_power(self):
+        import json
+        watt_map = json.loads(self.config['actions'][0]['variables']['watt_map'])
+        self.assertEqual(watt_map['switch.garage_floodlight'], 108)
+        self.assertNotIn('switch.garage_door_power', watt_map)
+        await self.run_actions(108, {'switch.garage_floodlight': 'on'})
+        self.assertEqual(self.calls, [('switch.turn_off', {'entity_id': ['switch.garage_floodlight']})])
 
     async def test_failed_switch_does_not_skip_later_selected_light(self):
         self.failures.add('switch.inewswitch')
-        await self.run_actions(785, {'switch.inewswitch': 'on', 'light.led_under_cabinet_2_l': 'on'})
+        await self.run_actions(840, {'switch.inewswitch': 'on', 'light.dining_lights_dimmer_l': 'on'})
         self.assertEqual(self.calls, [
             ('switch.turn_off', {'entity_id': ['switch.inewswitch']}),
-            ('light.turn_off', {'entity_id': ['light.led_under_cabinet_2_l']})])
+            ('light.turn_off', {'entity_id': ['light.dining_lights_dimmer_l']})])
 
     async def test_failed_light_does_not_skip_later_selected_switch(self):
         self.failures.add('light.dining_lights_dimmer_l')
@@ -110,9 +122,9 @@ class SelfConsumptionRuntimeTest(unittest.IsolatedAsyncioTestCase):
             ('switch.turn_off', {'entity_id': ['switch.living_room_light_l']})])
 
     async def test_actual_selector_still_skips_missing_unknown_and_unavailable(self):
-        await self.run_actions(1000, {'switch.inewswitch': 'unavailable', 'switch.playpen': 'unknown',
-                                      'light.led_under_cabinet_2_l': 'on'})
-        self.assertEqual(self.calls, [('light.turn_off', {'entity_id': ['light.led_under_cabinet_2_l']})])
+        await self.run_actions(1000, {'switch.inewswitch': 'unavailable', 'switch.air_purifier_living': 'unknown',
+                                      'switch.tea_table': 'on'})
+        self.assertEqual(self.calls, [('switch.turn_off', {'entity_id': ['switch.tea_table']})])
 
     async def test_schedule_guard_mode_and_empty_selection_are_preserved(self):
         self.assertEqual(self.config['triggers'], [{'platform': 'time_pattern', 'seconds': '/2'}])

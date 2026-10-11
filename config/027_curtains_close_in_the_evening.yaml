@@ -20,7 +20,7 @@
       - service: switch.turn_on
         entity_id: switch.kitchen_guard
       - service: switch.turn_on
-        entity_id: switch.studio_guard_1
+        entity_id: switch.studio_guard
       - service: switch.turn_on
         entity_id: switch.dining_guard
       - delay: 00:01:30
@@ -36,7 +36,7 @@
       - service: switch.turn_off
         entity_id: switch.kitchen_guard
       - service: switch.turn_off
-        entity_id: switch.studio_guard_1
+        entity_id: switch.studio_guard
     - sequence:
       - action: script.living_curtains_move
         data:
