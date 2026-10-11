@@ -29,7 +29,7 @@
       seconds: 5
   actions:
   - service: switch.turn_on
-    entity_id: switch.workdesk
+    entity_id: switch.air_purifier_living
   - service: script.notify
     data:
       message: 'Power below 100: Dehumidifier'

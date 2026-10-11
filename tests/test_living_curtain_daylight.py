@@ -147,7 +147,7 @@ class KitchenDiningCurtainDaylightTest(MorningDaylightCases, unittest.IsolatedAs
     entity_id = 'automation.open_curtains_in_the_morning'
     services = [('switch', 'turn_on'), ('cover', 'open_cover'), ('switch', 'turn_off')]
     expected_calls = [
-        ('switch', 'turn_on', {'entity_id': ['switch.studio_guard_1']}),
+        ('switch', 'turn_on', {'entity_id': ['switch.studio_guard']}),
         ('switch', 'turn_on', {'entity_id': ['switch.dining_guard']}),
         ('switch', 'turn_on', {'entity_id': ['switch.kitchen_guard']}),
         ('cover', 'open_cover', {'entity_id': ['cover.kitchen_curtains_l']}),
@@ -158,7 +158,7 @@ class KitchenDiningCurtainDaylightTest(MorningDaylightCases, unittest.IsolatedAs
     def prepare_actions(self, rule):
         # Preserve the production timing; only the private test copy skips waiting.
         self.assertEqual(rule['actions'], [
-            {'service': 'switch.turn_on', 'entity_id': 'switch.studio_guard_1'},
+            {'service': 'switch.turn_on', 'entity_id': 'switch.studio_guard'},
             {'service': 'switch.turn_on', 'entity_id': 'switch.dining_guard'},
             {'service': 'switch.turn_on', 'entity_id': 'switch.kitchen_guard'},
             {'delay': '00:01:30'},

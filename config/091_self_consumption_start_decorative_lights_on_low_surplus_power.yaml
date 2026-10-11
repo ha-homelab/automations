@@ -33,15 +33,15 @@
     for:
       seconds: 10
   - condition: state
-    entity_id: switch.workdesk
+    entity_id: switch.air_purifier_living
     state: 'on'
     for:
       seconds: 10
   actions:
   - service: switch.turn_on
     entity_id: switch.stage_led_l
-  - service: light.turn_on
-    entity_id: light.led_under_cabinet_2_l
+  - service: switch.turn_on
+    entity_id: switch.tea_table
   - service: script.notify
     data:
       message: Power below ten 5

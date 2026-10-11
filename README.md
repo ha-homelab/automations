@@ -301,6 +301,79 @@ targets; only the retired Bedroom guard 3 entity reference changes.
 ### Living lamp
 
 The former bedroom lamp outlet is now the ESPHome relay `switch.living_lamp`.
-Rules 020 and 021 are retired because they controlled only this lamp and it no
-longer belongs to bedroom motion control. Rules 074 and 112 keep their existing
-global shutdown schedule and notification behavior with the new relay target.
+Rules 020 and 021 were initially retired when this outlet moved. They are now
+restored for the separate Matter `light.bedroom_lamp`, preserving the original
+RF sensor, evening/sun guards, three-minute inactivity timeout and Bedroom sticky
+override. The Living lamp outlet stays independent. Both household shutdown
+automations include the new Bedroom Lamp; rule 112 uses the Living lamp relay.
+
+### Studio guard
+
+The converted WP5 outlet uses `switch.studio_guard` / Studio guard. Rules 027
+and 078 retain their existing curtain schedules, overrides, delays, and all
+other targets; only the former `switch.studio_guard_1` target changes.
+
+### Bathroom warmer
+
+The converted YM-WS-1 outlet uses `switch.bathroom_warmer` / Bathroom warmer.
+Rule 019 retains the one-minute off timer and restores power only while
+`input_boolean.bath_warmer_sticky` is off. Rule 112 retains its existing
+state-change notifications. Only the retired `switch.bathroom_warmer_l`
+references change. The root configuration owns the Away Devices scenes and
+the Lovelace row, which use the same canonical relay.
+
+### Dining Arc lamp
+
+The former Studio wall-lamp controller is now `switch.dining_arc_lamp`.
+Its old motion rules 110 and 111 are retired. Rules 074 and 075 drop only
+the old lamp shutdown action; rule 085 drops only its former 35 W load-map
+entry. The old Studio motion behavior is not carried to the new room. Dining rules
+031 and 033 additionally control the new relay alongside the wall lights,
+using the existing two Dining motion sensors, sun guards, Dining sticky
+override, five-minute off delay, and recovery behavior.
+The owner explicitly retained `input_boolean.studio_sticky`, its Office
+button, and notification rules 041 and 042. Other lighting targets and
+shared-rule behavior are unchanged.
+
+## Dining Media guard
+
+`switch.dining_media_guard` restores the former Dining guard 2 media/printer
+power role. Rule 108 turns it on before the unchanged fireplace and Living guard
+actions. Its action uses `continue_on_error`, so a failed media outlet does not
+block the existing devices; failures from those later devices cannot block the
+media outlet. Both RF dining motion triggers and `input_boolean.living_room_sticky`
+remain unchanged. The separate `switch.dining_guard` still powers only the curtains.
+
+The historical evening-off rule 107 remains retired. The root HA package
+`dining_media_guard_evening.yaml` now provides a separate media-only replacement,
+using the owner-selected `switch.living_lamp`: off for 15 minutes, still off, sun
+below -2 degrees, and `input_boolean.living_room_sticky` off. It turns off only
+`switch.dining_media_guard`, with no fireplace dependency. Dining Arc lamp and
+the Matter Bedroom Lamp (formerly `light.arc_lamp_m`) are distinct devices and
+do not trigger this rule. The
+existing fireplace and Living guard behavior remains unchanged.
+
+## Air purifier living
+
+The former `switch.workdesk` is now the ESPHome relay
+`switch.air_purifier_living`, displayed as **Air purifier living**. Rules 085,
+087, 088, 091, 096 and 098 use its new entity ID. This is an identity rename:
+the existing 235 W assumption, grid-power thresholds, priority conditions,
+10-second state checks, other timers and all manual overrides are unchanged.
+The original role in retired automation history remains historical evidence.
+
+## MPPT fan
+
+The former `switch.old_lamp` outlet is now `switch.mppt_fan`. Rules 123 and
+124 retain their existing individual solar/power thresholds, five-minute
+timers, relay-state guards, Heater Three actions, and notifications. This is
+an entity migration, not a new aggregate-power or temperature control policy.
+
+## Manual switching and motion timeouts
+
+All 11 motion-timeout blueprint instances protect ordinary manual OFF-to-ON
+use until a new motion cycle. Quick recovery accepts only unknown/unavailable
+to ON and tracks each recovered device separately. Existing timeouts and
+solar, schedule and sticky conditions remain in force. The root configuration
+provides the matching blueprint and its isolated regression tests; deploy these
+pinned changes together. Rules 110 and 111 remain retired.

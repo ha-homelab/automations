@@ -15,8 +15,8 @@
     entity_id: input_boolean.kitchen_sticky
     state: 'off'
   actions:
-  - service: light.turn_on
-    entity_id: light.led_under_cabinet_2_l
+  - service: switch.turn_on
+    entity_id: switch.tea_table
   mode: single
   trace:
     stored_traces: 5

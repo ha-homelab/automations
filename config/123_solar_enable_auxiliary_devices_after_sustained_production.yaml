@@ -34,11 +34,11 @@
       minutes: 5
   conditions:
   - condition: state
-    entity_id: switch.old_lamp
+    entity_id: switch.mppt_fan
     state: 'off'
   actions:
   - service: switch.turn_on
-    entity_id: switch.old_lamp
+    entity_id: switch.mppt_fan
   - service: switch.turn_on
     entity_id: switch.heater_three
   - service: script.notify

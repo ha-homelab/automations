@@ -26,11 +26,11 @@
   - service: switch.turn_on
     entity_id: switch.dining_wall_light_2
     continue_on_error: true
-  - service: light.turn_on
-    entity_id: light.adining_lamp_m
+  - service: switch.turn_on
+    entity_id: switch.dining_arc_lamp
     continue_on_error: true
   - service: light.turn_on
-    entity_id: light.arc_lamp_m
+    entity_id: light.adining_lamp_m
     continue_on_error: true
   mode: single
   trace:

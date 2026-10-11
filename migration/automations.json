@@ -174,7 +174,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "6b9a03fe3a4dbf4af80656ee247fb8e4dab2515eff424e0b078c2f105bffcc8c",
+      "behavior_sha256": "6fef9d8c775c2ff0592f67845c0d12048ec69d8cfd5a4ad0478fca3fcccfe239",
       "references": [
         "binary_sensor.rf_restroom_one_motion",
         "input_boolean.bathroom_sticky",
@@ -182,7 +182,11 @@
         "motion_light_off.yaml"
       ],
       "imported_behavior_sha256": "d0bc0a82b26747838273680494d031dac3950a65222b1c1cc04fcb8f3e127c58",
-      "behavior_change": "2026-09-22 motion-light availability recovery; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel."
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Apply shared per-device manual-ON protection and genuine availability recovery. Use parallel scoped recovery runs so one failed device cannot block another; preserve all target identities, motion timeouts, sun/time/sticky guards and follow-up actions. Replace the Counter-only last_triggered workaround with the common policy.",
+        "previous_change": "2026-09-22 motion-light availability recovery; 2026-09-22: owner-approved retirement of missing entities; TV guards use the same local Tuya device/channel."
+      }
     },
     {
       "order": 14,
@@ -290,7 +294,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "350396e5768d1e3d100ed3ba4bf6e17b442a5ff775b36460802d0fcf9610f33e",
+      "behavior_sha256": "40a7a12c2f2fce6ba21d685475be946b209608528da5d480d69a79f4797d956d",
       "references": [
         "binary_sensor.rf_studio_motion",
         "input_boolean.bathroom_sticky",
@@ -300,8 +304,12 @@
       "imported_behavior_sha256": "13c56240d6c57e5967201cc42c0a83f0b149446b78d523100c083af40b4ebfcc",
       "behavior_change": {
         "date": "2026-10-10",
-        "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
-        "previous_change": "2026-09-22 motion-light availability recovery"
+        "reason": "Apply shared per-device manual-ON protection and genuine availability recovery. Use parallel scoped recovery runs so one failed device cannot block another; preserve all target identities, motion timeouts, sun/time/sticky guards and follow-up actions. Replace the Counter-only last_triggered workaround with the common policy.",
+        "previous_change": {
+          "date": "2026-10-10",
+          "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
+          "previous_change": "2026-09-22 motion-light availability recovery"
+        }
       }
     },
     {
@@ -359,12 +367,109 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "94c66c5514ad490930e500a105cb9fea3d800dc09a3abdbf1c60fc8309d55162",
+      "behavior_sha256": "56a80b77a510d6dceadb9e47393bc2d1fbe371648038cc3fb3caa040d584a4f6",
       "references": [
         "input_boolean.bath_warmer_sticky",
-        "switch.bathroom_warmer_l",
+        "switch.bathroom_warmer",
         "switch.turn_on"
-      ]
+      ],
+      "imported_behavior_sha256": "94c66c5514ad490930e500a105cb9fea3d800dc09a3abdbf1c60fc8309d55162",
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Use the converted Bathroom warmer ESPHome relay. Preserve the one-minute off timer, sticky override, existing notification actions, and unrelated targets."
+      }
+    },
+    {
+      "order": 20,
+      "file": "config/020_bedroom_turn_off_lights_after_motion_clears.yaml",
+      "source_file": "automations/bedroom_motion_off.yaml",
+      "source_index": 0,
+      "previous_alias": "Bedroom Motion off",
+      "alias": "Bedroom: Turn off lights after motion clears",
+      "entity_id": "automation.bedroom_motion_off",
+      "previous_id": null,
+      "id": "ha_homelab_bedroom_turn_off_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Bedroom Motion off",
+        "description": "Bedroom Motion off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "cd1b5e03bc25dfe7bf8595ba9f2807d17b7246ff9850543adb4e640395d2442f",
+      "references": [
+        "binary_sensor.rf_bedroom_motion",
+        "input_boolean.bedroom_sticky",
+        "light.bedroom_lamp",
+        "light.turn_off",
+        "sun.sun"
+      ],
+      "imported_behavior_sha256": "15034acdbc86ce5fb6954a7e3624496cbf7ad7ac7bbff00f57d3c6e0d9adda79",
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Apply shared per-device manual-ON protection and genuine availability recovery. Use parallel scoped recovery runs so one failed device cannot block another; preserve all target identities, motion timeouts, sun/time/sticky guards and follow-up actions. Replace the Counter-only last_triggered workaround with the common policy.",
+        "previous_change": {
+          "date": "2026-10-10",
+          "reason": "Restore bedroom motion with its original sensor, solar/time guards, three-minute delay and sticky override, targeting the relocated Matter Bedroom Lamp. Include that lamp in both requested shutdown scenarios and remove only its former dining motion action.",
+          "previous_change": "2026-09-22 motion-light availability recovery"
+        }
+      },
+      "reactivation": {
+        "date": "2026-10-10",
+        "reason": "Owner assigned the Matter Bedroom Lamp and requested restoration of bedroom motion control. The former outlet remains Living lamp.",
+        "previous_retirement": {
+          "date": "2026-10-10",
+          "reason": "The sole controlled lamp moved from the bedroom to Living lamp. The owner explicitly retired bedroom motion control for this lamp."
+        }
+      }
+    },
+    {
+      "order": 21,
+      "file": "config/021_bedroom_turn_on_lights_after_motion.yaml",
+      "source_file": "automations/bedroom_motion_triggered.yaml",
+      "source_index": 0,
+      "previous_alias": "Bedroom Motion triggered",
+      "alias": "Bedroom: Turn on lights after motion",
+      "entity_id": "automation.bedroom_motion_triggered",
+      "previous_id": null,
+      "id": "ha_homelab_bedroom_turn_on_lights_after_motion",
+      "previous_metadata": {
+        "alias": "Bedroom Motion triggered",
+        "description": "Bedroom Motion triggered"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "019303410b93d22549e912e7f205c52e6f9eb4ae62cfbbd4d9445f838cb90cef",
+      "references": [
+        "binary_sensor.rf_bedroom_motion",
+        "input_boolean.bedroom_sticky",
+        "light.bedroom_lamp",
+        "light.turn_on",
+        "sun.sun"
+      ],
+      "reactivation": {
+        "date": "2026-10-10",
+        "reason": "Owner assigned the Matter Bedroom Lamp and requested restoration of bedroom motion control. The former outlet remains Living lamp.",
+        "previous_retirement": {
+          "date": "2026-10-10",
+          "reason": "The sole controlled lamp moved from the bedroom to Living lamp. The owner explicitly retired bedroom motion control for this lamp."
+        }
+      },
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Restore bedroom motion with its original sensor, solar/time guards, three-minute delay and sticky override, targeting the relocated Matter Bedroom Lamp. Include that lamp in both requested shutdown scenarios and remove only its former dining motion action.",
+        "previous_change": null
+      },
+      "imported_behavior_sha256": "b0b300d6bf6271ff623c66f0f2c6062ff83b8cd150f4509f12bc5054961a688a"
     },
     {
       "order": 22,
@@ -507,7 +612,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "b0a382f04d7918b8603a4d30db7cf4a6362d9e7409ce59feb1826329c936bf2a",
+      "behavior_sha256": "6fa0c917e7eb1c92014ce1537d1470232b14e092cb419d2271b8f8e75de317d6",
       "references": [
         "cover.close_cover",
         "cover.dining_curtains_l",
@@ -518,21 +623,25 @@
         "sun.sun",
         "switch.dining_guard",
         "switch.kitchen_guard",
-        "switch.studio_guard_1",
+        "switch.studio_guard",
         "switch.turn_off",
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "84d51ba30817ea4d0555c50e97d00983718dd1447298eb41cdf6650c26360357",
       "behavior_change": {
         "date": "2026-10-10",
-        "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Mishka guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
+        "reason": "Replace Studio guard 1 with the canonical ESPHome Studio guard relay; retain all timing, conditions, curtain actions, and other power guards.",
         "previous_change": {
           "date": "2026-10-10",
-          "reason": "Replace the retired Dining guard 3 with the verified ESPHome Dining guard for curtain power. Preserve schedules, conditions, delays and all other actions.",
+          "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Mishka guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
           "previous_change": {
-            "date": "2026-10-06",
-            "reason": "Start living-room main/sheer movement by learned RF three seconds after shared socket power, then independently repeat the same target over Wi-Fi with a 180-second bound and manual-override rechecks. Preserve schedules, identities, unrelated rooms and their power-off timing.",
-            "previous_change": null
+            "date": "2026-10-10",
+            "reason": "Replace the retired Dining guard 3 with the verified ESPHome Dining guard for curtain power. Preserve schedules, conditions, delays and all other actions.",
+            "previous_change": {
+              "date": "2026-10-06",
+              "reason": "Start living-room main/sheer movement by learned RF three seconds after shared socket power, then independently repeat the same target over Wi-Fi with a 180-second bound and manual-override rechecks. Preserve schedules, identities, unrelated rooms and their power-off timing.",
+              "previous_change": null
+            }
           }
         }
       }
@@ -632,7 +741,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "2f879f9e49809a5833be04e8a1a88e2dacbba42f259bf4f5ddc38951079a8770",
+      "behavior_sha256": "06fe2218ff1335f74e319627033ec4089de58a7cac7009535c6d8b66cd60040e",
       "references": [
         "binary_sensor.rf_dinner_motion",
         "binary_sensor.rf_dinner_motion_two",
@@ -643,13 +752,22 @@
         "script.notify_mqtt_log",
         "sun.sun",
         "switch.dining_wall_light_2",
-        "switch.turn_off"
+        "switch.turn_off",
+        "switch.dining_arc_lamp"
       ],
       "imported_behavior_sha256": "2e710cffb943aa8c788b0359168df859c4aabf30b7e76d80fc88363928479d32",
       "behavior_change": {
-        "date": "2026-09-24",
-        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
-        "previous_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
+        "date": "2026-10-10",
+        "reason": "Apply shared per-device manual-ON protection and genuine availability recovery. Use parallel scoped recovery runs so one failed device cannot block another; preserve all target identities, motion timeouts, sun/time/sticky guards and follow-up actions. Replace the Counter-only last_triggered workaround with the common policy.",
+        "previous_change": {
+          "date": "2026-10-10",
+          "reason": "Add Dining Arc lamp to the existing Dining room wall-light motion on/off pair. Preserve sensors, sun guards, dining sticky override, five-minute off delay, recovery behavior, and all current targets.",
+          "previous_change": {
+            "date": "2026-09-24",
+            "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+            "previous_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
+          }
+        }
       }
     },
     {
@@ -673,27 +791,35 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "b6b67c970c0357dce855d4791c18109ca7024c12e6e8bb3822e54c2896326898",
+      "behavior_sha256": "2b59c07d01e73688d48dfb6a75523db9de7f03ea7daa29105e7934cc8e4464fe",
       "references": [
         "binary_sensor.rf_dinner_motion",
         "binary_sensor.rf_dinner_motion_two",
         "input_boolean.dining_room_sticky",
-        "light.arc_lamp_m",
         "light.adining_lamp_m",
         "light.turn_on",
         "script.notify_mqtt_log",
         "sun.sun",
+        "switch.dining_arc_lamp",
         "switch.dining_wall_light_2",
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "614f8816247fd14abce3c770d2bfe5976616f0c654259492d58682a1ee7cbc93",
       "behavior_change": {
-        "date": "2026-09-28",
-        "reason": "Continue to independent room lighting targets after a device service failure; preserve action order, targets, payloads, triggers and guards.",
+        "date": "2026-10-10",
+        "reason": "Restore bedroom motion with its original sensor, solar/time guards, three-minute delay and sticky override, targeting the relocated Matter Bedroom Lamp. Include that lamp in both requested shutdown scenarios and remove only its former dining motion action.",
         "previous_change": {
-          "date": "2026-09-24",
-          "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
-          "previous_change": "2026-09-22 runtime resilience audit"
+          "date": "2026-10-10",
+          "reason": "Add Dining Arc lamp to the existing Dining room wall-light motion on/off pair. Preserve sensors, sun guards, dining sticky override, five-minute off delay, recovery behavior, and all current targets.",
+          "previous_change": {
+            "date": "2026-09-28",
+            "reason": "Continue to independent room lighting targets after a device service failure; preserve action order, targets, payloads, triggers and guards.",
+            "previous_change": {
+              "date": "2026-09-24",
+              "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+              "previous_change": "2026-09-22 runtime resilience audit"
+            }
+          }
         }
       }
     },
@@ -819,7 +945,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "9190652ecd2902ecaedc94df26e7a530fd260552be264d503ea6a0501ccc9cb5",
+      "behavior_sha256": "629cb20641a2fbabb838d98f459d87968a78c85d032c9219e4b68e324e953919",
       "references": [
         "binary_sensor.rf_hallway_motion",
         "binary_sensor.rf_hallway_two_motion",
@@ -830,7 +956,11 @@
         "sun.sun"
       ],
       "imported_behavior_sha256": "8bb136dc967026ef2c22357cd9c555da84ed42cf50813a4c49751b1cda46c321",
-      "behavior_change": "2026-09-22 motion-light availability recovery"
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Apply shared per-device manual-ON protection and genuine availability recovery. Use parallel scoped recovery runs so one failed device cannot block another; preserve all target identities, motion timeouts, sun/time/sticky guards and follow-up actions. Replace the Counter-only last_triggered workaround with the common policy.",
+        "previous_change": "2026-09-22 motion-light availability recovery"
+      }
     },
     {
       "order": 39,
@@ -1095,7 +1225,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "80ef533e23f1466f0052cef8b149fac52db20676961874999d1a358b91a61f47",
+      "behavior_sha256": "92d9af224dd1e6d1a0df39640dc26c5f01e389802cbae956089574870e6d7ef0",
       "references": [
         "group.kitchen_motion",
         "input_boolean.kitchen_sticky",
@@ -1105,9 +1235,13 @@
       ],
       "imported_behavior_sha256": "ed8f774c2968fbd09f16b3f2aa66427c2ed597e14248dc984cdc87e8ba5109aa",
       "behavior_change": {
-        "date": "2026-09-24",
-        "reason": "Retire Postbox and Presence Sensor 1 dependencies. Keep all remaining RF motion triggers, inactivity durations, targets, guards and notifications.",
-        "previous_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
+        "date": "2026-10-10",
+        "reason": "Apply shared per-device manual-ON protection and genuine availability recovery. Use parallel scoped recovery runs so one failed device cannot block another; preserve all target identities, motion timeouts, sun/time/sticky guards and follow-up actions. Replace the Counter-only last_triggered workaround with the common policy.",
+        "previous_change": {
+          "date": "2026-09-24",
+          "reason": "Retire Postbox and Presence Sensor 1 dependencies. Keep all remaining RF motion triggers, inactivity durations, targets, guards and notifications.",
+          "previous_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
+        }
       }
     },
     {
@@ -1131,7 +1265,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "1f527f2a8c4cbb52415ad19db412c95716700855bd8c406a4065a83d97c5edfc",
+      "behavior_sha256": "995a220ca7f8ab9097ea11b8300e16a52503bb31f3620a7271d29929cd10e804",
       "references": [
         "group.kitchen_motion",
         "input_boolean.kitchen_sticky",
@@ -1141,7 +1275,11 @@
         "sun.sun"
       ],
       "imported_behavior_sha256": "f1b1853f9effef7b3cc4273c2e0aa586d1ddd3f2e623bf1bdc212bacfc3ec428",
-      "behavior_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Apply shared per-device manual-ON protection and genuine availability recovery. Use parallel scoped recovery runs so one failed device cannot block another; preserve all target identities, motion timeouts, sun/time/sticky guards and follow-up actions. Replace the Counter-only last_triggered workaround with the common policy.",
+        "previous_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
+      }
     },
     {
       "order": 49,
@@ -1188,19 +1326,23 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "083a2e8111595c9f4d82cf74e56d66df56ebda46e33e8d00720ea458eb553dd0",
+      "behavior_sha256": "e715aac928f608b486e3797362a7d1abdebc4cad0151388f5ce09f569a2b666f",
       "references": [
         "binary_sensor.rf_counter_motion",
         "input_boolean.kitchen_sticky",
-        "light.led_under_cabinet_l",
-        "light.turn_on",
-        "script.notify_mqtt_log"
+        "script.notify_mqtt_log",
+        "switch.led_under_cabinet",
+        "switch.turn_on"
       ],
       "imported_behavior_sha256": "862404e8c2400e985c92ba49e33841611d14b3175a9441af6e1b81dbae336f52",
       "behavior_change": {
-        "date": "2026-09-24",
-        "reason": "Retire Postbox and Presence Sensor 1 dependencies. Keep all remaining RF motion triggers, inactivity durations, targets, guards and notifications.",
-        "previous_change": "2026-09-22 runtime resilience audit"
+        "date": "2026-10-10",
+        "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
+        "previous_change": {
+          "date": "2026-09-24",
+          "reason": "Retire Postbox and Presence Sensor 1 dependencies. Keep all remaining RF motion triggers, inactivity durations, targets, guards and notifications.",
+          "previous_change": "2026-09-22 runtime resilience audit"
+        }
       }
     },
     {
@@ -1224,20 +1366,28 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "62a3680294434903152db99a65ab330eae4cbac12399df934ba6ae386a0c6f27",
+      "behavior_sha256": "739a8037322df77e6d67de48496d234143037c8f1056d64f415748fc479e95e0",
       "references": [
         "binary_sensor.rf_counter_motion",
-        "light.led_under_cabinet_l",
-        "script.notify_mqtt_log"
+        "script.notify_mqtt_log",
+        "switch.led_under_cabinet"
       ],
       "imported_behavior_sha256": "f2ba968120c1a7c336c6c4d821ee51fe433ac06f3e964f26aef85b3cf550a206",
       "behavior_change": {
-        "date": "2026-10-07",
-        "reason": "Restrict quick recovery to unknown/unavailable-to-on. Keep ordinary manual off/on states until a new motion cycle, preserve authorized failed-command retries, and respect Kitchen sticky. Deploy with the optional recovery_from_states blueprint input.",
+        "date": "2026-10-10",
+        "reason": "Apply shared per-device manual-ON protection and genuine availability recovery. Use parallel scoped recovery runs so one failed device cannot block another; preserve all target identities, motion timeouts, sun/time/sticky guards and follow-up actions. Replace the Counter-only last_triggered workaround with the common policy.",
         "previous_change": {
-          "date": "2026-09-24",
-          "reason": "Retire Postbox and Presence Sensor 1 dependencies. Keep all remaining RF motion triggers, inactivity durations, targets, guards and notifications.",
-          "previous_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
+          "date": "2026-10-10",
+          "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
+          "previous_change": {
+            "date": "2026-10-07",
+            "reason": "Restrict quick recovery to unknown/unavailable-to-on. Keep ordinary manual off/on states until a new motion cycle, preserve authorized failed-command retries, and respect Kitchen sticky. Deploy with the optional recovery_from_states blueprint input.",
+            "previous_change": {
+              "date": "2026-09-24",
+              "reason": "Retire Postbox and Presence Sensor 1 dependencies. Keep all remaining RF motion triggers, inactivity durations, targets, guards and notifications.",
+              "previous_change": "2026-09-22 motion-light availability recovery; 2026-09-22 runtime resilience audit"
+            }
+          }
         }
       }
     },
@@ -1292,19 +1442,23 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "d6344eaad2c9acfc6c39656a25594f60944c1a49823d31d7d7196dc7e9645f82",
+      "behavior_sha256": "765af44028219a3432bba8d4c98770565317ea67e6f3f774c3e18e0908cf7c27",
       "references": [
         "binary_sensor.rf_tea_motion",
         "input_boolean.kitchen_sticky",
-        "light.led_under_cabinet_2_l",
-        "light.turn_on",
-        "sun.sun"
+        "sun.sun",
+        "switch.tea_table",
+        "switch.turn_on"
       ],
       "imported_behavior_sha256": "4451c5e928b8690f246d81f6f43aa7541cae8b2034714031dd80e194b46171ec",
       "behavior_change": {
-        "date": "2026-09-24",
-        "reason": "Retire Postbox and Presence Sensor 1 dependencies. Keep all remaining RF motion triggers, inactivity durations, targets, guards and notifications.",
-        "previous_change": null
+        "date": "2026-10-10",
+        "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
+        "previous_change": {
+          "date": "2026-09-24",
+          "reason": "Retire Postbox and Presence Sensor 1 dependencies. Keep all remaining RF motion triggers, inactivity durations, targets, guards and notifications.",
+          "previous_change": null
+        }
       }
     },
     {
@@ -1328,18 +1482,26 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "f392fd6c9aea051c62b70cf7e156f0f198e860bc351dd01ca3e058a3127a67fd",
+      "behavior_sha256": "db8898832366c72ef7dfa9cb1d8efff769908b299804c7f78996405e8ab8a286",
       "references": [
         "binary_sensor.rf_tea_motion",
         "input_boolean.kitchen_sticky",
-        "light.led_under_cabinet_2_l",
-        "sun.sun"
+        "sun.sun",
+        "switch.tea_table"
       ],
       "imported_behavior_sha256": "41b3225829fbe4b2e7b1eeb69ae4fb20d37bc3d78e9af6a2823d5f898e569bc2",
       "behavior_change": {
-        "date": "2026-09-24",
-        "reason": "Retire Postbox and Presence Sensor 1 dependencies. Keep all remaining RF motion triggers, inactivity durations, targets, guards and notifications.",
-        "previous_change": "2026-09-22 motion-light availability recovery"
+        "date": "2026-10-10",
+        "reason": "Apply shared per-device manual-ON protection and genuine availability recovery. Use parallel scoped recovery runs so one failed device cannot block another; preserve all target identities, motion timeouts, sun/time/sticky guards and follow-up actions. Replace the Counter-only last_triggered workaround with the common policy.",
+        "previous_change": {
+          "date": "2026-10-10",
+          "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
+          "previous_change": {
+            "date": "2026-09-24",
+            "reason": "Retire Postbox and Presence Sensor 1 dependencies. Keep all remaining RF motion triggers, inactivity durations, targets, guards and notifications.",
+            "previous_change": "2026-09-22 motion-light availability recovery"
+          }
+        }
       }
     },
     {
@@ -1363,7 +1525,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "ddc64decaca374090098934653be5a1544385fde7464b2df098a49d1d0ff3ca9",
+      "behavior_sha256": "124a58766fefe22df5231d88d43752f058c24e9f1e6747d236d4dce9025d3a84",
       "references": [
         "binary_sensor.rf_lobby_motion",
         "input_boolean.lobby_sticky",
@@ -1372,7 +1534,11 @@
         "switch.turn_off"
       ],
       "imported_behavior_sha256": "9e24fef098ba921ed2e0b74252d4dadf50306637be94cdba2eebc8d5da899cfc",
-      "behavior_change": "2026-09-22 motion-light availability recovery"
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Apply shared per-device manual-ON protection and genuine availability recovery. Use parallel scoped recovery runs so one failed device cannot block another; preserve all target identities, motion timeouts, sun/time/sticky guards and follow-up actions. Replace the Counter-only last_triggered workaround with the common policy.",
+        "previous_change": "2026-09-22 motion-light availability recovery"
+      }
     },
     {
       "order": 64,
@@ -1639,14 +1805,14 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "3743f5f5907408891659db7f5d666dc15c8a88ce9bac6965d7ad8204d2563027",
+      "behavior_sha256": "1cf41594b25c287d023f03241f51440cd73d45035bf28c12f5b0b831989e9dc8",
       "references": [
         "light.50w_l",
         "light.backdoor_porch",
         "light.balcony",
         "light.bathroom_mirror_light",
-        "switch.bath2",
         "light.bedroom_five",
+        "light.bedroom_lamp",
         "light.bedroom_light_dimmer_l",
         "light.dining_lights_dimmer_l",
         "light.fireplace_led_ll",
@@ -1661,41 +1827,53 @@
         "light.hall_1_m",
         "light.hall_2_m",
         "light.kitchen_lamp_m",
-        "light.led_under_cabinet_2_l",
-        "light.led_under_cabinet_l",
         "light.living_wall_dimmer_l",
         "light.porch_one",
         "light.porch_two",
         "light.tiny_garland_ll",
         "light.turn_off",
         "switch.50w_ll",
-        "switch.living_lamp",
+        "switch.bath2",
         "switch.dining_wall_light_2",
         "switch.fireplace_l",
         "switch.fireplace_led_ll",
+        "switch.led_under_cabinet",
+        "switch.living_lamp",
         "switch.living_room_light_l",
         "switch.mishka_bedroom_desk_lamp_l",
         "switch.stage_led_l",
-        "switch.studiowalllamp_studio_wall_lamp",
+        "switch.tea_table",
         "switch.turn_off",
         "switch.tv_backlight_l"
       ],
       "imported_behavior_sha256": "27f40891a35eb2eeb33f2f8dda8ab96031468efae7af5b2d7d104f24b5f0eeb4",
       "behavior_change": {
         "date": "2026-10-10",
-        "reason": "Retarget the converted bedroom lamp outlet as Living lamp; retain the existing global shutdown and notification behavior.",
+        "reason": "Restore bedroom motion with its original sensor, solar/time guards, three-minute delay and sticky override, targeting the relocated Matter Bedroom Lamp. Include that lamp in both requested shutdown scenarios and remove only its former dining motion action.",
         "previous_change": {
           "date": "2026-10-10",
-          "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
+          "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
           "previous_change": {
-            "date": "2026-10-07",
-            "reason": "Owner renamed all five ZHA garage light entities and added the previously omitted fifth bulb to scheduled shutdown. Preserve all other targets, parallel actions and trigger times.",
+            "date": "2026-10-10",
+            "reason": "Remove only the former Studio lamp from shared shutdown/load-selection rules after its move to Dining Arc lamp; preserve all other behavior.",
             "previous_change": {
-              "date": "2026-09-25",
-              "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+              "date": "2026-10-10",
+              "reason": "Retarget the converted bedroom lamp outlet as Living lamp; retain the existing global shutdown and notification behavior.",
               "previous_change": {
-                "date": "2026-09-24",
-                "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+                "date": "2026-10-10",
+                "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
+                "previous_change": {
+                  "date": "2026-10-07",
+                  "reason": "Owner renamed all five ZHA garage light entities and added the previously omitted fifth bulb to scheduled shutdown. Preserve all other targets, parallel actions and trigger times.",
+                  "previous_change": {
+                    "date": "2026-09-25",
+                    "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+                    "previous_change": {
+                      "date": "2026-09-24",
+                      "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+                    }
+                  }
+                }
               }
             }
           }
@@ -1720,14 +1898,14 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "92aca9748e0915eceb67935b3f1b55cbc3461d3dd2308ef93e0648dfa530e04d",
+      "behavior_sha256": "a747c229d58e917223f80b85757e3293f7b032c9271131974f2da4be63d9924c",
       "references": [
         "light.50w_l",
         "light.backdoor_porch",
         "light.balcony",
         "light.bathroom_mirror_light",
-        "switch.bath2",
         "light.bedroom_five",
+        "light.bedroom_lamp",
         "light.dining_lights_dimmer_l",
         "light.garage_bulb_five",
         "light.garage_bulb_four",
@@ -1737,30 +1915,42 @@
         "light.hall_1_m",
         "light.hall_2_m",
         "light.kitchen_lamp_m",
-        "light.led_under_cabinet_2_l",
-        "light.led_under_cabinet_l",
         "light.porch_one",
         "light.porch_two",
         "light.turn_off",
         "switch.50w_ll",
+        "switch.bath2",
         "switch.dining_wall_light_2",
+        "switch.led_under_cabinet",
         "switch.mishka_bedroom_desk_lamp_l",
-        "switch.studiowalllamp_studio_wall_lamp",
+        "switch.tea_table",
         "switch.turn_off"
       ],
       "imported_behavior_sha256": "7fbd1558dcd423d768f0964ebfa72a3e4860bb4863b2d9116726933982601de1",
       "behavior_change": {
         "date": "2026-10-10",
-        "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
+        "reason": "Restore bedroom motion with its original sensor, solar/time guards, three-minute delay and sticky override, targeting the relocated Matter Bedroom Lamp. Include that lamp in both requested shutdown scenarios and remove only its former dining motion action.",
         "previous_change": {
-          "date": "2026-10-07",
-          "reason": "Owner renamed all five ZHA garage light entities and added the previously omitted fifth bulb to scheduled shutdown. Preserve all other targets, parallel actions and trigger times.",
+          "date": "2026-10-10",
+          "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
           "previous_change": {
-            "date": "2026-09-25",
-            "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+            "date": "2026-10-10",
+            "reason": "Remove only the former Studio lamp from shared shutdown/load-selection rules after its move to Dining Arc lamp; preserve all other behavior.",
             "previous_change": {
-              "date": "2026-09-24",
-              "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+              "date": "2026-10-10",
+              "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
+              "previous_change": {
+                "date": "2026-10-07",
+                "reason": "Owner renamed all five ZHA garage light entities and added the previously omitted fifth bulb to scheduled shutdown. Preserve all other targets, parallel actions and trigger times.",
+                "previous_change": {
+                  "date": "2026-09-25",
+                  "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+                  "previous_change": {
+                    "date": "2026-09-24",
+                    "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+                  }
+                }
+              }
             }
           }
         }
@@ -1864,7 +2054,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "c6be244f5b9393c81e5988ddcccbec3a972802024b101b891faed5c28643ee37",
+      "behavior_sha256": "ca9ae08836d3f51a8c0461913e08dd8662f35191daf178f3ae818595e8e4bd9e",
       "references": [
         "cover.dining_curtains_l",
         "cover.kitchen_curtains_l",
@@ -1872,20 +2062,24 @@
         "input_boolean.curtains_sticky",
         "switch.dining_guard",
         "switch.kitchen_guard",
-        "switch.studio_guard_1",
+        "switch.studio_guard",
         "switch.turn_off",
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "d4eb53793f125d569d4372ec385cdfe41f0ef3856d67434d92f5d60e53ccae16",
       "behavior_change": {
         "date": "2026-10-10",
-        "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Mishka guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
+        "reason": "Replace Studio guard 1 with the canonical ESPHome Studio guard relay; retain all timing, conditions, curtain actions, and other power guards.",
         "previous_change": {
           "date": "2026-10-10",
-          "reason": "Replace the retired Dining guard 3 with the verified ESPHome Dining guard for curtain power. Preserve schedules, conditions, delays and all other actions.",
+          "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Mishka guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
           "previous_change": {
-            "date": "2026-10-07",
-            "reason": "Wait until sunrise or 06:35, whichever is later, for kitchen/dining morning curtains; retain the manual override, original power and Wi-Fi sequence, and add the same noon cutoff as the living-room schedule."
+            "date": "2026-10-10",
+            "reason": "Replace the retired Dining guard 3 with the verified ESPHome Dining guard for curtain power. Preserve schedules, conditions, delays and all other actions.",
+            "previous_change": {
+              "date": "2026-10-07",
+              "reason": "Wait until sunrise or 06:35, whichever is later, for kitchen/dining morning curtains; retain the manual override, original power and Wi-Fi sequence, and add the same noon cutoff as the living-room schedule."
+            }
           }
         }
       }
@@ -2011,7 +2205,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "7477845fca549f0cc0646eb803e19fae5ab9f95c7c31dad3939cef99340fa88e",
+      "behavior_sha256": "c729a0f8b8644bfeb69e288a0c23bd5a743385b247868fbbf86ee8aa1010ee08",
       "references": [
         "binary_sensor.rf_porch_one_motion",
         "binary_sensor.rf_porch_two_motion",
@@ -2022,7 +2216,11 @@
         "sun.sun"
       ],
       "imported_behavior_sha256": "8dfbc3f5f328010bfd6ca2ec0bb10eb00aa9880e403af1e9a37f1e969c9e176f",
-      "behavior_change": "2026-09-22 motion-light availability recovery"
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Apply shared per-device manual-ON protection and genuine availability recovery. Use parallel scoped recovery runs so one failed device cannot block another; preserve all target identities, motion timeouts, sun/time/sticky guards and follow-up actions. Replace the Counter-only last_triggered workaround with the common policy.",
+        "previous_change": "2026-09-22 motion-light availability recovery"
+      }
     },
     {
       "order": 83,
@@ -2122,34 +2320,45 @@
         "action",
         "mode"
       ],
-      "behavior_sha256": "23ca7b51626dc50fbc0ae713ede051f3e6abd1f60a56186356642d27f234269f",
+      "behavior_sha256": "1f2aff324622bf98e75ac997cadfaa64abadc196c81a32acd0fb08244af9ba12",
       "references": [
         "input_boolean.modern_self_consuming",
         "light.dining_lights_dimmer_l",
         "light.garage",
-        "light.garage_beam_light",
-        "light.led_under_cabinet_2_l",
         "script.notify_mqtt",
         "sensor.battery_w",
         "sensor.home_123_1s",
+        "switch.air_purifier_living",
         "switch.bath_fan_1st_floor",
         "switch.dining_wall_light_2",
+        "switch.garage_floodlight",
         "switch.inewswitch",
         "switch.living_room_light_l",
-        "switch.studiowalllamp_studio_wall_lamp",
-        "switch.workdesk"
+        "switch.tea_table"
       ],
       "imported_behavior_sha256": "6b299089446f3d173d6b76eb3ad5ca9be4119f3983c69f9af5ea3e8ee93010e2",
       "behavior_change": {
         "date": "2026-10-10",
-        "reason": "Remove the retired Playpen small-heater outlet from the shared load selector or charger guard; preserve all remaining targets, thresholds, delays, and actions. Bath2 is not a replacement heater.",
+        "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
         "previous_change": {
-          "date": "2026-09-29",
-          "reason": "Light shutdown omits the turn-on-only brightness field; independently selected light/switch actions continue after recoverable device errors. Selection, thresholds, action order, enable guard and timing are unchanged.",
+          "date": "2026-10-10",
+          "reason": "Rename the converted Workdesk outlet to Air purifier living. Preserve the235W map value, all control logic, thresholds, delays, guards and unrelated targets.",
           "previous_change": {
-            "date": "2026-09-24",
-            "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
-            "previous_change": "2026-09-22 runtime resilience audit"
+            "date": "2026-10-10",
+            "reason": "Remove only the former Studio lamp from shared shutdown/load-selection rules after its move to Dining Arc lamp; preserve all other behavior.",
+            "previous_change": {
+              "date": "2026-10-10",
+              "reason": "Remove the retired Playpen small-heater outlet from the shared load selector or charger guard; preserve all remaining targets, thresholds, delays, and actions. Bath2 is not a replacement heater.",
+              "previous_change": {
+                "date": "2026-09-29",
+                "reason": "Light shutdown omits the turn-on-only brightness field; independently selected light/switch actions continue after recoverable device errors. Selection, thresholds, action order, enable guard and timing are unchanged.",
+                "previous_change": {
+                  "date": "2026-09-24",
+                  "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+                  "previous_change": "2026-09-22 runtime resilience audit"
+                }
+              }
+            }
           }
         }
       }
@@ -2207,18 +2416,22 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "9be27d64a0b3267115dce1665251a0a526bd03d4d35f3937e720eb1ef30bb829",
+      "behavior_sha256": "671b0b0eebd4d63dcb4624ea68bd432de728505acc6b4ce3f41eab10025b162b",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
+        "switch.air_purifier_living",
         "switch.bath_fan_1st_floor",
         "switch.inewswitch",
-        "switch.turn_on",
-        "switch.workdesk"
+        "switch.turn_on"
       ],
       "imported_behavior_sha256": "11b15733244677d20a42336b3f9cbe16e6fe29e4a894aade09ecdd89a9c5d2b3",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Rename the converted Workdesk outlet to Air purifier living. Preserve the235W map value, all control logic, thresholds, delays, guards and unrelated targets.",
+        "previous_change": "2026-09-22 runtime resilience audit"
+      }
     },
     {
       "order": 88,
@@ -2241,17 +2454,21 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "21074857854b2bf23c62bc2d4a33df167981d3f3cf5442b4bae649798d37bf9c",
+      "behavior_sha256": "7a1c7c5c8642a3255357d20c453235fb0345811960058036b01dafcb41968f1f",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
+        "switch.air_purifier_living",
         "switch.solar_s2000_switch",
-        "switch.turn_on",
-        "switch.workdesk"
+        "switch.turn_on"
       ],
       "imported_behavior_sha256": "f89a6cfc39408fceb31fc8cbba98fa9f265dca741e7f02497cd47059d97605ac",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Rename the converted Workdesk outlet to Air purifier living. Preserve the235W map value, all control logic, thresholds, delays, guards and unrelated targets.",
+        "previous_change": "2026-09-22 runtime resilience audit"
+      }
     },
     {
       "order": 89,
@@ -2308,21 +2525,28 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "a47db52ce5d79d65700f93cf8e6d07f1c46e71fc32c6b2f8139117ccf44ba6b2",
+      "behavior_sha256": "64db2eee6ed7c7c18fef08c0f51546559bc2deeac61e8381de128d11e76315d7",
       "references": [
         "input_boolean.self_consuming",
-        "light.led_under_cabinet_2_l",
-        "light.turn_on",
         "script.notify",
         "sensor.home_123_1s",
+        "switch.air_purifier_living",
         "switch.bath_fan_1st_floor",
         "switch.inewswitch",
         "switch.stage_led_l",
-        "switch.turn_on",
-        "switch.workdesk"
+        "switch.tea_table",
+        "switch.turn_on"
       ],
       "imported_behavior_sha256": "91185ae33c5ef71ba5a606e5fce80558bea4efe5b343e44e1bcfb0751867ee24",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
+        "previous_change": {
+          "date": "2026-10-10",
+          "reason": "Rename the converted Workdesk outlet to Air purifier living. Preserve the235W map value, all control logic, thresholds, delays, guards and unrelated targets.",
+          "previous_change": "2026-09-22 runtime resilience audit"
+        }
+      }
     },
     {
       "order": 93,
@@ -2441,17 +2665,21 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "7a61e07f692b2cd09f645601bdbb2dfcded59f2ba3ecc1657e3845904783e22f",
+      "behavior_sha256": "269af0502a07a2f278fc4c009dd543520d6fde3ed00ed58d5820a8a88ab6e385",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
+        "switch.air_purifier_living",
         "switch.bath_fan_1st_floor",
-        "switch.turn_off",
-        "switch.workdesk"
+        "switch.turn_off"
       ],
       "imported_behavior_sha256": "73c53c611c2b1675072df89a1380dc8d480dae1b7ec3bd8af789c1e4dead8277",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Rename the converted Workdesk outlet to Air purifier living. Preserve the235W map value, all control logic, thresholds, delays, guards and unrelated targets.",
+        "previous_change": "2026-09-22 runtime resilience audit"
+      }
     },
     {
       "order": 98,
@@ -2474,22 +2702,26 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "3a4de8f372d1c72c097c639472a90c7638ab17dac50c94fe3552c426d60b019b",
+      "behavior_sha256": "8a17f647b8f6e14f690c2f258d4979a5bbb785e6a4e6a78419b745907cd6716c",
       "references": [
         "input_boolean.man_at_work",
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
+        "switch.air_purifier_living",
         "switch.bath_fan_1st_floor",
         "switch.solar_s2000_switch",
-        "switch.turn_off",
-        "switch.workdesk"
+        "switch.turn_off"
       ],
       "imported_behavior_sha256": "fefefb2dfaa36c03c6bfe9838c46ed02587c86b0027a40225d5d5e56226ea6cd",
       "behavior_change": {
         "date": "2026-10-10",
-        "reason": "Remove the retired Playpen small-heater outlet from the shared load selector or charger guard; preserve all remaining targets, thresholds, delays, and actions. Bath2 is not a replacement heater.",
-        "previous_change": "2026-09-22 runtime resilience audit"
+        "reason": "Rename the converted Workdesk outlet to Air purifier living. Preserve the235W map value, all control logic, thresholds, delays, guards and unrelated targets.",
+        "previous_change": {
+          "date": "2026-10-10",
+          "reason": "Remove the retired Playpen small-heater outlet from the shared load selector or charger guard; preserve all remaining targets, thresholds, delays, and actions. Bath2 is not a replacement heater.",
+          "previous_change": "2026-09-22 runtime resilience audit"
+        }
       }
     },
     {
@@ -2719,11 +2951,12 @@
         "conditions",
         "action"
       ],
-      "behavior_sha256": "0ab2ca484e6c18fd907a64670da52316cdfeed8683eb11580279444c5af9cb4f",
+      "behavior_sha256": "d1888138db59463fe3b221af4714d348b8be23073e6124845206021663104cde",
       "references": [
         "binary_sensor.rf_dinner_motion",
         "binary_sensor.rf_dinner_two_motion",
         "input_boolean.living_room_sticky",
+        "switch.dining_media_guard",
         "switch.fireplace_switch",
         "switch.living_guard2",
         "switch.turn_on"
@@ -2731,8 +2964,12 @@
       "imported_behavior_sha256": "28b6ba6f4e969ff4cffefa729802298ad40f68d8d8eded1689207a9aa7eeeb64",
       "behavior_change": {
         "date": "2026-10-10",
-        "reason": "Remove only the retired Dining guard 2 action from the mixed motion automation. Preserve fireplace and Living guard 2 actions and do not turn on the new curtain supply from motion.",
-        "previous_change": null
+        "reason": "Restore the converted Dining Media guard to dining-room motion. Run its isolated turn-on action before legacy device actions so their failures cannot block it, and continue if the media relay itself fails. Preserve existing triggers, living-room sticky guard, legacy actions and curtain behavior. The root HA package separately handles media-only evening power-off using the owner-selected Living lamp.",
+        "previous_change": {
+          "date": "2026-10-10",
+          "reason": "Remove only the retired Dining guard 2 action from the mixed motion automation. Preserve fireplace and Living guard 2 actions and do not turn on the new curtain supply from motion.",
+          "previous_change": null
+        }
       }
     },
     {
@@ -2757,77 +2994,6 @@
       "references": []
     },
     {
-      "order": 110,
-      "file": "config/110_studio_turn_off_lights_after_motion_clears.yaml",
-      "source_file": "automations/studio_motion_off.yaml",
-      "source_index": 0,
-      "previous_alias": "Studio Motion off",
-      "alias": "Studio: Turn off lights after motion clears",
-      "entity_id": "automation.studio_motion_off",
-      "previous_id": null,
-      "id": "ha_homelab_studio_turn_off_lights_after_motion_clears",
-      "previous_metadata": {
-        "alias": "Studio Motion off",
-        "description": "Studio Motion off"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "106eb97a59b8f4b3c4adad01da2999b105f6239001a29aacc9a9d89a6fc83e86",
-      "references": [
-        "binary_sensor.rf_studio_motion",
-        "input_boolean.studio_sticky",
-        "sun.sun",
-        "switch.studiowalllamp_studio_wall_lamp",
-        "switch.turn_off"
-      ],
-      "imported_behavior_sha256": "6cbf827f3a6c0b3669d7341f6403dff591dd689b444d605c5dab2e7e8605c95a",
-      "behavior_change": {
-        "date": "2026-09-24",
-        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
-        "previous_change": "2026-09-22 motion-light availability recovery"
-      }
-    },
-    {
-      "order": 111,
-      "file": "config/111_studio_turn_on_lights_after_motion.yaml",
-      "source_file": "automations/studio_motion_triggered.yaml",
-      "source_index": 0,
-      "previous_alias": "Studio Motion triggered",
-      "alias": "Studio: Turn on lights after motion",
-      "entity_id": "automation.studio_motion_triggered",
-      "previous_id": null,
-      "id": "ha_homelab_studio_turn_on_lights_after_motion",
-      "previous_metadata": {
-        "alias": "Studio Motion triggered",
-        "description": "Studio Motion triggered"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "2c50ccef1bfc79b579b1de740ef52769551c30557228dea858d14c675810f7a8",
-      "references": [
-        "binary_sensor.rf_studio_motion",
-        "input_boolean.studio_sticky",
-        "sun.sun",
-        "switch.studiowalllamp_studio_wall_lamp",
-        "switch.turn_on"
-      ],
-      "imported_behavior_sha256": "cb6bfcb3f6622646359db99a73e9b6a82e383bb1dac8ded4c33f1f9bc3829ba7",
-      "behavior_change": {
-        "date": "2026-09-24",
-        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
-      }
-    },
-    {
       "order": 112,
       "file": "config/112_notifications_report_switch_state_changes.yaml",
       "source_file": "automations/switches_notification.yaml",
@@ -2845,13 +3011,10 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "4b47fb8363b372a21e4328bba5ee1399dc32fa0584c4e59cabf0d8c78f325849",
+      "behavior_sha256": "51fdd472c6f2c9c3c6e901f59b61ff3b8018334a1157bc78a6d82669055a4f14",
       "references": [
         "light.50w_l",
-        "switch.bath2",
         "light.fireplace_led_ll",
-        "light.led_under_cabinet_2_l",
-        "light.led_under_cabinet_l",
         "light.tiny_garland_ll",
         "media_player.living_room_tv_77",
         "notify.almbpo",
@@ -2863,40 +3026,51 @@
         "switch.attic_dehumidifier_l",
         "switch.audio_system_hall",
         "switch.audiosystem_l",
-        "switch.bathroom_warmer_l",
-        "switch.living_lamp",
+        "switch.bath2",
+        "switch.bathroom_warmer",
         "switch.clock_l",
         "switch.fireplace_l",
         "switch.fireplace_led_ll",
-        "switch.garage_opener_l",
+        "switch.garage_door_power",
         "switch.hall_sockets_behind_tv_2_l",
         "switch.hall_sockets_behind_tv_3_l",
         "switch.heater_l",
         "switch.ice_maker_l",
-        "switch.mishka_guard",
+        "switch.led_under_cabinet",
+        "switch.living_lamp",
         "switch.mishka_bedroom_desk_lamp_l",
+        "switch.mishka_guard",
         "switch.range_hood_l",
         "switch.sockets_behind_fireplace_3_l",
         "switch.stage_led_l",
+        "switch.tea_table",
         "switch.tv_backlight_l"
       ],
       "imported_behavior_sha256": "3f605d602119655411ec1c9ab9f03f55a2ab98f1bb022df0113d7311c984a2c8",
       "behavior_change": {
         "date": "2026-10-10",
-        "reason": "Retarget the converted bedroom lamp outlet as Living lamp; retain the existing global shutdown and notification behavior.",
+        "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
         "previous_change": {
           "date": "2026-10-10",
-          "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Mishka guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
+          "reason": "Use the converted Bathroom warmer ESPHome relay. Preserve the one-minute off timer, sticky override, existing notification actions, and unrelated targets.",
           "previous_change": {
             "date": "2026-10-10",
-            "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
+            "reason": "Retarget the converted bedroom lamp outlet as Living lamp; retain the existing global shutdown and notification behavior.",
             "previous_change": {
-              "date": "2026-09-26",
-              "reason": "Label routine light/switch state reports for browser delivery without the Vitaly iPhone copy. Preserve triggers and other destinations.",
+              "date": "2026-10-10",
+              "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Mishka guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
               "previous_change": {
-                "date": "2026-09-24",
-                "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
-                "previous_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
+                "date": "2026-10-10",
+                "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
+                "previous_change": {
+                  "date": "2026-09-26",
+                  "reason": "Label routine light/switch state reports for browser delivery without the Vitaly iPhone copy. Preserve triggers and other destinations.",
+                  "previous_change": {
+                    "date": "2026-09-24",
+                    "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+                    "previous_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
+                  }
+                }
               }
             }
           }
@@ -2987,7 +3161,7 @@
       "id": "ha_homelab_heating_lower_a_sustained_high_thermostat_setpoint",
       "previous_metadata": {
         "alias": "Thermostat Temperature Control",
-        "description": "Lower thermostat temperature as it stays above 19\u00b0C for 6 minutes.",
+        "description": "Lower thermostat temperature as it stays above 19°C for 6 minutes.",
         "mode": "single"
       },
       "previous_top_level_keys": [
@@ -3015,7 +3189,7 @@
       "id": "ha_homelab_heating_reduce_the_setpoint_after_prolonged_heating",
       "previous_metadata": {
         "alias": "Decrease Thermostat Temperature Gradually",
-        "description": "Furnace is heating for more than 5 minutes, reducing temperature by 1\u00b0C with a cooldown period",
+        "description": "Furnace is heating for more than 5 minutes, reducing temperature by 1°C with a cooldown period",
         "mode": "single"
       },
       "previous_top_level_keys": [
@@ -3217,7 +3391,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "61ee34e96c7259d7a8068d883213bee922d6439b768f6ff813fe5f136d569238",
+      "behavior_sha256": "72fc83ffe189a401b56bd62f12a66f5e87f54ee91acd1d56c9d559309d04bcfd",
       "references": [
         "script.notify",
         "sensor.heater_one_energy_power",
@@ -3226,11 +3400,11 @@
         "sensor.ppv2_w",
         "sensor.ppv3_w",
         "switch.heater_three",
-        "switch.old_lamp",
+        "switch.mppt_fan",
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "dda42502a66bbbd329cec944566d5e8ecf4c324d247beaafa459325710448707",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit; 2026-10-10: replace the former Old lamp relay with MPPT fan; preserve all solar thresholds, timers, conditions, Heater Three actions and notifications."
     },
     {
       "order": 124,
@@ -3253,7 +3427,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "6f97adb1686a890c4d4780707b1a5c54d0f01ebd36b37c4434f00896831e4db5",
+      "behavior_sha256": "3e146a94f184c0440c918f4b6e3788043e4078bab924e05888793d27eafb871e",
       "references": [
         "script.notify",
         "sensor.heater_one_energy_power",
@@ -3262,11 +3436,11 @@
         "sensor.ppv2_w",
         "sensor.ppv3_w",
         "switch.heater_three",
-        "switch.old_lamp",
+        "switch.mppt_fan",
         "switch.turn_off"
       ],
       "imported_behavior_sha256": "1e35e1fc16ec4cbbf23ed404f365e371c69ec96f5464d62241e13f973ed5f51e",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": "2026-09-22 runtime resilience audit; 2026-10-10: replace the former Old lamp relay with MPPT fan; preserve all solar thresholds, timers, conditions, Heater Three actions and notifications."
     },
     {
       "order": 125,
@@ -3717,76 +3891,6 @@
       "retirement": {
         "date": "2026-09-24",
         "reason": "Owner retired the unused Backyard camera and its motion snapshot/notification rules."
-      }
-    },
-    {
-      "order": 20,
-      "file": "config/020_bedroom_turn_off_lights_after_motion_clears.yaml",
-      "source_file": "automations/bedroom_motion_off.yaml",
-      "source_index": 0,
-      "previous_alias": "Bedroom Motion off",
-      "alias": "Bedroom: Turn off lights after motion clears",
-      "entity_id": "automation.bedroom_motion_off",
-      "previous_id": null,
-      "id": "ha_homelab_bedroom_turn_off_lights_after_motion_clears",
-      "previous_metadata": {
-        "alias": "Bedroom Motion off",
-        "description": "Bedroom Motion off"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "be75724ecaf7c0bacd6ec884910fe91d0934af995d24decc4f40ca658035e778",
-      "references": [
-        "binary_sensor.rf_bedroom_motion",
-        "input_boolean.bedroom_sticky",
-        "sun.sun",
-        "switch.bedroom_lamp_l",
-        "switch.turn_off"
-      ],
-      "imported_behavior_sha256": "15034acdbc86ce5fb6954a7e3624496cbf7ad7ac7bbff00f57d3c6e0d9adda79",
-      "behavior_change": "2026-09-22 motion-light availability recovery",
-      "retirement": {
-        "date": "2026-10-10",
-        "reason": "The sole controlled lamp moved from the bedroom to Living lamp. The owner explicitly retired bedroom motion control for this lamp."
-      }
-    },
-    {
-      "order": 21,
-      "file": "config/021_bedroom_turn_on_lights_after_motion.yaml",
-      "source_file": "automations/bedroom_motion_triggered.yaml",
-      "source_index": 0,
-      "previous_alias": "Bedroom Motion triggered",
-      "alias": "Bedroom: Turn on lights after motion",
-      "entity_id": "automation.bedroom_motion_triggered",
-      "previous_id": null,
-      "id": "ha_homelab_bedroom_turn_on_lights_after_motion",
-      "previous_metadata": {
-        "alias": "Bedroom Motion triggered",
-        "description": "Bedroom Motion triggered"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "b0b300d6bf6271ff623c66f0f2c6062ff83b8cd150f4509f12bc5054961a688a",
-      "references": [
-        "binary_sensor.rf_bedroom_motion",
-        "input_boolean.bedroom_sticky",
-        "sun.sun",
-        "switch.bedroom_lamp_l",
-        "switch.turn_on"
-      ],
-      "retirement": {
-        "date": "2026-10-10",
-        "reason": "The sole controlled lamp moved from the bedroom to Living lamp. The owner explicitly retired bedroom motion control for this lamp."
       }
     },
     {
@@ -4511,6 +4615,85 @@
       "retirement": {
         "date": "2026-09-25",
         "reason": "Owner retired the listed lights. Remove this rule because its only targets or required trigger/guard depend on the retired arc/purple/black lamps; do not broaden an old conditional rule by dropping its guard."
+      }
+    },
+    {
+      "order": 110,
+      "file": "config/110_studio_turn_off_lights_after_motion_clears.yaml",
+      "source_file": "automations/studio_motion_off.yaml",
+      "source_index": 0,
+      "previous_alias": "Studio Motion off",
+      "alias": "Studio: Turn off lights after motion clears",
+      "entity_id": "automation.studio_motion_off",
+      "previous_id": null,
+      "id": "ha_homelab_studio_turn_off_lights_after_motion_clears",
+      "previous_metadata": {
+        "alias": "Studio Motion off",
+        "description": "Studio Motion off"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "106eb97a59b8f4b3c4adad01da2999b105f6239001a29aacc9a9d89a6fc83e86",
+      "references": [
+        "binary_sensor.rf_studio_motion",
+        "input_boolean.studio_sticky",
+        "sun.sun",
+        "switch.studiowalllamp_studio_wall_lamp",
+        "switch.turn_off"
+      ],
+      "imported_behavior_sha256": "6cbf827f3a6c0b3669d7341f6403dff591dd689b444d605c5dab2e7e8605c95a",
+      "behavior_change": {
+        "date": "2026-09-24",
+        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+        "previous_change": "2026-09-22 motion-light availability recovery"
+      },
+      "retirement": {
+        "date": "2026-10-10",
+        "reason": "The controller is now Dining Arc lamp. The owner retired its former Studio motion role; retain the Studio sticky helper and its notification rules041/042."
+      }
+    },
+    {
+      "order": 111,
+      "file": "config/111_studio_turn_on_lights_after_motion.yaml",
+      "source_file": "automations/studio_motion_triggered.yaml",
+      "source_index": 0,
+      "previous_alias": "Studio Motion triggered",
+      "alias": "Studio: Turn on lights after motion",
+      "entity_id": "automation.studio_motion_triggered",
+      "previous_id": null,
+      "id": "ha_homelab_studio_turn_on_lights_after_motion",
+      "previous_metadata": {
+        "alias": "Studio Motion triggered",
+        "description": "Studio Motion triggered"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "2c50ccef1bfc79b579b1de740ef52769551c30557228dea858d14c675810f7a8",
+      "references": [
+        "binary_sensor.rf_studio_motion",
+        "input_boolean.studio_sticky",
+        "sun.sun",
+        "switch.studiowalllamp_studio_wall_lamp",
+        "switch.turn_on"
+      ],
+      "imported_behavior_sha256": "cb6bfcb3f6622646359db99a73e9b6a82e383bb1dac8ded4c33f1f9bc3829ba7",
+      "behavior_change": {
+        "date": "2026-09-24",
+        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+      },
+      "retirement": {
+        "date": "2026-10-10",
+        "reason": "The controller is now Dining Arc lamp. The owner retired its former Studio motion role; retain the Studio sticky helper and its notification rules041/042."
       }
     },
     {

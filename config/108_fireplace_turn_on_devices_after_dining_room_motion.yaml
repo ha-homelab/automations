@@ -18,6 +18,9 @@
     state: 'off'
   actions:
   - service: switch.turn_on
+    entity_id: switch.dining_media_guard
+    continue_on_error: true
+  - service: switch.turn_on
     entity_id: switch.fireplace_switch
   - service: switch.turn_on
     entity_id: switch.living_guard2

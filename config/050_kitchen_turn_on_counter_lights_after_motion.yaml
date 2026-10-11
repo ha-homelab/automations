@@ -17,8 +17,8 @@
     data:
       message: Counter motion triggered {{ as_timestamp(now()) | timestamp_custom('%H:%M', true) }}
     continue_on_error: true
-  - service: light.turn_on
-    entity_id: light.led_under_cabinet_l
+  - service: switch.turn_on
+    entity_id: switch.led_under_cabinet
   mode: single
   trace:
     stored_traces: 5
