@@ -1805,9 +1805,8 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "f50938841dd34bcb871166dda7e9b84e12c26cf306cdf355c5381b09be08fffd",
+      "behavior_sha256": "0a95221e4d643bf8d111006b2041aeab12c234b586238be9ab778edbde27bf10",
       "references": [
-        "light.50w_l",
         "light.backdoor_porch",
         "light.balcony",
         "light.bathroom_mirror_light",
@@ -1830,9 +1829,7 @@
         "light.living_wall_dimmer_l",
         "light.porch_one",
         "light.porch_two",
-        "light.tiny_garland_ll",
         "light.turn_off",
-        "switch.50w_ll",
         "switch.bath2",
         "switch.dining_wall_light_2",
         "switch.fireplace_led_ll",
@@ -1846,32 +1843,36 @@
       ],
       "imported_behavior_sha256": "27f40891a35eb2eeb33f2f8dda8ab96031468efae7af5b2d7d104f24b5f0eeb4",
       "behavior_change": {
-        "date": "2026-10-10",
-        "reason": "The first KMC now supplies Moen Flo monitor power, pump power enable and Laundry. Remove its old lighting actions without substituting new power controls; update notification-only references. Preserve all other actions, guards and timing.",
+        "date": "2026-10-11",
+        "reason": "Retire the disconnected Sockets behind fireplace two device and its two switch-as-light helpers. Remove only their shutdown actions and notification trigger entries; preserve other targets, schedules and automation identities.",
         "previous_change": {
           "date": "2026-10-10",
-          "reason": "Restore bedroom motion with its original sensor, solar/time guards, three-minute delay and sticky override, targeting the relocated Matter Bedroom Lamp. Include that lamp in both requested shutdown scenarios and remove only its former dining motion action.",
+          "reason": "The first KMC now supplies Moen Flo monitor power, pump power enable and Laundry. Remove its old lighting actions without substituting new power controls; update notification-only references. Preserve all other actions, guards and timing.",
           "previous_change": {
             "date": "2026-10-10",
-            "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
+            "reason": "Restore bedroom motion with its original sensor, solar/time guards, three-minute delay and sticky override, targeting the relocated Matter Bedroom Lamp. Include that lamp in both requested shutdown scenarios and remove only its former dining motion action.",
             "previous_change": {
               "date": "2026-10-10",
-              "reason": "Remove only the former Studio lamp from shared shutdown/load-selection rules after its move to Dining Arc lamp; preserve all other behavior.",
+              "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
               "previous_change": {
                 "date": "2026-10-10",
-                "reason": "Retarget the converted bedroom lamp outlet as Living lamp; retain the existing global shutdown and notification behavior.",
+                "reason": "Remove only the former Studio lamp from shared shutdown/load-selection rules after its move to Dining Arc lamp; preserve all other behavior.",
                 "previous_change": {
                   "date": "2026-10-10",
-                  "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
+                  "reason": "Retarget the converted bedroom lamp outlet as Living lamp; retain the existing global shutdown and notification behavior.",
                   "previous_change": {
-                    "date": "2026-10-07",
-                    "reason": "Owner renamed all five ZHA garage light entities and added the previously omitted fifth bulb to scheduled shutdown. Preserve all other targets, parallel actions and trigger times.",
+                    "date": "2026-10-10",
+                    "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
                     "previous_change": {
-                      "date": "2026-09-25",
-                      "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+                      "date": "2026-10-07",
+                      "reason": "Owner renamed all five ZHA garage light entities and added the previously omitted fifth bulb to scheduled shutdown. Preserve all other targets, parallel actions and trigger times.",
                       "previous_change": {
-                        "date": "2026-09-24",
-                        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+                        "date": "2026-09-25",
+                        "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+                        "previous_change": {
+                          "date": "2026-09-24",
+                          "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+                        }
                       }
                     }
                   }
@@ -1900,9 +1901,8 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "a747c229d58e917223f80b85757e3293f7b032c9271131974f2da4be63d9924c",
+      "behavior_sha256": "f45f4470764519e3b39eeb9d5c2c99006a2aa727c2f1783eff696d510fccb660",
       "references": [
-        "light.50w_l",
         "light.backdoor_porch",
         "light.balcony",
         "light.bathroom_mirror_light",
@@ -1920,7 +1920,6 @@
         "light.porch_one",
         "light.porch_two",
         "light.turn_off",
-        "switch.50w_ll",
         "switch.bath2",
         "switch.dining_wall_light_2",
         "switch.led_under_cabinet",
@@ -1930,26 +1929,30 @@
       ],
       "imported_behavior_sha256": "7fbd1558dcd423d768f0964ebfa72a3e4860bb4863b2d9116726933982601de1",
       "behavior_change": {
-        "date": "2026-10-10",
-        "reason": "Restore bedroom motion with its original sensor, solar/time guards, three-minute delay and sticky override, targeting the relocated Matter Bedroom Lamp. Include that lamp in both requested shutdown scenarios and remove only its former dining motion action.",
+        "date": "2026-10-11",
+        "reason": "Retire the disconnected Sockets behind fireplace two device and its two switch-as-light helpers. Remove only their shutdown actions and notification trigger entries; preserve other targets, schedules and automation identities.",
         "previous_change": {
           "date": "2026-10-10",
-          "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
+          "reason": "Restore bedroom motion with its original sensor, solar/time guards, three-minute delay and sticky override, targeting the relocated Matter Bedroom Lamp. Include that lamp in both requested shutdown scenarios and remove only its former dining motion action.",
           "previous_change": {
             "date": "2026-10-10",
-            "reason": "Remove only the former Studio lamp from shared shutdown/load-selection rules after its move to Dining Arc lamp; preserve all other behavior.",
+            "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
             "previous_change": {
               "date": "2026-10-10",
-              "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
+              "reason": "Remove only the former Studio lamp from shared shutdown/load-selection rules after its move to Dining Arc lamp; preserve all other behavior.",
               "previous_change": {
-                "date": "2026-10-07",
-                "reason": "Owner renamed all five ZHA garage light entities and added the previously omitted fifth bulb to scheduled shutdown. Preserve all other targets, parallel actions and trigger times.",
+                "date": "2026-10-10",
+                "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
                 "previous_change": {
-                  "date": "2026-09-25",
-                  "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+                  "date": "2026-10-07",
+                  "reason": "Owner renamed all five ZHA garage light entities and added the previously omitted fifth bulb to scheduled shutdown. Preserve all other targets, parallel actions and trigger times.",
                   "previous_change": {
-                    "date": "2026-09-24",
-                    "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+                    "date": "2026-09-25",
+                    "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+                    "previous_change": {
+                      "date": "2026-09-24",
+                      "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+                    }
                   }
                 }
               }
@@ -2322,7 +2325,7 @@
         "action",
         "mode"
       ],
-      "behavior_sha256": "1f2aff324622bf98e75ac997cadfaa64abadc196c81a32acd0fb08244af9ba12",
+      "behavior_sha256": "50e5b4d7bf4219b67951c324f757c7a1ac5a96a246ddb83bdad1058fc5f14393",
       "references": [
         "input_boolean.modern_self_consuming",
         "light.dining_lights_dimmer_l",
@@ -2334,30 +2337,38 @@
         "switch.bath_fan_1st_floor",
         "switch.dining_wall_light_2",
         "switch.garage_floodlight",
-        "switch.inewswitch",
+        "switch.switch06",
         "switch.living_room_light_l",
         "switch.tea_table"
       ],
       "imported_behavior_sha256": "6b299089446f3d173d6b76eb3ad5ca9be4119f3983c69f9af5ea3e8ee93010e2",
       "behavior_change": {
-        "date": "2026-10-10",
-        "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
+        "date": "2026-10-11",
+        "reason": "Rename the existing s6 hardware to Switch06. Preserve schedules, guards, action order, automation identities and the 750 W load estimate. The Air Purifier Living role remains on its canonical ID after transfer to KMC outlet 2.",
         "previous_change": {
-          "date": "2026-10-10",
-          "reason": "Rename the converted Workdesk outlet to Air purifier living. Preserve the235W map value, all control logic, thresholds, delays, guards and unrelated targets.",
+          "date": "2026-10-11",
+          "reason": "Rename the existing iNewSwitch outlet to s6 after its ESPHome update. Preserve the 750 W load estimate, triggers, guards, delays, actions and automation identities.",
           "previous_change": {
             "date": "2026-10-10",
-            "reason": "Remove only the former Studio lamp from shared shutdown/load-selection rules after its move to Dining Arc lamp; preserve all other behavior.",
+            "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
             "previous_change": {
               "date": "2026-10-10",
-              "reason": "Remove the retired Playpen small-heater outlet from the shared load selector or charger guard; preserve all remaining targets, thresholds, delays, and actions. Bath2 is not a replacement heater.",
+              "reason": "Rename the converted Workdesk outlet to Air purifier living. Preserve the235W map value, all control logic, thresholds, delays, guards and unrelated targets.",
               "previous_change": {
-                "date": "2026-09-29",
-                "reason": "Light shutdown omits the turn-on-only brightness field; independently selected light/switch actions continue after recoverable device errors. Selection, thresholds, action order, enable guard and timing are unchanged.",
+                "date": "2026-10-10",
+                "reason": "Remove only the former Studio lamp from shared shutdown/load-selection rules after its move to Dining Arc lamp; preserve all other behavior.",
                 "previous_change": {
-                  "date": "2026-09-24",
-                  "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
-                  "previous_change": "2026-09-22 runtime resilience audit"
+                  "date": "2026-10-10",
+                  "reason": "Remove the retired Playpen small-heater outlet from the shared load selector or charger guard; preserve all remaining targets, thresholds, delays, and actions. Bath2 is not a replacement heater.",
+                  "previous_change": {
+                    "date": "2026-09-29",
+                    "reason": "Light shutdown omits the turn-on-only brightness field; independently selected light/switch actions continue after recoverable device errors. Selection, thresholds, action order, enable guard and timing are unchanged.",
+                    "previous_change": {
+                      "date": "2026-09-24",
+                      "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+                      "previous_change": "2026-09-22 runtime resilience audit"
+                    }
+                  }
                 }
               }
             }
@@ -2418,21 +2429,29 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "671b0b0eebd4d63dcb4624ea68bd432de728505acc6b4ce3f41eab10025b162b",
+      "behavior_sha256": "5312e264bdef13254ea3a4dfcccf44f011d06776f527011beca5b03c9a964bb5",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
         "switch.air_purifier_living",
         "switch.bath_fan_1st_floor",
-        "switch.inewswitch",
+        "switch.switch06",
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "11b15733244677d20a42336b3f9cbe16e6fe29e4a894aade09ecdd89a9c5d2b3",
       "behavior_change": {
-        "date": "2026-10-10",
-        "reason": "Rename the converted Workdesk outlet to Air purifier living. Preserve the235W map value, all control logic, thresholds, delays, guards and unrelated targets.",
-        "previous_change": "2026-09-22 runtime resilience audit"
+        "date": "2026-10-11",
+        "reason": "Rename the existing s6 hardware to Switch06. Preserve schedules, guards, action order, automation identities and the 750 W load estimate. The Air Purifier Living role remains on its canonical ID after transfer to KMC outlet 2.",
+        "previous_change": {
+          "date": "2026-10-11",
+          "reason": "Rename the existing iNewSwitch outlet to s6 after its ESPHome update. Preserve the 750 W load estimate, triggers, guards, delays, actions and automation identities.",
+          "previous_change": {
+            "date": "2026-10-10",
+            "reason": "Rename the converted Workdesk outlet to Air purifier living. Preserve the235W map value, all control logic, thresholds, delays, guards and unrelated targets.",
+            "previous_change": "2026-09-22 runtime resilience audit"
+          }
+        }
       }
     },
     {
@@ -2527,28 +2546,36 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "e0eb18299bf53425f37c0f03529a952844e788f2939e79d411799a08da48d004",
+      "behavior_sha256": "18e0838d11776840304e4d888da9ee2e760d3be738dc5ba629147f9eb2c37235",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
         "switch.air_purifier_living",
         "switch.bath_fan_1st_floor",
-        "switch.inewswitch",
+        "switch.switch06",
         "switch.tea_table",
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "91185ae33c5ef71ba5a606e5fce80558bea4efe5b343e44e1bcfb0751867ee24",
       "behavior_change": {
-        "date": "2026-10-10",
-        "reason": "The first KMC now supplies Moen Flo monitor power, pump power enable and Laundry. Remove its old lighting actions without substituting new power controls; update notification-only references. Preserve all other actions, guards and timing.",
+        "date": "2026-10-11",
+        "reason": "Rename the existing s6 hardware to Switch06. Preserve schedules, guards, action order, automation identities and the 750 W load estimate. The Air Purifier Living role remains on its canonical ID after transfer to KMC outlet 2.",
         "previous_change": {
-          "date": "2026-10-10",
-          "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
+          "date": "2026-10-11",
+          "reason": "Rename the existing iNewSwitch outlet to s6 after its ESPHome update. Preserve the 750 W load estimate, triggers, guards, delays, actions and automation identities.",
           "previous_change": {
             "date": "2026-10-10",
-            "reason": "Rename the converted Workdesk outlet to Air purifier living. Preserve the235W map value, all control logic, thresholds, delays, guards and unrelated targets.",
-            "previous_change": "2026-09-22 runtime resilience audit"
+            "reason": "The first KMC now supplies Moen Flo monitor power, pump power enable and Laundry. Remove its old lighting actions without substituting new power controls; update notification-only references. Preserve all other actions, guards and timing.",
+            "previous_change": {
+              "date": "2026-10-10",
+              "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
+              "previous_change": {
+                "date": "2026-10-10",
+                "reason": "Rename the converted Workdesk outlet to Air purifier living. Preserve the235W map value, all control logic, thresholds, delays, guards and unrelated targets.",
+                "previous_change": "2026-09-22 runtime resilience audit"
+              }
+            }
           }
         }
       }
@@ -2574,16 +2601,24 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "c3b68191fcccd3496354515dca89c386914cb30ed0ca4ebbcd4fe5cfe7d37898",
+      "behavior_sha256": "9bf3c67a99dfab067dffad44149c427be06f91d262df34fd933a1f0c10a5590f",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
-        "switch.inewswitch",
+        "switch.switch06",
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "1cae5bd5f846b1722bc8a50d30d0925cb0a8c1ccbdafa3254887917da13e64c4",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": {
+        "date": "2026-10-11",
+        "reason": "Rename the existing s6 hardware to Switch06. Preserve schedules, guards, action order, automation identities and the 750 W load estimate. The Air Purifier Living role remains on its canonical ID after transfer to KMC outlet 2.",
+        "previous_change": {
+          "date": "2026-10-11",
+          "reason": "Rename the existing iNewSwitch outlet to s6 after its ESPHome update. Preserve the 750 W load estimate, triggers, guards, delays, actions and automation identities.",
+          "previous_change": "2026-09-22 runtime resilience audit"
+        }
+      }
     },
     {
       "order": 94,
@@ -2638,16 +2673,24 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "4a2ce00db2c9cc67113a11d2d237655d9bb620055aba681fc90b0f2f2300d5c5",
+      "behavior_sha256": "460c56a597f9a6678e85a31b49dd2544a53e76820774bb5b92a2857699a7a199",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
-        "switch.inewswitch",
+        "switch.switch06",
         "switch.turn_off"
       ],
       "imported_behavior_sha256": "2827ae6e7aa0018dae412e97c25f2619e383068cc4e0839a3d3b838069bbe905",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": {
+        "date": "2026-10-11",
+        "reason": "Rename the existing s6 hardware to Switch06. Preserve schedules, guards, action order, automation identities and the 750 W load estimate. The Air Purifier Living role remains on its canonical ID after transfer to KMC outlet 2.",
+        "previous_change": {
+          "date": "2026-10-11",
+          "reason": "Rename the existing iNewSwitch outlet to s6 after its ESPHome update. Preserve the 750 W load estimate, triggers, guards, delays, actions and automation identities.",
+          "previous_change": "2026-09-22 runtime resilience audit"
+        }
+      }
     },
     {
       "order": 96,
@@ -2750,16 +2793,24 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "c678d2e4d591770322d4bd4cf8dc3d1846552e2c2af91b37e33f0a14697b714d",
+      "behavior_sha256": "cd5814510f484613eb72bca774947db960bb633e604f7e2e98ec91f6d1eb2d95",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
         "sensor.home_123_1s",
-        "switch.inewswitch",
+        "switch.switch06",
         "switch.turn_off"
       ],
       "imported_behavior_sha256": "d3f823d3036625d1a7229746435f5d54a05134c7328c05ad554eed0ec54b7c3f",
-      "behavior_change": "2026-09-22 runtime resilience audit"
+      "behavior_change": {
+        "date": "2026-10-11",
+        "reason": "Rename the existing s6 hardware to Switch06. Preserve schedules, guards, action order, automation identities and the 750 W load estimate. The Air Purifier Living role remains on its canonical ID after transfer to KMC outlet 2.",
+        "previous_change": {
+          "date": "2026-10-11",
+          "reason": "Rename the existing iNewSwitch outlet to s6 after its ESPHome update. Preserve the 750 W load estimate, triggers, guards, delays, actions and automation identities.",
+          "previous_change": "2026-09-22 runtime resilience audit"
+        }
+      }
     },
     {
       "order": 101,
@@ -3024,18 +3075,15 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "8ea98fb5ef1aaa25e35c07df0a13fffbb8ed7dbc8a1eb5853fccd58d62f54bdc",
+      "behavior_sha256": "1681c9a513a9551696a4676e3cd6bf50726309038d58b3d3eb6db87ee426327a",
       "references": [
-        "light.50w_l",
         "light.fireplace_led_ll",
-        "light.tiny_garland_ll",
         "media_player.living_room_tv_77",
         "notify.household_laptop",
         "notify.imac21",
         "notify.roomba",
         "notify.send_message",
-        "sensor.inewswitch_signal",
-        "switch.50w_ll",
+        "sensor.switch06_signal",
         "switch.attic_dehumidifier_l",
         "switch.audio_system_hall",
         "switch.audiosystem_l",
@@ -3061,33 +3109,45 @@
       ],
       "imported_behavior_sha256": "3f605d602119655411ec1c9ab9f03f55a2ab98f1bb022df0113d7311c984a2c8",
       "behavior_change": {
-        "date": "2026-10-10",
-        "reason": "The first KMC now supplies Moen Flo monitor power, pump power enable and Laundry. Remove its old lighting actions without substituting new power controls; update notification-only references. Preserve all other actions, guards and timing.",
+        "date": "2026-10-11",
+        "reason": "Rename the existing s6 hardware to Switch06. Preserve schedules, guards, action order, automation identities and the 750 W load estimate. The Air Purifier Living role remains on its canonical ID after transfer to KMC outlet 2.",
         "previous_change": {
-          "date": "2026-10-10",
-          "reason": "Follow the owner-assigned Recliner role on the second KMC first physical output; preserve the already-live Flare mapping from the first KMC migration. Keep all other notification targets, triggers, conditions and delivery behavior unchanged. Old standalone roles remain registered as Switch01\u201303 and are not control targets.",
+          "date": "2026-10-11",
+          "reason": "Retire the disconnected Sockets behind fireplace two device and its two switch-as-light helpers. Remove only their shutdown actions and notification trigger entries; preserve other targets, schedules and automation identities.",
           "previous_change": {
-            "date": "2026-10-10",
-            "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
+            "date": "2026-10-11",
+            "reason": "Rename the existing iNewSwitch outlet to s6 after its ESPHome update. Preserve the 750 W load estimate, triggers, guards, delays, actions and automation identities.",
             "previous_change": {
               "date": "2026-10-10",
-              "reason": "Use the converted Bathroom warmer ESPHome relay. Preserve the one-minute off timer, sticky override, existing notification actions, and unrelated targets.",
+              "reason": "The first KMC now supplies Moen Flo monitor power, pump power enable and Laundry. Remove its old lighting actions without substituting new power controls; update notification-only references. Preserve all other actions, guards and timing.",
               "previous_change": {
                 "date": "2026-10-10",
-                "reason": "Retarget the converted bedroom lamp outlet as Living lamp; retain the existing global shutdown and notification behavior.",
+                "reason": "Follow the owner-assigned Recliner role on the second KMC first physical output; preserve the already-live Flare mapping from the first KMC migration. Keep all other notification targets, triggers, conditions and delivery behavior unchanged. Old standalone roles remain registered as Switch01–03 and are not control targets.",
                 "previous_change": {
                   "date": "2026-10-10",
-                  "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Room two guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
+                  "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
                   "previous_change": {
                     "date": "2026-10-10",
-                    "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
+                    "reason": "Use the converted Bathroom warmer ESPHome relay. Preserve the one-minute off timer, sticky override, existing notification actions, and unrelated targets.",
                     "previous_change": {
-                      "date": "2026-09-26",
-                      "reason": "Label routine light/switch state reports for browser delivery without the owner iPhone copy. Preserve triggers and other destinations.",
+                      "date": "2026-10-10",
+                      "reason": "Retarget the converted bedroom lamp outlet as Living lamp; retain the existing global shutdown and notification behavior.",
                       "previous_change": {
-                        "date": "2026-09-24",
-                        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
-                        "previous_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
+                        "date": "2026-10-10",
+                        "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Room two guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
+                        "previous_change": {
+                          "date": "2026-10-10",
+                          "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
+                          "previous_change": {
+                            "date": "2026-09-26",
+                            "reason": "Label routine light/switch state reports for browser delivery without the owner iPhone copy. Preserve triggers and other destinations.",
+                            "previous_change": {
+                              "date": "2026-09-24",
+                              "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+                              "previous_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
+                            }
+                          }
+                        }
                       }
                     }
                   }
@@ -3182,7 +3242,7 @@
       "id": "ha_homelab_heating_lower_a_sustained_high_thermostat_setpoint",
       "previous_metadata": {
         "alias": "Thermostat Temperature Control",
-        "description": "Lower thermostat temperature as it stays above 19\u00b0C for 6 minutes.",
+        "description": "Lower thermostat temperature as it stays above 19°C for 6 minutes.",
         "mode": "single"
       },
       "previous_top_level_keys": [
@@ -3210,7 +3270,7 @@
       "id": "ha_homelab_heating_reduce_the_setpoint_after_prolonged_heating",
       "previous_metadata": {
         "alias": "Decrease Thermostat Temperature Gradually",
-        "description": "Furnace is heating for more than 5 minutes, reducing temperature by 1\u00b0C with a cooldown period",
+        "description": "Furnace is heating for more than 5 minutes, reducing temperature by 1°C with a cooldown period",
         "mode": "single"
       },
       "previous_top_level_keys": [

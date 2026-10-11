@@ -21,8 +21,6 @@
     - service: switch.turn_off
       entity_id: switch.bath2
     - service: light.turn_off
-      entity_id: light.50w_l
-    - service: light.turn_off
       entity_id: light.bathroom_mirror_light
     - service: light.turn_off
       entity_id: light.dining_lights_dimmer_l
@@ -46,8 +44,6 @@
       entity_id: light.garage_bulb_five
     - service: light.turn_off
       entity_id: light.bedroom_five
-    - service: switch.turn_off
-      entity_id: switch.50w_ll
     - service: switch.turn_off
       entity_id: switch.room_two_bedroom_desk_lamp_l
     - service: switch.turn_off

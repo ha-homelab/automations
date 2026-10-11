@@ -13,11 +13,11 @@
     entity_id: input_boolean.self_consuming
     state: 'on'
   - condition: state
-    entity_id: switch.inewswitch
+    entity_id: switch.switch06
     state: 'on'
   actions:
   - service: switch.turn_off
-    entity_id: switch.inewswitch
+    entity_id: switch.switch06
   - service: script.notify
     data:
       message: Power above 725 heater off
