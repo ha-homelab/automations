@@ -1805,7 +1805,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "1cf41594b25c287d023f03241f51440cd73d45035bf28c12f5b0b831989e9dc8",
+      "behavior_sha256": "f50938841dd34bcb871166dda7e9b84e12c26cf306cdf355c5381b09be08fffd",
       "references": [
         "light.50w_l",
         "light.backdoor_porch",
@@ -1835,13 +1835,11 @@
         "switch.50w_ll",
         "switch.bath2",
         "switch.dining_wall_light_2",
-        "switch.fireplace_l",
         "switch.fireplace_led_ll",
         "switch.led_under_cabinet",
         "switch.living_lamp",
         "switch.living_room_light_l",
         "switch.mishka_bedroom_desk_lamp_l",
-        "switch.stage_led_l",
         "switch.tea_table",
         "switch.turn_off",
         "switch.tv_backlight_l"
@@ -1849,28 +1847,32 @@
       "imported_behavior_sha256": "27f40891a35eb2eeb33f2f8dda8ab96031468efae7af5b2d7d104f24b5f0eeb4",
       "behavior_change": {
         "date": "2026-10-10",
-        "reason": "Restore bedroom motion with its original sensor, solar/time guards, three-minute delay and sticky override, targeting the relocated Matter Bedroom Lamp. Include that lamp in both requested shutdown scenarios and remove only its former dining motion action.",
+        "reason": "The first KMC now supplies Moen Flo monitor power, pump power enable and Laundry. Remove its old lighting actions without substituting new power controls; update notification-only references. Preserve all other actions, guards and timing.",
         "previous_change": {
           "date": "2026-10-10",
-          "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
+          "reason": "Restore bedroom motion with its original sensor, solar/time guards, three-minute delay and sticky override, targeting the relocated Matter Bedroom Lamp. Include that lamp in both requested shutdown scenarios and remove only its former dining motion action.",
           "previous_change": {
             "date": "2026-10-10",
-            "reason": "Remove only the former Studio lamp from shared shutdown/load-selection rules after its move to Dining Arc lamp; preserve all other behavior.",
+            "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
             "previous_change": {
               "date": "2026-10-10",
-              "reason": "Retarget the converted bedroom lamp outlet as Living lamp; retain the existing global shutdown and notification behavior.",
+              "reason": "Remove only the former Studio lamp from shared shutdown/load-selection rules after its move to Dining Arc lamp; preserve all other behavior.",
               "previous_change": {
                 "date": "2026-10-10",
-                "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
+                "reason": "Retarget the converted bedroom lamp outlet as Living lamp; retain the existing global shutdown and notification behavior.",
                 "previous_change": {
-                  "date": "2026-10-07",
-                  "reason": "Owner renamed all five ZHA garage light entities and added the previously omitted fifth bulb to scheduled shutdown. Preserve all other targets, parallel actions and trigger times.",
+                  "date": "2026-10-10",
+                  "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
                   "previous_change": {
-                    "date": "2026-09-25",
-                    "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+                    "date": "2026-10-07",
+                    "reason": "Owner renamed all five ZHA garage light entities and added the previously omitted fifth bulb to scheduled shutdown. Preserve all other targets, parallel actions and trigger times.",
                     "previous_change": {
-                      "date": "2026-09-24",
-                      "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+                      "date": "2026-09-25",
+                      "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+                      "previous_change": {
+                        "date": "2026-09-24",
+                        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+                      }
                     }
                   }
                 }
@@ -2525,7 +2527,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "64db2eee6ed7c7c18fef08c0f51546559bc2deeac61e8381de128d11e76315d7",
+      "behavior_sha256": "e0eb18299bf53425f37c0f03529a952844e788f2939e79d411799a08da48d004",
       "references": [
         "input_boolean.self_consuming",
         "script.notify",
@@ -2533,18 +2535,21 @@
         "switch.air_purifier_living",
         "switch.bath_fan_1st_floor",
         "switch.inewswitch",
-        "switch.stage_led_l",
         "switch.tea_table",
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "91185ae33c5ef71ba5a606e5fce80558bea4efe5b343e44e1bcfb0751867ee24",
       "behavior_change": {
         "date": "2026-10-10",
-        "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
+        "reason": "The first KMC now supplies Moen Flo monitor power, pump power enable and Laundry. Remove its old lighting actions without substituting new power controls; update notification-only references. Preserve all other actions, guards and timing.",
         "previous_change": {
           "date": "2026-10-10",
-          "reason": "Rename the converted Workdesk outlet to Air purifier living. Preserve the235W map value, all control logic, thresholds, delays, guards and unrelated targets.",
-          "previous_change": "2026-09-22 runtime resilience audit"
+          "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
+          "previous_change": {
+            "date": "2026-10-10",
+            "reason": "Rename the converted Workdesk outlet to Air purifier living. Preserve the235W map value, all control logic, thresholds, delays, guards and unrelated targets.",
+            "previous_change": "2026-09-22 runtime resilience audit"
+          }
         }
       }
     },
@@ -2777,19 +2782,23 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "4eaa1a42522d2103d4aeccb94456c6a789efc23aa8dd63b905af8105fe6ca8a2",
+      "behavior_sha256": "c576b73a43ca0985c61c0763fe6a11fd0a40f3217c2315a92ee2bdd907cdae05",
       "references": [
         "notify.imac21",
         "notify.roomba",
-        "sensor.pump_power",
+        "sensor.kmc_water_and_laundry_power",
         "sensor.water_cm",
-        "switch.pump_switch",
+        "switch.pump_power_enable",
         "switch.shutoff_valve",
         "switch.turn_off",
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "544d07f4268b5048007c9363e70682ab73cf0fc63c2c428e841d00789d573cae",
-      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule.; 2026-09-29 bounded event-driven Flo recovery for explicit valve commands, with current water/pump guards and no pump retries"
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Owner moved pump control to first-KMC Pump Power Enable and explicitly chose its uncalibrated shared total power meter for both enabled protections. Retain 700 W, three/five-minute windows, all water-level guards, valve requests, delays and notifications. The meter includes all three outputs; it is not pump-only.",
+        "previous_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule.; 2026-09-29 bounded event-driven Flo recovery for explicit valve commands, with current water/pump guards and no pump retries"
+      }
     },
     {
       "order": 102,
@@ -2812,19 +2821,23 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "2d70ae6db795ee14598fe0c5dbed25c94e7a0cbd9e3f9ed74430d6c56bb67a05",
+      "behavior_sha256": "7efe88c28b1a0de346eabde24ba5e10b5760b5fc0ca5a107dc1747c60fb55807",
       "references": [
         "notify.imac21",
         "notify.roomba",
-        "sensor.pump_power",
+        "sensor.kmc_water_and_laundry_power",
         "sensor.water_cm",
-        "switch.pump_switch",
+        "switch.pump_power_enable",
         "switch.shutoff_valve",
         "switch.turn_off",
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "79e722dcd59581cdf1452115ae79470f24b6abe72bd922d6e211896cd0bb4ebe",
-      "behavior_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule.; 2026-09-29 bounded event-driven Flo recovery for explicit valve commands, with current water/pump guards and no pump retries"
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Owner moved pump control to first-KMC Pump Power Enable and explicitly chose its uncalibrated shared total power meter for both enabled protections. Retain 700 W, three/five-minute windows, all water-level guards, valve requests, delays and notifications. The meter includes all three outputs; it is not pump-only.",
+        "previous_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule.; 2026-09-29 bounded event-driven Flo recovery for explicit valve commands, with current water/pump guards and no pump retries"
+      }
     },
     {
       "order": 103,
@@ -3011,7 +3024,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "51fdd472c6f2c9c3c6e901f59b61ff3b8018334a1157bc78a6d82669055a4f14",
+      "behavior_sha256": "8ea98fb5ef1aaa25e35c07df0a13fffbb8ed7dbc8a1eb5853fccd58d62f54bdc",
       "references": [
         "light.50w_l",
         "light.fireplace_led_ll",
@@ -3029,46 +3042,54 @@
         "switch.bath2",
         "switch.bathroom_warmer",
         "switch.clock_l",
-        "switch.fireplace_l",
         "switch.fireplace_led_ll",
         "switch.garage_door_power",
         "switch.hall_sockets_behind_tv_2_l",
-        "switch.hall_sockets_behind_tv_3_l",
         "switch.heater_l",
         "switch.ice_maker_l",
+        "switch.laundry",
         "switch.led_under_cabinet",
         "switch.living_lamp",
         "switch.mishka_bedroom_desk_lamp_l",
         "switch.mishka_guard",
+        "switch.moen_flo_water_monitor_power",
+        "switch.pump_power_enable",
         "switch.range_hood_l",
-        "switch.sockets_behind_fireplace_3_l",
-        "switch.stage_led_l",
+        "switch.recliner",
         "switch.tea_table",
         "switch.tv_backlight_l"
       ],
       "imported_behavior_sha256": "3f605d602119655411ec1c9ab9f03f55a2ab98f1bb022df0113d7311c984a2c8",
       "behavior_change": {
         "date": "2026-10-10",
-        "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
+        "reason": "The first KMC now supplies Moen Flo monitor power, pump power enable and Laundry. Remove its old lighting actions without substituting new power controls; update notification-only references. Preserve all other actions, guards and timing.",
         "previous_change": {
           "date": "2026-10-10",
-          "reason": "Use the converted Bathroom warmer ESPHome relay. Preserve the one-minute off timer, sticky override, existing notification actions, and unrelated targets.",
+          "reason": "Follow the owner-assigned Recliner role on the second KMC first physical output; preserve the already-live Flare mapping from the first KMC migration. Keep all other notification targets, triggers, conditions and delivery behavior unchanged. Old standalone roles remain registered as Switch01\u201303 and are not control targets.",
           "previous_change": {
             "date": "2026-10-10",
-            "reason": "Retarget the converted bedroom lamp outlet as Living lamp; retain the existing global shutdown and notification behavior.",
+            "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
             "previous_change": {
               "date": "2026-10-10",
-              "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Mishka guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
+              "reason": "Use the converted Bathroom warmer ESPHome relay. Preserve the one-minute off timer, sticky override, existing notification actions, and unrelated targets.",
               "previous_change": {
                 "date": "2026-10-10",
-                "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
+                "reason": "Retarget the converted bedroom lamp outlet as Living lamp; retain the existing global shutdown and notification behavior.",
                 "previous_change": {
-                  "date": "2026-09-26",
-                  "reason": "Label routine light/switch state reports for browser delivery without the Vitaly iPhone copy. Preserve triggers and other destinations.",
+                  "date": "2026-10-10",
+                  "reason": "Replace retired Laser and Kitchen guard 1 with canonical ESPHome Mishka guard and Kitchen guard. Preserve schedules, guards, delays, action order, and unrelated targets.",
                   "previous_change": {
-                    "date": "2026-09-24",
-                    "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
-                    "previous_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
+                    "date": "2026-10-10",
+                    "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
+                    "previous_change": {
+                      "date": "2026-09-26",
+                      "reason": "Label routine light/switch state reports for browser delivery without the Vitaly iPhone copy. Preserve triggers and other destinations.",
+                      "previous_change": {
+                        "date": "2026-09-24",
+                        "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged.",
+                        "previous_change": "2026-09-22 runtime resilience audit Add one explicit Chrome copy through the shared optional notification helper, preserving existing triggers, guards and recipients; mailbox uses its dedicated browser rule. Owner retired LocalTuya TV on 2026-09-23: remove its power-state guard or notification trigger; keep other conditions and actions."
+                      }
+                    }
                   }
                 }
               }
@@ -3161,7 +3182,7 @@
       "id": "ha_homelab_heating_lower_a_sustained_high_thermostat_setpoint",
       "previous_metadata": {
         "alias": "Thermostat Temperature Control",
-        "description": "Lower thermostat temperature as it stays above 19°C for 6 minutes.",
+        "description": "Lower thermostat temperature as it stays above 19\u00b0C for 6 minutes.",
         "mode": "single"
       },
       "previous_top_level_keys": [
@@ -3189,7 +3210,7 @@
       "id": "ha_homelab_heating_reduce_the_setpoint_after_prolonged_heating",
       "previous_metadata": {
         "alias": "Decrease Thermostat Temperature Gradually",
-        "description": "Furnace is heating for more than 5 minutes, reducing temperature by 1°C with a cooldown period",
+        "description": "Furnace is heating for more than 5 minutes, reducing temperature by 1\u00b0C with a cooldown period",
         "mode": "single"
       },
       "previous_top_level_keys": [
@@ -3559,17 +3580,21 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "f74979a72f6027a787e05ba7b1bd94272502c0d50ac0affa6dd187f02e5b6444",
+      "behavior_sha256": "e4ea83c32bbe7485b5c7db622e2d54d91f4225dfc9fdd08a2557c53e316e39bd",
       "references": [
         "script.notifymax",
         "sensor.water_cm",
-        "switch.pump_switch",
+        "switch.pump_power_enable",
         "switch.shutoff_valve",
         "switch.turn_off",
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "f7cfad516299bf4ad2cdc6ef6cf7873e443df875938043988728be9f873aa025",
-      "behavior_change": "2026-09-22 runtime resilience audit; 2026-09-28 owner-approved 26/27 cm water-level thresholds and matching notification text; 2026-09-29 bounded event-driven Flo recovery for explicit valve commands, with current water/pump guards and no pump retries"
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Owner moved pump control to first-KMC Pump Power Enable and explicitly chose its uncalibrated shared total power meter for both enabled protections. Retain 700 W, three/five-minute windows, all water-level guards, valve requests, delays and notifications. The meter includes all three outputs; it is not pump-only.",
+        "previous_change": "2026-09-22 runtime resilience audit; 2026-09-28 owner-approved 26/27 cm water-level thresholds and matching notification text; 2026-09-29 bounded event-driven Flo recovery for explicit valve commands, with current water/pump guards and no pump retries"
+      }
     },
     {
       "order": 129,
@@ -3592,17 +3617,21 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "f7db3426536eb96071d64b6eaa87b5d965303da3e482d342b0ded0ea96181813",
+      "behavior_sha256": "a69f07594489a292321f17d4f57da268b41e1c3f1714550a8316a496e4441778",
       "references": [
         "script.notifymax",
         "sensor.water_cm",
-        "switch.pump_switch",
+        "switch.pump_power_enable",
         "switch.shutoff_valve",
         "switch.turn_off",
         "switch.turn_on"
       ],
       "imported_behavior_sha256": "6591813646302a95ff021952d14e4d3288fefae1108dbe4421291201f6f89587",
-      "behavior_change": "2026-09-22 runtime resilience audit; 2026-09-28 owner-approved 26/27 cm water-level thresholds and matching notification text; 2026-09-29 bounded event-driven Flo recovery for explicit valve commands, with current water/pump guards and no pump retries"
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Owner moved pump control to first-KMC Pump Power Enable and explicitly chose its uncalibrated shared total power meter for both enabled protections. Retain 700 W, three/five-minute windows, all water-level guards, valve requests, delays and notifications. The meter includes all three outputs; it is not pump-only.",
+        "previous_change": "2026-09-22 runtime resilience audit; 2026-09-28 owner-approved 26/27 cm water-level thresholds and matching notification text; 2026-09-29 bounded event-driven Flo recovery for explicit valve commands, with current water/pump guards and no pump retries"
+      }
     },
     {
       "order": 130,

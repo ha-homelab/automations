@@ -39,8 +39,6 @@
       seconds: 10
   actions:
   - service: switch.turn_on
-    entity_id: switch.stage_led_l
-  - service: switch.turn_on
     entity_id: switch.tea_table
   - service: script.notify
     data:

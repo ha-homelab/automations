@@ -1,5 +1,24 @@
 # Home Assistant automations
 
+The second KMC strip's first physical output now has the logical Recliner role.
+Rule 112 follows `switch.recliner` instead of the old third-datapoint/Tablet
+alias. The first KMC now supplies **Moen Flo Water Monitor Power**, **Pump
+Power Enable** and **Laundry**. Rule 112 follows their new entity IDs for
+notifications only. Rules 074 and 091 omit that strip's former Fireplace and
+Stage LED targets, so lighting and surplus-power routines cannot control the
+new loads. Other targets, schedules and conditions are preserved.
+Existing Living lamp and Studio Guard rules keep their logical IDs
+and therefore follow their replacement outlets. The retained standalone plugs
+Switch01–03 do not inherit those automation roles.
+
+Water rules 101/102/128/129 now control the first KMC's
+`switch.pump_power_enable`. Both power protections stay enabled and use
+`sensor.kmc_water_and_laundry_power` above 700 W for 3 and 5 minutes respectively.
+The owner selected this uncalibrated total for all three KMC outputs; it is not
+pump-only consumption. Water-level guards, delays, valve requests and
+notification actions are unchanged. The former Zigbee pump relay can be reused
+without carrying these control references with it.
+
 The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **100 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
 
 The owner retired 11 obsolete rules on 2026-09-22: five guest-indicator rules,
