@@ -1,6 +1,7 @@
 """Run the restored bedroom rule with simulated time and recording services."""
 from datetime import datetime, timezone
 import logging
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -22,6 +23,8 @@ try:
     from homeassistant.helpers import config_validation as cv
     from homeassistant.helpers.script import Script
 except ImportError:
+    if os.environ.get("REQUIRE_HA_RUNTIME") == "1":
+        raise
     HA_AVAILABLE = False
 else:
     HA_AVAILABLE = True

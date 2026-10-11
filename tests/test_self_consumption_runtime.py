@@ -24,6 +24,8 @@ try:
     from homeassistant.helpers.script import Script, _ScriptRun
     from homeassistant.setup import async_setup_component
 except ImportError:
+    if os.environ.get("REQUIRE_HA_RUNTIME") == "1":
+        raise
     HA_AVAILABLE = False
 else:
     HA_AVAILABLE = True
@@ -37,6 +39,8 @@ class SelfConsumptionRuntimeTest(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         selector = Path(os.environ.get('SELF_CONSUMPTION_SELECTOR', '/config/python_scripts/select_devices.py'))
         if not selector.is_file():
+            if os.environ.get('REQUIRE_HA_RUNTIME') == '1':
+                self.fail('Required SELF_CONSUMPTION_SELECTOR is missing')
             self.skipTest('Supply the root select_devices.py using SELF_CONSUMPTION_SELECTOR')
         self.temp = tempfile.TemporaryDirectory(prefix='self-consumption-test-')
         self.hass = HomeAssistant(self.temp.name)
