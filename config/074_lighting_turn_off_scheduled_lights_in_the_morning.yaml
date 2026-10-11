@@ -1,5 +1,3 @@
-# Lighting: Turn off scheduled lights in the morning.
-# Stable entity: automation.off_lights.
 - id: ha_homelab_lighting_turn_off_scheduled_lights_in_the_morning
   alias: 'Lighting: Turn off scheduled lights in the morning'
   description: Turn off scheduled lights in the morning. Responds to the daily schedule at 05:35:00.
@@ -60,10 +58,6 @@
       entity_id: light.garage_bulb_five
     - service: light.turn_off
       entity_id: light.bedroom_five
-    - service: switch.turn_off
-      entity_id: switch.fireplace_l
-    - service: switch.turn_off
-      entity_id: switch.stage_led_l
     - service: switch.turn_off
       entity_id: switch.fireplace_led_ll
     - service: switch.turn_off
