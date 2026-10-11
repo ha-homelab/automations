@@ -19,7 +19,7 @@ pump-only consumption. Water-level guards, delays, valve requests and
 notification actions are unchanged. The former Zigbee pump relay can be reused
 without carrying these control references with it.
 
-The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **100 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
+The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **98 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
 
 The owner retired 11 obsolete rules on 2026-09-22: five guest-indicator rules,
 five legacy Tuya device/quiet-mode rules, and the unused battery-discharge capture.
@@ -242,22 +242,20 @@ even if another device reports a runtime service failure. Their action order,
 brightness, transitions, time and manual-override guards remain unchanged.
 Failures remain visible in Home Assistant logs.
 
-The solar keep-on rule retains `input_boolean.man_at_work` as its ownership
-guard and the one-minute fallback. It now sends `turn_on` only when an outlet's
-current state is explicitly `off`; `on`, `unknown` and `unavailable` are skipped.
-An outlet that stays `off` for three seconds is checked immediately, including
-when it returns from an outage. A failing outlet cannot block its sibling, and
-the ownership guard is checked again before each command. With both outlets
-already on, the previous two commands per minute become zero device commands.
+`tests/test_device_recovery.py` runs the retained motion-light rules in an
+isolated Home Assistant state machine with mocked services. It checks that one
+failed device does not prevent commands to the other targets. The required CI
+job uses the pinned HA image with networking disabled; no real devices are used.
 
-`tests/test_device_recovery.py` runs these rules in an isolated Home Assistant
-state machine with mocked services, covering failures, availability changes,
-the ownership guard changing mid-run, and repeated checks. It requires the
-deployed HA runtime and is skipped by the lightweight local contract suite when
-HA is absent. Run it before deployment with the repository available at
-`DEVICE_RECOVERY_TEST_ROOT`; it sends no requests to real devices.
-CI also requires these scenarios in the pinned deployed HA image with networking
-disabled and the repository mounted read-only; missing HA imports fail that job.
+## Retired Man at work control
+
+On 2026-10-11 the owner retired rule 106 (`automation.solar_on`) and rule 098
+(`automation.power_above_three_hundreds`). HA no longer forces Heater One and
+Heater Two back on or applies the legacy Solar S2000 grid-import cutoff through
+these rules. Their identities and reasons remain in the retirement inventory.
+The root configuration removes `input_boolean.man_at_work`; remove its row from
+the storage-mode Lovelace dashboard when deploying this retirement. This does
+not change the relays' current states or their local Tasmota Wi-Fi recovery rules.
 
 ## Daylight-aware morning curtains
 
