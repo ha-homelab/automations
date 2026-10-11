@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_home_assistant_version": "2026.9.1",
-  "automation_count": 100,
+  "automation_count": 98,
   "preserved_existing_ids": 4,
   "automations": [
     {
@@ -2730,49 +2730,6 @@
       }
     },
     {
-      "order": 98,
-      "file": "config/098_self_consumption_stop_solar_battery_charging_on_grid_import.yaml",
-      "source_file": "automations/power_more_than.yaml",
-      "source_index": 4,
-      "previous_alias": "Power above three hundreds",
-      "alias": "Self-consumption: Stop solar battery charging on grid import",
-      "entity_id": "automation.power_above_three_hundreds",
-      "previous_id": null,
-      "id": "ha_homelab_self_consumption_stop_solar_battery_charging_on_grid_import",
-      "previous_metadata": {
-        "alias": "Power above three hundreds",
-        "description": "Power above three hundreds"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "8a17f647b8f6e14f690c2f258d4979a5bbb785e6a4e6a78419b745907cd6716c",
-      "references": [
-        "input_boolean.man_at_work",
-        "input_boolean.self_consuming",
-        "script.notify",
-        "sensor.home_123_1s",
-        "switch.air_purifier_living",
-        "switch.bath_fan_1st_floor",
-        "switch.solar_s2000_switch",
-        "switch.turn_off"
-      ],
-      "imported_behavior_sha256": "fefefb2dfaa36c03c6bfe9838c46ed02587c86b0027a40225d5d5e56226ea6cd",
-      "behavior_change": {
-        "date": "2026-10-10",
-        "reason": "Rename the converted Workdesk outlet to Air purifier living. Preserve the235W map value, all control logic, thresholds, delays, guards and unrelated targets.",
-        "previous_change": {
-          "date": "2026-10-10",
-          "reason": "Remove the retired Playpen small-heater outlet from the shared load selector or charger guard; preserve all remaining targets, thresholds, delays, and actions. Bath2 is not a replacement heater.",
-          "previous_change": "2026-09-22 runtime resilience audit"
-        }
-      }
-    },
-    {
       "order": 100,
       "file": "config/100_self_consumption_stop_the_large_heater_at_the_upper_threshold.yaml",
       "source_file": "automations/power_more_than.yaml",
@@ -2960,40 +2917,6 @@
         "date": "2026-09-23",
         "reason": "Restore native Kerberos/Ring motion and use validated atomic snapshot capture; notification guards and destinations retained.",
         "previous_change": "2026-09-22 runtime resilience audit; 2026-09-22: remove owner-retired phone/Pushbullet targets and restore Chrome through current HTML5 notification entity"
-      }
-    },
-    {
-      "order": 106,
-      "file": "config/106_solar_keep_the_selected_solar_switches_enabled.yaml",
-      "source_file": "automations/solar_on.yaml",
-      "source_index": 0,
-      "previous_alias": "Solar on",
-      "alias": "Solar: Keep the selected solar switches enabled",
-      "entity_id": "automation.solar_on",
-      "previous_id": null,
-      "id": "ha_homelab_solar_keep_the_selected_solar_switches_enabled",
-      "previous_metadata": {
-        "alias": "Solar on",
-        "description": "Solar on"
-      },
-      "previous_top_level_keys": [
-        "alias",
-        "description",
-        "trigger",
-        "condition",
-        "action"
-      ],
-      "behavior_sha256": "076eb364753c9c3255053566ff8a5a8de8c38fd74273dadc3f1be57447c4cb07",
-      "references": [
-        "input_boolean.man_at_work",
-        "switch.heater_one",
-        "switch.heater_two",
-        "switch.turn_on"
-      ],
-      "imported_behavior_sha256": "22be242c6ad6d4b2beb6126c1c7e62a99282590893c334ca24b4e85aec051c4c",
-      "behavior_change": {
-        "date": "2026-09-28",
-        "reason": "Check the solar outlets independently; command only explicit off states, retry after three seconds off, and preserve the one-minute fallback and man_at_work ownership guard."
       }
     },
     {
@@ -4606,6 +4529,53 @@
       }
     },
     {
+      "order": 98,
+      "file": "config/098_self_consumption_stop_solar_battery_charging_on_grid_import.yaml",
+      "source_file": "automations/power_more_than.yaml",
+      "source_index": 4,
+      "previous_alias": "Power above three hundreds",
+      "alias": "Self-consumption: Stop solar battery charging on grid import",
+      "entity_id": "automation.power_above_three_hundreds",
+      "previous_id": null,
+      "id": "ha_homelab_self_consumption_stop_solar_battery_charging_on_grid_import",
+      "previous_metadata": {
+        "alias": "Power above three hundreds",
+        "description": "Power above three hundreds"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "8a17f647b8f6e14f690c2f258d4979a5bbb785e6a4e6a78419b745907cd6716c",
+      "references": [
+        "input_boolean.man_at_work",
+        "input_boolean.self_consuming",
+        "script.notify",
+        "sensor.home_123_1s",
+        "switch.air_purifier_living",
+        "switch.bath_fan_1st_floor",
+        "switch.solar_s2000_switch",
+        "switch.turn_off"
+      ],
+      "imported_behavior_sha256": "fefefb2dfaa36c03c6bfe9838c46ed02587c86b0027a40225d5d5e56226ea6cd",
+      "behavior_change": {
+        "date": "2026-10-10",
+        "reason": "Rename the converted Workdesk outlet to Air purifier living. Preserve the235W map value, all control logic, thresholds, delays, guards and unrelated targets.",
+        "previous_change": {
+          "date": "2026-10-10",
+          "reason": "Remove the retired Playpen small-heater outlet from the shared load selector or charger guard; preserve all remaining targets, thresholds, delays, and actions. Bath2 is not a replacement heater.",
+          "previous_change": "2026-09-22 runtime resilience audit"
+        }
+      },
+      "retirement": {
+        "date": "2026-10-11",
+        "reason": "Owner retired the Man at work helper, forced Heater One/Two re-enabling, and the legacy Solar S2000 grid-import cutoff."
+      }
+    },
+    {
       "order": 99,
       "file": "config/099_self_consumption_stop_the_small_heater_at_the_upper_threshold.yaml",
       "source_file": "automations/power_more_than.yaml",
@@ -4670,6 +4640,44 @@
       "retirement": {
         "date": "2026-09-22",
         "reason": "Owner retired missing cloud Tuya targets; no retained device action remains."
+      }
+    },
+    {
+      "order": 106,
+      "file": "config/106_solar_keep_the_selected_solar_switches_enabled.yaml",
+      "source_file": "automations/solar_on.yaml",
+      "source_index": 0,
+      "previous_alias": "Solar on",
+      "alias": "Solar: Keep the selected solar switches enabled",
+      "entity_id": "automation.solar_on",
+      "previous_id": null,
+      "id": "ha_homelab_solar_keep_the_selected_solar_switches_enabled",
+      "previous_metadata": {
+        "alias": "Solar on",
+        "description": "Solar on"
+      },
+      "previous_top_level_keys": [
+        "alias",
+        "description",
+        "trigger",
+        "condition",
+        "action"
+      ],
+      "behavior_sha256": "076eb364753c9c3255053566ff8a5a8de8c38fd74273dadc3f1be57447c4cb07",
+      "references": [
+        "input_boolean.man_at_work",
+        "switch.heater_one",
+        "switch.heater_two",
+        "switch.turn_on"
+      ],
+      "imported_behavior_sha256": "22be242c6ad6d4b2beb6126c1c7e62a99282590893c334ca24b4e85aec051c4c",
+      "behavior_change": {
+        "date": "2026-09-28",
+        "reason": "Check the solar outlets independently; command only explicit off states, retry after three seconds off, and preserve the one-minute fallback and man_at_work ownership guard."
+      },
+      "retirement": {
+        "date": "2026-10-11",
+        "reason": "Owner retired the Man at work helper, forced Heater One/Two re-enabling, and the legacy Solar S2000 grid-import cutoff."
       }
     },
     {
