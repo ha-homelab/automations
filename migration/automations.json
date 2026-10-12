@@ -1805,7 +1805,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "0a95221e4d643bf8d111006b2041aeab12c234b586238be9ab778edbde27bf10",
+      "behavior_sha256": "67ad761fea54af3bfdaefc3e13ee766266d5d8de10c8546b2373635a9a40583d",
       "references": [
         "light.backdoor_porch",
         "light.balcony",
@@ -1834,7 +1834,6 @@
         "switch.dining_wall_light_2",
         "switch.fireplace_led_ll",
         "switch.led_under_cabinet",
-        "switch.living_lamp",
         "switch.living_room_light_l",
         "switch.room_two_bedroom_desk_lamp_l",
         "switch.tea_table",
@@ -1844,34 +1843,38 @@
       "imported_behavior_sha256": "27f40891a35eb2eeb33f2f8dda8ab96031468efae7af5b2d7d104f24b5f0eeb4",
       "behavior_change": {
         "date": "2026-10-11",
-        "reason": "Retire the disconnected Sockets behind fireplace two device and its two switch-as-light helpers. Remove only their shutdown actions and notification trigger entries; preserve other targets, schedules and automation identities.",
+        "reason": "Remove only Living lamp from the 05:35 shutdown: its presence controller now owns the evening-to-morning curtain window and 20-minute absence timeout. Other targets, schedule and identity remain unchanged.",
         "previous_change": {
-          "date": "2026-10-10",
-          "reason": "The first KMC now supplies Moen Flo monitor power, pump power enable and Laundry. Remove its old lighting actions without substituting new power controls; update notification-only references. Preserve all other actions, guards and timing.",
+          "date": "2026-10-11",
+          "reason": "Retire the disconnected Sockets behind fireplace two device and its two switch-as-light helpers. Remove only their shutdown actions and notification trigger entries; preserve other targets, schedules and automation identities.",
           "previous_change": {
             "date": "2026-10-10",
-            "reason": "Restore bedroom motion with its original sensor, solar/time guards, three-minute delay and sticky override, targeting the relocated Matter Bedroom Lamp. Include that lamp in both requested shutdown scenarios and remove only its former dining motion action.",
+            "reason": "The first KMC now supplies Moen Flo monitor power, pump power enable and Laundry. Remove its old lighting actions without substituting new power controls; update notification-only references. Preserve all other actions, guards and timing.",
             "previous_change": {
               "date": "2026-10-10",
-              "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
+              "reason": "Restore bedroom motion with its original sensor, solar/time guards, three-minute delay and sticky override, targeting the relocated Matter Bedroom Lamp. Include that lamp in both requested shutdown scenarios and remove only its former dining motion action.",
               "previous_change": {
                 "date": "2026-10-10",
-                "reason": "Remove only the former Studio lamp from shared shutdown/load-selection rules after its move to Dining Arc lamp; preserve all other behavior.",
+                "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
                 "previous_change": {
                   "date": "2026-10-10",
-                  "reason": "Retarget the converted bedroom lamp outlet as Living lamp; retain the existing global shutdown and notification behavior.",
+                  "reason": "Remove only the former Studio lamp from shared shutdown/load-selection rules after its move to Dining Arc lamp; preserve all other behavior.",
                   "previous_change": {
                     "date": "2026-10-10",
-                    "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
+                    "reason": "Retarget the converted bedroom lamp outlet as Living lamp; retain the existing global shutdown and notification behavior.",
                     "previous_change": {
-                      "date": "2026-10-07",
-                      "reason": "Owner renamed all five ZHA garage light entities and added the previously omitted fifth bulb to scheduled shutdown. Preserve all other targets, parallel actions and trigger times.",
+                      "date": "2026-10-10",
+                      "reason": "Replace the Bathroom Two Tuya light target with the Bath2 ESPHome relay and matching switch service. Preserve schedules, motion guards, manual override and stable automation identities.",
                       "previous_change": {
-                        "date": "2026-09-25",
-                        "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+                        "date": "2026-10-07",
+                        "reason": "Owner renamed all five ZHA garage light entities and added the previously omitted fifth bulb to scheduled shutdown. Preserve all other targets, parallel actions and trigger times.",
                         "previous_change": {
-                          "date": "2026-09-24",
-                          "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+                          "date": "2026-09-25",
+                          "reason": "Remove only owner-retired light targets from the existing morning shutdown list.",
+                          "previous_change": {
+                            "date": "2026-09-24",
+                            "reason": "2026-09-24: repair six confirmed entity-name references using the live registry; remove only the nonexistent tiny-garland switch duplicate where its light entity is already retained. Trigger schedules, delays, guards, service payloads and stable IDs are otherwise unchanged."
+                          }
                         }
                       }
                     }
@@ -3045,7 +3048,7 @@
               "reason": "The first KMC now supplies Moen Flo monitor power, pump power enable and Laundry. Remove its old lighting actions without substituting new power controls; update notification-only references. Preserve all other actions, guards and timing.",
               "previous_change": {
                 "date": "2026-10-10",
-                "reason": "Follow the owner-assigned Recliner role on the second KMC first physical output; preserve the already-live Flare mapping from the first KMC migration. Keep all other notification targets, triggers, conditions and delivery behavior unchanged. Old standalone roles remain registered as Switch01–03 and are not control targets.",
+                "reason": "Follow the owner-assigned Recliner role on the second KMC first physical output; preserve the already-live Flare mapping from the first KMC migration. Keep all other notification targets, triggers, conditions and delivery behavior unchanged. Old standalone roles remain registered as Switch01\u201303 and are not control targets.",
                 "previous_change": {
                   "date": "2026-10-10",
                   "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
@@ -3165,7 +3168,7 @@
       "id": "ha_homelab_heating_lower_a_sustained_high_thermostat_setpoint",
       "previous_metadata": {
         "alias": "Thermostat Temperature Control",
-        "description": "Lower thermostat temperature as it stays above 19°C for 6 minutes.",
+        "description": "Lower thermostat temperature as it stays above 19\u00b0C for 6 minutes.",
         "mode": "single"
       },
       "previous_top_level_keys": [
@@ -3193,7 +3196,7 @@
       "id": "ha_homelab_heating_reduce_the_setpoint_after_prolonged_heating",
       "previous_metadata": {
         "alias": "Decrease Thermostat Temperature Gradually",
-        "description": "Furnace is heating for more than 5 minutes, reducing temperature by 1°C with a cooldown period",
+        "description": "Furnace is heating for more than 5 minutes, reducing temperature by 1\u00b0C with a cooldown period",
         "mode": "single"
       },
       "previous_top_level_keys": [

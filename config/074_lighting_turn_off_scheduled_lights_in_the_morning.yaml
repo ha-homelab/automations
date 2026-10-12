@@ -1,6 +1,7 @@
 - id: ha_homelab_lighting_turn_off_scheduled_lights_in_the_morning
   alias: 'Lighting: Turn off scheduled lights in the morning'
-  description: Turn off scheduled lights in the morning. Responds to the daily schedule at 05:35:00.
+  description: Turn off scheduled lights at 05:35. Living lamp follows its separate
+    presence controller until the morning curtain-opening time.
   triggers:
     platform: time
     at: 05:35:00
@@ -60,8 +61,6 @@
       entity_id: switch.tv_backlight_l
     - service: switch.turn_off
       entity_id: switch.room_two_bedroom_desk_lamp_l
-    - service: switch.turn_off
-      entity_id: switch.living_lamp
     - service: switch.turn_off
       entity_id: switch.dining_wall_light_2
     - service: switch.turn_off
