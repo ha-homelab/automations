@@ -13,7 +13,7 @@
     state: 'off'
   actions:
   - service: switch.turn_on
-    entity_id: switch.mishka_guard
+    entity_id: switch.room_two_guard
   - service: switch.turn_on
     entity_id: switch.bedroom_guard
   mode: single

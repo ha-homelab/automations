@@ -15,7 +15,7 @@
     state: 'off'
   actions:
   - service: switch.turn_on
-    entity_id: switch.mishka_guard
+    entity_id: switch.room_two_guard
   mode: single
   trace:
     stored_traces: 5
