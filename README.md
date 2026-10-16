@@ -1,5 +1,22 @@
 # Home Assistant automations
 
+## Existing installations: retain your source pin
+
+The generic room identifiers in these examples are source names. They must not
+silently replace the stable automation IDs and entity references of an existing
+installation. Keep its reviewed source commit until a private composition process
+can restore the approved original identities and contracts from a separately
+pinned profile.
+
+Before updating a consumer pin, prepare and independently review that profile,
+then verify the complete assembled file inventory and bytes against the existing
+configuration, followed by the existing runtime checks. Keep the profile and
+original contract files outside the generated Home Assistant configuration.
+Do not copy this `config/` tree over an existing installation or use the one-time
+identity seed to bypass a mismatch. No deployment is performed by this library's
+CI. New installations may deliberately adapt the generic examples to their own
+entities.
+
 The existing iNewSwitch outlet is now **Switch06** after its ESPHome 2026.9.1 update.
 Rules 085/087/091/093/095/100 use `switch.switch06`, and rule 112 uses
 `sensor.switch06_signal`. Only entity references changed; the 750 W estimate,

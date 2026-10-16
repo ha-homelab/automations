@@ -548,7 +548,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "202d27fdb353ff1d74e2dcd49a693426e87262be239e2c81a6be2ef62d2e3de0",
+      "behavior_sha256": "d748b68e5baba03f76c71382ad7fd23ff9980f34f579427e94dcc72fce1f8a4c",
       "references": [
         "input_boolean.curtains_sticky",
         "sun.sun",
@@ -581,7 +581,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "13d395ecedf720de06169aaf70edc18046d6abf6b5180301b56957cdb96a9bbf",
+      "behavior_sha256": "324c51c71b56c70538f4266b1e9bdbfe55f101b584b4d7838f43f99c7e6d57a9",
       "references": [
         "input_boolean.curtains_sticky",
         "sun.sun",
@@ -667,7 +667,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "6bf52b7f572abd394631976dfbd176bbe3a4664755750a65802960e73eca1138",
+      "behavior_sha256": "3cf3c154c07db52ba17680083ad5f82210bceed75728c2372851e8fb32992292",
       "references": [
         "cover.bedroom_curtains_l",
         "cover.close_cover",
@@ -1616,7 +1616,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "44c9e42216e4a113c5271462212aaff9d00c44b6df100377d31fa8cd99697054",
+      "behavior_sha256": "7e67bde96c95118a26e0d214b726cd84b0cac13287b50d9857d4274ac342d961",
       "references": [
         "binary_sensor.rf_room_two_motion",
         "input_boolean.room_two_room_sticky",
@@ -1647,7 +1647,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "e0b50b8312b958bf7bb09dfc2fc7eca469de99a9619ee628ad59843f9a90bfb3",
+      "behavior_sha256": "325e4d061aa87f236cb140703f6e6b6f07b31b205983242f4d01c46b4a587b5f",
       "references": [
         "input_boolean.bathroom_sticky",
         "input_boolean.bedroom_sticky",
@@ -1685,7 +1685,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "35bbe00e79187c70a11fcb4635558cd195d3d7a3531a0e7086b79d43e49caff5",
+      "behavior_sha256": "df5fb9350a4a62a48dba53130adb0d4654ea38f0a3324b05a98fcd866049953d",
       "references": [
         "binary_sensor.rf_bedroom_motion",
         "binary_sensor.rf_counter_motion",
@@ -1807,7 +1807,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "67ad761fea54af3bfdaefc3e13ee766266d5d8de10c8546b2373635a9a40583d",
+      "behavior_sha256": "39c53d82c06aa1add5ebddb4d70d6a054d48961e6ac8ac8fc62074a68ecc66f9",
       "references": [
         "light.backdoor_porch",
         "light.balcony",
@@ -1906,7 +1906,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "f45f4470764519e3b39eeb9d5c2c99006a2aa727c2f1783eff696d510fccb660",
+      "behavior_sha256": "c990f530da098b64058e476e719b31813568e3569a1b8f5a00892a2cb5128278",
       "references": [
         "light.backdoor_porch",
         "light.balcony",
@@ -1985,7 +1985,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "b1d8686a6272712d6219433b0d76edf8589d609c5c253bcf101b48d2fc36c226",
+      "behavior_sha256": "cbf1b86b9e7717b268da2940c93dda6970cb925a2137021c06770aab5e2c72ef",
       "references": [
         "input_boolean.curtains_sticky",
         "switch.bedroom_guard",
@@ -2290,7 +2290,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "b6572092d4dec7ec8a7bfa939d1ee0bbeed8fc3369ee21fa746259c7a357fe7f",
+      "behavior_sha256": "872ba2046d90a830129aefa6b22d17204c2868b24d565fa0307088817ac55d4f",
       "references": [
         "binary_sensor.rf_porch_one_motion",
         "binary_sensor.rf_porch_two_motion",
@@ -3003,7 +3003,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "1681c9a513a9551696a4676e3cd6bf50726309038d58b3d3eb6db87ee426327a",
+      "behavior_sha256": "d268f5ca61292e9ec9c24b0ba3fd0bbf2884d0e2dc4b13f53f967dc412063a15",
       "references": [
         "light.fireplace_led_ll",
         "media_player.living_room_tv_77",
@@ -3050,7 +3050,7 @@
               "reason": "The first KMC now supplies Moen Flo monitor power, pump power enable and Laundry. Remove its old lighting actions without substituting new power controls; update notification-only references. Preserve all other actions, guards and timing.",
               "previous_change": {
                 "date": "2026-10-10",
-                "reason": "Follow the owner-assigned Recliner role on the second KMC first physical output; preserve the already-live Flare mapping from the first KMC migration. Keep all other notification targets, triggers, conditions and delivery behavior unchanged. Old standalone roles remain registered as Switch01\u201303 and are not control targets.",
+                "reason": "Follow the owner-assigned Recliner role on the second KMC first physical output; preserve the already-live Flare mapping from the first KMC migration. Keep all other notification targets, triggers, conditions and delivery behavior unchanged. Old standalone roles remain registered as Switch01–03 and are not control targets.",
                 "previous_change": {
                   "date": "2026-10-10",
                   "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
@@ -3104,7 +3104,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "bfd0bd8e0aec60d0f1364346ca3013b1f3ba4e8e3e97d879f2c1014446ad6578",
+      "behavior_sha256": "d6f0b733c2fe7cc3a222c80888c57d439bbf787a012d992970a21984cab46f58",
       "references": [
         "cover.bedroom_curtains_l",
         "cover.dining_curtains_l",
@@ -3140,7 +3140,7 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "b81469a7b197a4a9112110a4a13057b336646d3c938a58589317c5fb0ab2f7a3",
+      "behavior_sha256": "70dc5b093bf7be11dfcf28bea35f5db0a3e34b47447c6bc29cd35cd85e392ce4",
       "references": [
         "cover.bedroom_curtains_l",
         "cover.dining_curtains_l",
@@ -3170,7 +3170,7 @@
       "id": "ha_homelab_heating_lower_a_sustained_high_thermostat_setpoint",
       "previous_metadata": {
         "alias": "Thermostat Temperature Control",
-        "description": "Lower thermostat temperature as it stays above 19\u00b0C for 6 minutes.",
+        "description": "Lower thermostat temperature as it stays above 19°C for 6 minutes.",
         "mode": "single"
       },
       "previous_top_level_keys": [
@@ -3198,7 +3198,7 @@
       "id": "ha_homelab_heating_reduce_the_setpoint_after_prolonged_heating",
       "previous_metadata": {
         "alias": "Decrease Thermostat Temperature Gradually",
-        "description": "Furnace is heating for more than 5 minutes, reducing temperature by 1\u00b0C with a cooldown period",
+        "description": "Furnace is heating for more than 5 minutes, reducing temperature by 1°C with a cooldown period",
         "mode": "single"
       },
       "previous_top_level_keys": [
