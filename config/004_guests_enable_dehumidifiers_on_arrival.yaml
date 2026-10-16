@@ -2,13 +2,13 @@
 # Stable entity: automation.airbnb_back_home.
 - id: ha_homelab_guests_enable_dehumidifiers_on_arrival
   alias: 'Guests: Enable dehumidifiers on arrival'
-  description: Enable dehumidifiers on arrival. Responds to device_tracker.example_phone_2 changing to home. Runs
+  description: Enable dehumidifiers on arrival. Responds to device_tracker.household_presence_phone changing to home. Runs
     only when all configured guards pass.
   initial_state: 'on'
   triggers:
   - platform: state
     to: home
-    entity_id: device_tracker.example_phone_2
+    entity_id: device_tracker.household_presence_phone
   conditions:
   - condition: state
     entity_id: group.family

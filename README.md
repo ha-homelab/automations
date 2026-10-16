@@ -2,7 +2,7 @@
 
 ## Existing installations: retain your source pin
 
-The generic room identifiers in these examples are source names. They must not
+The generic room and household device identifiers in these examples are source names. They must not
 silently replace the stable automation IDs and entity references of an existing
 installation. Keep its reviewed source commit until a private composition process
 can restore the approved original identities and contracts from a separately
@@ -16,6 +16,7 @@ Original registry names and historical seed labels may also occur only in the
 migration contract. Before adopting these examples, the composition process must
 restore those approved scalars through its reviewed `contract_fields` projection;
 a runtime-only identity mapping is insufficient.
+Historical notes also require the bounded string-note projection before a consumer can adopt this source version. Keep the same independently reviewed original contract and complete runtime checks.
 Do not copy this `config/` tree over an existing installation or use the one-time
 identity seed to bypass a mismatch. No deployment is performed by this library's
 CI. New installations may deliberately adapt the generic examples to their own
@@ -45,7 +46,7 @@ pump-only consumption. Water-level guards, delays, valve requests and
 notification actions are unchanged. The former Zigbee pump relay can be reused
 without carrying these control references with it.
 
-The private automation library for **ha-homelab**, running on the `h7` Home Assistant container in k3s. It contains **98 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
+The private automation library for **ha-homelab**. It contains **98 active automations** from the original 130-rule import, with readable English names, stable identities, descriptions, explicit execution modes, and five stored traces per automation.
 
 The owner retired 11 obsolete rules on 2026-09-22: five guest-indicator rules,
 five legacy Tuya device/quiet-mode rules, and the unused battery-discharge capture.

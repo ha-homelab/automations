@@ -24,9 +24,9 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "84c0ef77fe8925c8c867d4be4f28432d693ad0a41f7a2f743d8a145266e4e918",
+      "behavior_sha256": "18e7561b288a20ef771ef34b7b30a7de2a33004cc71e88ec1fab8a9a4398fe29",
       "references": [
-        "device_tracker.example_phone_2",
+        "device_tracker.household_presence_phone",
         "group.family",
         "scene.dehumidifiers_on",
         "scene.turn_on"
@@ -1052,7 +1052,7 @@
         "input_boolean.turn_on"
       ],
       "imported_behavior_sha256": "9b130e365b671ce22f59e4f8bf25c0801354bcd6613449260c2742ea541a699e",
-      "behavior_change": "Use HTML5 event entities for clicked notification buttons from the active h7 Chrome subscription (event.chrome); retire retired_browser_one and retired_browser_two on 2026-10-03 at the owner's request. Preserve action filtering and device actions without deprecated event-bus listeners."
+      "behavior_change": "Use HTML5 event entities for clicked notification buttons from the active Chrome subscription (event.chrome); retire legacy browser one and legacy browser two on 2026-10-03 at the owner's request. Preserve action filtering and device actions without deprecated event-bus listeners."
     },
     {
       "order": 42,
@@ -1078,7 +1078,7 @@
         "input_boolean.turn_off"
       ],
       "imported_behavior_sha256": "98dbdf2d7aa7fa4f288f62b28e5ef47779f51bfa2156d658c54bf47b4fb420b4",
-      "behavior_change": "Use HTML5 event entities for clicked notification buttons from the active h7 Chrome subscription (event.chrome); retire retired_browser_one and retired_browser_two on 2026-10-03 at the owner's request. Preserve action filtering and device actions without deprecated event-bus listeners."
+      "behavior_change": "Use HTML5 event entities for clicked notification buttons from the active Chrome subscription (event.chrome); retire legacy browser one and legacy browser two on 2026-10-03 at the owner's request. Preserve action filtering and device actions without deprecated event-bus listeners."
     },
     {
       "order": 43,
@@ -2156,7 +2156,7 @@
         "light.turn_on"
       ],
       "imported_behavior_sha256": "6e754c4ada4807557c15efa50644ca47e00db4a1fb23f4ce1d0e1b9941dc32a3",
-      "behavior_change": "Use HTML5 event entities for clicked notification buttons from the active h7 Chrome subscription (event.chrome); retire retired_browser_one and retired_browser_two on 2026-10-03 at the owner's request. Preserve action filtering and device actions without deprecated event-bus listeners."
+      "behavior_change": "Use HTML5 event entities for clicked notification buttons from the active Chrome subscription (event.chrome); retire legacy browser one and legacy browser two on 2026-10-03 at the owner's request. Preserve action filtering and device actions without deprecated event-bus listeners."
     },
     {
       "order": 81,
@@ -2290,7 +2290,7 @@
         "condition",
         "action"
       ],
-      "behavior_sha256": "872ba2046d90a830129aefa6b22d17204c2868b24d565fa0307088817ac55d4f",
+      "behavior_sha256": "6b34c7e4db58fe7423527d5ce177daa862825a7dbe16685f0fec9bab0ca223b9",
       "references": [
         "binary_sensor.rf_porch_one_motion",
         "binary_sensor.rf_porch_two_motion",
@@ -3050,7 +3050,7 @@
               "reason": "The first KMC now supplies Moen Flo monitor power, pump power enable and Laundry. Remove its old lighting actions without substituting new power controls; update notification-only references. Preserve all other actions, guards and timing.",
               "previous_change": {
                 "date": "2026-10-10",
-                "reason": "Follow the owner-assigned Recliner role on the second KMC first physical output; preserve the already-live Flare mapping from the first KMC migration. Keep all other notification targets, triggers, conditions and delivery behavior unchanged. Old standalone roles remain registered as Switch01–03 and are not control targets.",
+                "reason": "Follow the owner-assigned Recliner role on the second KMC first physical output; preserve the already-live Flare mapping from the first KMC migration. Keep all other notification targets, triggers, conditions and delivery behavior unchanged. Old standalone roles remain registered as Switch01\u201303 and are not control targets.",
                 "previous_change": {
                   "date": "2026-10-10",
                   "reason": "Align active consumers with the verified kitchen ESPHome outlets and new garage power/floodlight entities. Preserve all guards, delays and other targets; keep the 35 W tea-table and 108 W floodlight estimates. The old garage entities remain registered and enabled.",
@@ -3170,7 +3170,7 @@
       "id": "ha_homelab_heating_lower_a_sustained_high_thermostat_setpoint",
       "previous_metadata": {
         "alias": "Thermostat Temperature Control",
-        "description": "Lower thermostat temperature as it stays above 19°C for 6 minutes.",
+        "description": "Lower thermostat temperature as it stays above 19\u00b0C for 6 minutes.",
         "mode": "single"
       },
       "previous_top_level_keys": [
@@ -3198,7 +3198,7 @@
       "id": "ha_homelab_heating_reduce_the_setpoint_after_prolonged_heating",
       "previous_metadata": {
         "alias": "Decrease Thermostat Temperature Gradually",
-        "description": "Furnace is heating for more than 5 minutes, reducing temperature by 1°C with a cooldown period",
+        "description": "Furnace is heating for more than 5 minutes, reducing temperature by 1\u00b0C with a cooldown period",
         "mode": "single"
       },
       "previous_top_level_keys": [
@@ -3702,7 +3702,7 @@
       ],
       "behavior_sha256": "b00425039e207dcb012db050944be17ee66f27aa2e6949cb9b236c08d0bc8869",
       "references": [
-        "device_tracker.example_phone_2",
+        "device_tracker.household_presence_phone",
         "switch.012002096001945368f0",
         "switch.turn_off"
       ],
@@ -3732,7 +3732,7 @@
       ],
       "behavior_sha256": "b00425039e207dcb012db050944be17ee66f27aa2e6949cb9b236c08d0bc8869",
       "references": [
-        "device_tracker.example_phone_2",
+        "device_tracker.household_presence_phone",
         "switch.012002096001945368f0",
         "switch.turn_off"
       ],
@@ -3763,7 +3763,7 @@
       ],
       "behavior_sha256": "0bc3459eb4c17bf9c732470e46d4cc298edc4fd5be02fd33a76182e764db3cc8",
       "references": [
-        "device_tracker.example_phone_2",
+        "device_tracker.household_presence_phone",
         "group.family",
         "switch.012002096001945368f0",
         "switch.turn_on"
@@ -3795,7 +3795,7 @@
       ],
       "behavior_sha256": "102be3b3fd193a8e8c61d45fa6a132741166a2e0c8161fa99dd00102ba2230c3",
       "references": [
-        "device_tracker.example_phone_2",
+        "device_tracker.household_presence_phone",
         "group.family",
         "switch.012002096001945368f0",
         "switch.turn_on"
