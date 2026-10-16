@@ -1,7 +1,7 @@
-# Room two room: Turn on lights after motion.
+# Room 2: Turn on lights after motion.
 # Stable entity: automation.room_two_room_motion_triggered.
 - id: ha_homelab_room_two_room_turn_on_lights_after_motion
-  alias: 'Room two room: Turn on lights after motion'
+  alias: 'Room 2: Turn on lights after motion'
   description: Turn on lights after motion. Responds to binary_sensor.rf_room_two_motion changing to on.
     Runs only when all configured guards pass.
   triggers:
