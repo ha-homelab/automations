@@ -37,16 +37,16 @@ actions:
         sequence:
           - if:
               - condition: state
-                entity_id: media_player.vitaly_s_family_hub
+                entity_id: media_player.household_family_display
                 state: "playing"
             then:
               - action: media_player.media_pause
                 target:
-                  entity_id: media_player.vitaly_s_family_hub
+                  entity_id: media_player.household_family_display
             else:
               - action: media_player.play_media
                 target:
-                  entity_id: media_player.vitaly_s_family_hub
+                  entity_id: media_player.household_family_display
                 data:
                   media_content_id: "CAFÉ I Soulside Radio Paris"
                   media_content_type: "TUNEIN"
@@ -58,9 +58,9 @@ actions:
         sequence:
           - action: media_player.volume_set
             target:
-              entity_id: media_player.vitaly_s_family_hub
+              entity_id: media_player.household_family_display
             data:
-              volume_level: "{{ [state_attr('media_player.vitaly_s_family_hub', 'volume_level') + 0.05, 1.0] | min }}"
+              volume_level: "{{ [state_attr('media_player.household_family_display', 'volume_level') + 0.05, 1.0] | min }}"
 
       # Decrease volume by 5%
       - conditions:
@@ -69,6 +69,6 @@ actions:
         sequence:
           - action: media_player.volume_set
             target:
-              entity_id: media_player.vitaly_s_family_hub
+              entity_id: media_player.household_family_display
             data:
-              volume_level: "{{ [state_attr('media_player.vitaly_s_family_hub', 'volume_level') - 0.05, 0.0] | max }}"
+              volume_level: "{{ [state_attr('media_player.household_family_display', 'volume_level') - 0.05, 0.0] | max }}"
