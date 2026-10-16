@@ -33,7 +33,7 @@
       entity_id: input_boolean.bedroom_sticky
   - service: input_boolean.turn_off
     data:
-      entity_id: input_boolean.mishka_room_sticky
+      entity_id: input_boolean.room_two_room_sticky
   mode: single
   trace:
     stored_traces: 5

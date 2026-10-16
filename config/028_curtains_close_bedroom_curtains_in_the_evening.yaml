@@ -15,12 +15,12 @@
     state: 'off'
   actions:
   - service: cover.close_cover
-    entity_id: cover.mishka_curtains_one_l
+    entity_id: cover.room_two_curtains_one_l
   - service: switch.turn_on
     entity_id: switch.bedroom_guard
   - delay: 00:01:30
   - service: cover.close_cover
-    entity_id: cover.mishka_curtains_two_l
+    entity_id: cover.room_two_curtains_two_l
   - service: cover.close_cover
     entity_id: cover.bedroom_curtains_l
   - delay: 01:00:00

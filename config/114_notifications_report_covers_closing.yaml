@@ -3,7 +3,7 @@
 - id: ha_homelab_notifications_report_covers_closing
   alias: 'Notifications: Report covers closing'
   description: Report covers closing. Responds to cover.living_light_curtains_l, cover.living_curtains_l, cover.kitchen_curtains_l,
-    cover.dining_curtains_l, cover.mishka_curtains_one_l, cover.mishka_curtains_two_l, cover.bedroom_curtains_l
+    cover.dining_curtains_l, cover.room_two_curtains_one_l, cover.room_two_curtains_two_l, cover.bedroom_curtains_l
     changing to closing.
   triggers:
     platform: state
@@ -14,8 +14,8 @@
     - cover.living_curtains_l
     - cover.kitchen_curtains_l
     - cover.dining_curtains_l
-    - cover.mishka_curtains_one_l
-    - cover.mishka_curtains_two_l
+    - cover.room_two_curtains_one_l
+    - cover.room_two_curtains_two_l
     - cover.bedroom_curtains_l
   actions:
   - action: script.notify_optional

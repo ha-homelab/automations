@@ -1,11 +1,11 @@
 # Room 2: Turn on lights after motion.
-# Stable entity: automation.mishka_room_motion_triggered.
-- id: ha_homelab_mishka_room_turn_on_lights_after_motion
+# Stable entity: automation.room_two_room_motion_triggered.
+- id: ha_homelab_room_two_room_turn_on_lights_after_motion
   alias: 'Room 2: Turn on lights after motion'
-  description: Turn on lights after motion. Responds to binary_sensor.rf_mishka_motion changing to on.
+  description: Turn on lights after motion. Responds to binary_sensor.rf_room_two_motion changing to on.
     Runs only when all configured guards pass.
   triggers:
-  - entity_id: binary_sensor.rf_mishka_motion
+  - entity_id: binary_sensor.rf_room_two_motion
     platform: state
     to: 'on'
   conditions:
@@ -13,7 +13,7 @@
     before: 07:00:00
     condition: time
   - condition: state
-    entity_id: input_boolean.mishka_room_sticky
+    entity_id: input_boolean.room_two_room_sticky
     state: 'off'
   actions:
   - service: light.turn_on
