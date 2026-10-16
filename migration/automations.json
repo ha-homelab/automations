@@ -1598,16 +1598,16 @@
     {
       "order": 68,
       "file": "config/068_room_two_room_turn_on_lights_after_motion.yaml",
-      "source_file": "automations/mishka_room_motion_triggered.yaml",
+      "source_file": "automations/room_2_room_motion_triggered.yaml",
       "source_index": 0,
-      "previous_alias": "Mishka Room Motion triggered",
+      "previous_alias": "Room 2 Room Motion triggered",
       "alias": "Room 2: Turn on lights after motion",
-      "entity_id": "automation.mishka_room_motion_triggered",
+      "entity_id": "automation.room_2_room_motion_triggered",
       "previous_id": null,
       "id": "ha_homelab_room_two_room_turn_on_lights_after_motion",
       "previous_metadata": {
-        "alias": "Mishka Room Motion triggered",
-        "description": "Mishka Room Motion triggered"
+        "alias": "Room 2 Room Motion triggered",
+        "description": "Room 2 Room Motion triggered"
       },
       "previous_top_level_keys": [
         "alias",

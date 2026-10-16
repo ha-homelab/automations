@@ -12,6 +12,10 @@ Before updating a consumer pin, prepare and independently review that profile,
 then verify the complete assembled file inventory and bytes against the existing
 configuration, followed by the existing runtime checks. Keep the profile and
 original contract files outside the generated Home Assistant configuration.
+Original registry names and historical seed labels may also occur only in the
+migration contract. Before adopting these examples, the composition process must
+restore those approved scalars through its reviewed `contract_fields` projection;
+a runtime-only identity mapping is insufficient.
 Do not copy this `config/` tree over an existing installation or use the one-time
 identity seed to bypass a mismatch. No deployment is performed by this library's
 CI. New installations may deliberately adapt the generic examples to their own
