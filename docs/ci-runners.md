@@ -64,3 +64,5 @@ cluster context to observe that exact runner pod disappear after final job
 processing; a successful artifact alone does not prove pod deletion. A hard
 runner/node failure before upload can prevent delivery and must remain a failed
 acceptance result. Keep downloaded evidence local rather than committing it.
+
+Smoke artifacts also record the job UID and kernel, Docker daemon OS and architecture, the pinned container image, enforced container limits, and the container exit code. This allows the external acceptance observer to verify the actual sandbox and bounded Docker execution before confirming pod and runner-registration cleanup.
