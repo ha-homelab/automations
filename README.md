@@ -424,14 +424,6 @@ pinned changes together. Rules 110 and 111 remain retired.
 
 ## CI runner isolation
 
-While this repository is private, validation keeps using the existing private
-runner pool and rejects fork pull requests. If the repository becomes public,
-the same checks use isolated GitHub-hosted `ubuntu-24.04`, including fork pull
-requests. Job identities, read-only permissions and validation commands remain
-unchanged. No repository secret is needed for validation.
-
-Before changing visibility, revoke this repository's access to every private
-runner registration or runner group: a fork can change workflow labels, so an
-`if` guard alone is not a runner access boundary. This preparation does not
-publish the repository or sanitize household configuration, history or GitHub
-metadata; those require separate review before publication.
+CI supports GitHub-hosted and temporary ARC runners through the explicit
+`CI_RUNNER_MODE` variable. See [switching runners](docs/ci-runners.md) for both
+directions, queue behavior and isolation boundaries.
