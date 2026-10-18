@@ -39,3 +39,28 @@ old namespaces. Reapplying historical manifests is not a rollback procedure.
 The CI pool must support Linux and isolated Docker for Home Assistant runtime
 tests. No Home Assistant production credentials, host Docker socket, cluster
 service account token, or LAN access is needed by these tests.
+
+## Manual profile acceptance
+
+The main-only `Runner smoke` workflow exercises one repository-scoped profile
+at a time. It follows `CI_RUNNER_MODE`; it never changes that variable. Both
+`ci` and `automation` require native Linux x64, non-root job code, the expected
+GitHub/self-hosted environment, and bounded Docker execution. Self-hosted x64
+workers must identify the gVisor sandbox. Missing profile labels never fall back
+to another private pool. The workflow checks out no source and receives no PAT,
+application secret or cluster credentials.
+
+```sh
+gh workflow run runner-smoke.yml --repo ha-homelab/automations --ref main -f profile=ci
+# Wait for completion and worker deletion before checking the second profile:
+gh workflow run runner-smoke.yml --repo ha-homelab/automations --ref main -f profile=automation
+```
+
+An `always()` upload step delivers `runner-smoke-RUN_ID-ATTEMPT/runner-smoke.json`
+with the allocated runner name, run ID, selected mode/profile, tool versions and
+check result; it contains no repository files or environment dump. Download the
+artifact with `gh run download RUN_ID --repo ha-homelab/automations`. Use the local
+cluster context to observe that exact runner pod disappear after final job
+processing; a successful artifact alone does not prove pod deletion. A hard
+runner/node failure before upload can prevent delivery and must remain a failed
+acceptance result. Keep downloaded evidence local rather than committing it.
