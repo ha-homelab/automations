@@ -66,3 +66,5 @@ runner/node failure before upload can prevent delivery and must remain a failed
 acceptance result. Keep downloaded evidence local rather than committing it.
 
 Smoke artifacts also record the job UID and kernel, Docker daemon OS and architecture, the pinned container image, enforced container limits, and the container exit code. This allows the external acceptance observer to verify the actual sandbox and bounded Docker execution before confirming pod and runner-registration cleanup.
+
+The Home Assistant runtime job allows 60 minutes on private ephemeral workers, including a fresh image download and vfs unpack for every worker. GitHub-hosted keeps its 30-minute budget. Workers do not share a persistent Docker cache; the longer deadline preserves that isolation.
