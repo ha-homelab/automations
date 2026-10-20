@@ -427,3 +427,11 @@ pinned changes together. Rules 110 and 111 remain retired.
 CI supports GitHub-hosted and temporary ARC runners through the explicit
 `CI_RUNNER_MODE` variable. See [switching runners](docs/ci-runners.md) for both
 directions, queue behavior and isolation boundaries.
+
+## Dependency update policy
+
+GitHub Actions and reusable-workflow updates inherit the shared Renovate policy
+from [`renovate-ci.json`](https://github.com/victron-venus/venus-os-ci-toolkit/blob/main/renovate-ci.json),
+maintained in the Venus OS CI Toolkit. Change common grouping and pinning rules
+there; keep repository-specific exceptions in this repository's
+[`renovate.json`](renovate.json).
