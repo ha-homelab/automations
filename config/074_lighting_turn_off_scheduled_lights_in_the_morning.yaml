@@ -39,8 +39,8 @@
       entity_id: light.garage_three
     - service: light.turn_off
       entity_id: light.backdoor_porch
-    - service: light.turn_off
-      entity_id: light.living_wall_dimmer_l
+    - service: switch.turn_off
+      entity_id: switch.living_fireplace
     - service: light.turn_off
       entity_id: light.bedroom_light_dimmer_l
     - service: light.turn_off
