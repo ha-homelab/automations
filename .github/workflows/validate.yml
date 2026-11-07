@@ -14,6 +14,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  scope:
+    if: >-
+      !github.event.repository.private || (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/change-scope.yml@04d1a895fac608e5c972e49b127a1a792d7ad725 # main
+    with:
+      force-full: false
   validate:
     name: Validate automation contracts
     if: >-
@@ -67,17 +73,31 @@ jobs:
           "$RUNNER_TEMP/gitleaks" dir . --redact --no-banner
 
   device-recovery-runtime:
+    needs: scope
     name: Test device recovery in Home Assistant
-    if: >-
-      !github.event.repository.private || (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: ${{ !cancelled() && (!github.event.repository.private || (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) }}
     runs-on: ${{ fromJSON(github.event.repository.private && (vars.CI_RUNNER_MODE == 'self-hosted' || vars.CI_RUNNER_MODE == 'k3s') && (vars.CI_RUNNER_LABELS || '["private-runner-not-configured"]') || '["ubuntu-24.04"]') }}
     # Each disposable worker cold-pulls and unpacks the HA image with vfs.
     timeout-minutes: ${{ github.event.repository.private && (vars.CI_RUNNER_MODE == 'self-hosted' || vars.CI_RUNNER_MODE == 'k3s') && 60 || 30 }}
     steps:
+      - name: Require successful change classification
+        env:
+          SCOPE: ${{ toJSON(needs.scope) }}
+        shell: python3 {0}
+        run: |
+          import json, os
+          result = json.loads(os.environ['SCOPE'])
+          outputs = result.get('outputs', {})
+          run = outputs.get('run')
+          if result.get('result') != 'success' or run not in {'true', 'false'}:
+              raise SystemExit('Change scope did not succeed')
+          if run == 'false' and outputs.get('reason') != 'documentation-only':
+              raise SystemExit('Unproven documentation-only scope')
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Verify Victron blackout and startup guards
+        if: ${{ needs.scope.outputs.run == 'true' }}
         run: >-
           docker run --rm --network none --read-only --tmpfs /tmp:rw
           --env REQUIRE_HA_RUNTIME=1
@@ -86,6 +106,7 @@ jobs:
           ghcr.io/home-assistant/home-assistant@sha256:612d76760b544cb40b7ba01387fdac964c59a6a550a50a4d30b4773c822d2918
           -m unittest discover -s tests -p test_victron_black_start.py -v
       - name: Verify Victron low-battery trigger recovery
+        if: ${{ needs.scope.outputs.run == 'true' }}
         run: >-
           docker run --rm --network none --read-only --tmpfs /tmp:rw
           --env REQUIRE_HA_RUNTIME=1
@@ -94,6 +115,7 @@ jobs:
           ghcr.io/home-assistant/home-assistant@sha256:612d76760b544cb40b7ba01387fdac964c59a6a550a50a4d30b4773c822d2918
           -m unittest discover -s tests -p test_victron_low_battery_triggers.py -v
       - name: Execute isolated device recovery scenarios
+        if: ${{ needs.scope.outputs.run == 'true' }}
         # Home Assistant 2026.9.1, matching the deployed image and root CI.
         run: >-
           docker run --rm --network none --read-only --tmpfs /tmp:rw
@@ -103,6 +125,7 @@ jobs:
           ghcr.io/home-assistant/home-assistant@sha256:612d76760b544cb40b7ba01387fdac964c59a6a550a50a4d30b4773c822d2918
           -m unittest discover -s tests -p test_device_recovery.py -v
       - name: Verify bounded Victron MQTT refresh and reconnect bootstrap
+        if: ${{ needs.scope.outputs.run == 'true' }}
         run: >-
           docker run --rm --network none --read-only --tmpfs /tmp:rw
           --env REQUIRE_HA_RUNTIME=1
@@ -111,6 +134,7 @@ jobs:
           ghcr.io/home-assistant/home-assistant@sha256:612d76760b544cb40b7ba01387fdac964c59a6a550a50a4d30b4773c822d2918
           -m unittest discover -s tests -p test_victron_keepalive.py -v
       - name: Verify curtain daylight and morning guards
+        if: ${{ needs.scope.outputs.run == 'true' }}
         run: >-
           docker run --rm --network none --read-only --tmpfs /tmp:rw
           --env REQUIRE_HA_RUNTIME=1
@@ -119,6 +143,7 @@ jobs:
           ghcr.io/home-assistant/home-assistant@sha256:612d76760b544cb40b7ba01387fdac964c59a6a550a50a4d30b4773c822d2918
           -m unittest discover -s tests -p test_living_curtain_daylight.py -v
       - name: Verify bedroom schedule and manual override without hardware I/O
+        if: ${{ needs.scope.outputs.run == 'true' }}
         run: >-
           docker run --rm --network none --read-only --tmpfs /tmp:rw
           --env REQUIRE_HA_RUNTIME=1
