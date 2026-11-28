@@ -17,7 +17,7 @@ jobs:
   scope:
     if: >-
       !github.event.repository.private || (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/change-scope.yml@7f1f1a2f701364ab5e7f4c13b9c754dc6b887bdd # main
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/change-scope.yml@2b33153fc4af480e0235da2f1e1a5c6f6568083f # main
     with:
       force-full: false
   validate:
