@@ -68,3 +68,20 @@ acceptance result. Keep downloaded evidence local rather than committing it.
 Smoke artifacts also record the job UID and kernel, Docker daemon OS and architecture, the pinned container image, enforced container limits, and the container exit code. This allows the external acceptance observer to verify the actual sandbox and bounded Docker execution before confirming pod and runner-registration cleanup.
 
 The Home Assistant runtime job allows 60 minutes on private ephemeral workers, including a fresh image download and vfs unpack for every worker. GitHub-hosted keeps its 30-minute budget. Workers do not share a persistent Docker cache; the longer deadline preserves that isolation.
+
+## Shared auto-merge workflow pin
+
+`.github/workflows/auto-merge.yml` calls
+`victron-venus/venus-os-ci-toolkit/.github/workflows/auto-merge.yml` at an
+immutable commit. `.github/scripts/test_renovate_merge_base.py` reads that
+revision from the caller's `uses:` line and refuses to run unless the commit has
+a recorded SHA-256 in its `PINNED_SOURCE_HASHES` map, so the regression test can
+never exercise a revision this repository does not run.
+
+When bumping the pin, change the `uses:` line and, in the same commit, add the
+new commit and the SHA-256 of the upstream workflow file at that commit to
+`PINNED_SOURCE_HASHES`:
+
+```sh
+git -C "$TOOLKIT" show "$COMMIT:.github/workflows/auto-merge.yml" | shasum -a 256
+```
