@@ -23,6 +23,9 @@ CALLER_USES = re.compile(
     re.MULTILINE,
 )
 PINNED_SOURCE_HASHES = {
+    "3fda993253a0beafb8310bf2dc9f7065be05e48e": (
+        "f3281c3553c269489919c5965cf0481449daaf0d0fcc7df5fd6266a019f80fa1"
+    ),
     "5c95cb30c72468e726574f7b525d692dfb097004": (
         "f3281c3553c269489919c5965cf0481449daaf0d0fcc7df5fd6266a019f80fa1"
     ),
