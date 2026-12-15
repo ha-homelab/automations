@@ -28,7 +28,7 @@ jobs:
     # whichever tier can start it, in the order run.cloud -> GitHub-hosted ->
     # Blacksmith -> self-hosted ARC, so a single run fails over instead of
     # failing and routine validation stops occupying the single private slot.
-    uses: ./.github/workflows/toolkit-runner-ladder-5c95cb30c72468e726574f7b525d692dfb097004.yml
+    uses: ./.github/workflows/toolkit-runner-ladder-ce02fff623060ca402df0bef0e1f7dbc179b91ac.yml
     permissions:
       contents: read
       actions: write
