@@ -17,7 +17,7 @@ jobs:
   scope:
     if: >-
       !github.event.repository.private || (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-    uses: ./.github/workflows/toolkit-change-scope-5c95cb30c72468e726574f7b525d692dfb097004.yml                         # main
+    uses: ./.github/workflows/toolkit-change-scope-ce02fff623060ca402df0bef0e1f7dbc179b91ac.yml                         # main
     with:
       force-full: false
   validate:
