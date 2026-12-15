@@ -3244,10 +3244,10 @@
         "trigger",
         "action"
       ],
-      "behavior_sha256": "2e0a1e90cda09e538cee256aecd130396d20e2f401bdd5e006d4a6295298abf2",
+      "behavior_sha256": "c5f95651c2f15d119fe2eaf6cba116a10d5588ada67547da538e7b3cf951dd89",
       "references": [],
       "imported_behavior_sha256": "4b78141fbb0b0866a7fb023e6519a4e6f248c960d87c9d0606a052f67a752fe6",
-      "behavior_change": "2026-10-06: suppress periodic Venus full-tree republishing, refresh the two expiring safety inputs with exact reads, and bootstrap on Home Assistant MQTT birth; skip overlapping periodic ticks to reserve a bounded queue slot for connection bootstrap. 2026-10-16: use an explicitly synthetic example device identifier; preserve the installed binding in an external deployment override."
+      "behavior_change": "2026-10-06: suppress periodic Venus full-tree republishing, refresh the two expiring safety inputs with exact reads, and bootstrap on Home Assistant MQTT birth; skip overlapping periodic ticks to reserve a bounded queue slot for connection bootstrap. 2026-10-16: use an explicitly synthetic example device identifier; preserve the installed binding in an external deployment override. 2026-11-25: the keepalive rule no longer pins the VE.Bus device instance; the grid input is read by the root package that follows the instance the inverter announces."
     },
     {
       "order": 119,
