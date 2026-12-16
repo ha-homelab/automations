@@ -17,3 +17,24 @@ only surviving private scale sets. A label that names no runner does not fail a 
 it queues it, so this record and the repository variables must move together.
 
 Change this section in the same pull request that changes the variables; GitHub-hosted remains the first tier and run.cloud the one after it.
+
+## The container lane, and the one thing it cannot do
+
+`CI_RUNNER_CONTAINER_LABELS` is `["self-hosted","jit-container-automations"]`, the jit runner
+broker's `container-automations` pool in `jit-runner-broker-containers`. One slot, one disposable
+Pod on the nuc, and a Docker daemon of its own inside the `victron-private-nuc-kvm` gVisor KVM
+microVM: `dockerd` on an `emptyDir` scratch disk, no host path, no host network, no host PID.
+`Test device recovery in Home Assistant` runs here because it starts containers and the general
+pool carries no daemon. An unset variable resolves to the `private-runner-not-configured`
+sentinel, so an unconfigured repository queues a job it cannot run instead of sending this suite
+to a machine that has no daemon.
+
+The daemon is reachable only by that Pod's own runner — the socket is `root:runner`, not a host
+mount — and the Pod's egress is DNS plus public 80/443, with the cluster API, RFC1918 and the
+metadata endpoint all refused.
+
+What it cannot do: `docker cp` into a *running* container fails with
+`Error response from daemon: move mount onto "/etc/resolv.conf": not a directory`, because gVisor
+does not move-mount onto a file bind mount. `docker build`, `docker run`, `docker exec`, pulls and
+bind mounts all work, which is everything this repository's container suites need. A job that
+requires `docker cp` stays on a hosted tier rather than widening the microVM.
