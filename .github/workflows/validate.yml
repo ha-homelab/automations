@@ -76,7 +76,11 @@ jobs:
     needs: scope
     name: Test device recovery in Home Assistant
     if: ${{ !cancelled() && (!github.event.repository.private || (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) }}
-    runs-on: ${{ fromJSON(github.event.repository.private && (vars.CI_RUNNER_MODE == 'self-hosted' || vars.CI_RUNNER_MODE == 'k3s') && (vars.CI_RUNNER_LABELS || '["private-runner-not-configured"]') || (github.event.repository.private == true && '[]') || '["ubuntu-24.04"]') }}
+    # This suite runs containers, so it needs a Docker daemon and the general
+    # pool carries none. The container lane is its own selector, and the sentinel
+    # label keeps an unset variable from moving a container suite onto hardware
+    # that cannot run it.
+    runs-on: ${{ fromJSON(vars.CI_RUNNER_CONTAINER_LABELS != '' && vars.CI_RUNNER_CONTAINER_LABELS || '["private-runner-not-configured"]') }}
     # Each disposable worker cold-pulls and unpacks the HA image with vfs.
     timeout-minutes: ${{ github.event.repository.private && (vars.CI_RUNNER_MODE == 'self-hosted' || vars.CI_RUNNER_MODE == 'k3s') && 60 || 30 }}
     steps:
