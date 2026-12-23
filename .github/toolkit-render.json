@@ -1,15 +1,23 @@
 {
   "schema": 1,
   "source": "venus-os-ci-toolkit/scripts/install_release.py",
-  "revision": "231c9f825ac74e1969c5b651a0e6bf4cdb7fa4de",
+  "revision": "6c521c07826fb8e6ab5a9cb8045f793e79d17e1c",
   "channel": "stable",
   "files": {
-    ".github/workflows/quality-gate.yml": "3ce02eeb127d6c8ab14944bdd0ded98d942e38d2edd2f09157de515fdbc74e7e",
+    ".githooks/commit-msg": "be8170622f15f3fac8f63f93bfb11ba07e69e7499dd8e55dcff05aec9c0828c7",
+    ".githooks/pre-commit": "852425b33e1a0120164090d5d7f8abd5679ed066dcd1e3ced7c0a38b7b915dac",
+    ".github/workflows/quality-gate.yml": "4053f1715b71dcfaaebc0306a68a72c3731e7c77b96a2a9feed8610f1cc9428b",
     ".github/workflows/toolkit-drift.yml": "61cf33974b49e4890583695393371ab90285fa5073e45d8dd4bf12688336f8d9",
-    ".sonarcloud.properties": "0f0f968ce981b2ce3b5c050472e4120fb0e49fe5e8f0954318a46c3e86eecace",
-    "docs/release-workflow.md": "792f72c3b50c34b6092630a2dcd8ebc0e08c0985cb655f4656a1f4a7552f6110",
+    ".gitignore": "bdc23ce58e32c4bf298a3a75f6f6aa0ea5a4e2913cfe780cd0f0e07e0cccf619",
+    ".sonarcloud.properties": "3a64b84e9050adb88a8e3dd4a7a30430b4e928133ff836d794102cc55f002a65",
+    "docs/release-workflow.md": "0c66b13ea337d653200efd86d0823e7289608afc4927709e5d372b87559cce3a",
     "scripts/actionlint_compat.py": "f6dfd402d63eaaee7c22ec2050724edab1b0705b421e7171b8678e57d7f54110",
+    "scripts/agent-config-paths.txt": "c1872a95f672f1e1313664fc74beda33e5d59cfd5682b1eb8eaabe3df31fae82",
+    "scripts/attribution-allowlist.txt": "84827f5236b352df692cc2e8793ea4625e5e5ad42cfb3b09abd03e06afa98669",
     "scripts/change_scope.py": "bbe924d8a807a0bfb0c8560b81c7664571568a6ee067fcad290821eef504ebc6",
+    "scripts/check_agent_config.py": "45b95e337496046fd64a4d7254d500a08e20e4f7731335676b9bc3a6334048ed",
+    "scripts/check_attribution.py": "842ea8b9ed80c18628094c24d36641da32546ee943ebe18922856606c4a8c25c",
+    "scripts/install-hooks.sh": "14aee0c579d813a57d6ef7f75cddf60b311274a5a905854095c37df3bc8d497f",
     "scripts/release.py": "5a91eda4071265fbb13d73e0b49a16339e3a996bf68ed07d372203b4b0eb5492"
   }
 }
