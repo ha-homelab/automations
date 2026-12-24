@@ -17,7 +17,7 @@ jobs:
   scope:
     if: >-
       !github.event.repository.private || (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-    uses: ./.github/workflows/toolkit-change-scope-909a3f8a0d3100af95171835ea9c3a45df2c4d86.yml                                                                                                                                                                          # main
+    uses: ./.github/workflows/toolkit-change-scope-7bfbe9d92582b138fe3c7d27c2b199cb3dfc97cf.yml                                                                                                                                                                          # main
     with:
       force-full: false
   validate:
@@ -28,7 +28,7 @@ jobs:
     # whichever tier can start it, in the order run.cloud -> GitHub-hosted ->
     # Blacksmith -> self-hosted ARC, so a single run fails over instead of
     # failing and routine validation stops occupying the single private slot.
-    uses: ./.github/workflows/toolkit-runner-ladder-909a3f8a0d3100af95171835ea9c3a45df2c4d86.yml
+    uses: ./.github/workflows/toolkit-runner-ladder-7bfbe9d92582b138fe3c7d27c2b199cb3dfc97cf.yml
     permissions:
       contents: read
       actions: write
